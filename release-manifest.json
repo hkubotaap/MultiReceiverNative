@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "edition": "native-default-ambe-only",
+  "files": {
+    "DCR_Receiver.bat": {
+      "bytes": 329,
+      "sha256": "a10866daf5cdd72895b2a4296d477643d54b3d2f633112491d288c911415f64a"
+    },
+    "README.txt": {
+      "bytes": 919,
+      "sha256": "f069483851c3b435e9dc41f42f7a30d9a9a2edc7a18e13ee101101a76591bcc4"
+    },
+    "app/chart.umd.min.js": {
+      "bytes": 205637,
+      "sha256": "d46d97a1fd022c5fb29fa2f45ebcbc32202d73aeebf076ce5f7248f5498fc7d7"
+    },
+    "app/runtime_features.json": {
+      "bytes": 75,
+      "sha256": "74f77948b969a2fbce349ea2b156317a0e6b82a86507b93246f9b19e11b5cafa"
+    },
+    "app/stats_dashboard.tpl.html": {
+      "bytes": 43837,
+      "sha256": "8c71ef9ddb3d420b706f57fe68489a00b39a56ba11cfcaa72d5926fa48084390"
+    },
+    "config/settings.json": {
+      "bytes": 120,
+      "sha256": "7c6f7f48d9c89187c1f87dc7d1d1acee0a35afaa5e186dc7b62d196bec85f421"
+    },
+    "data/audio_settings.json": {
+      "bytes": 170,
+      "sha256": "dda35a408ff6935b3a10adac473bd9bb97df89f46f9a28a9097d45da5c334d95"
+    },
+    "data/key_tool_config.json": {
+      "bytes": 117,
+      "sha256": "4edf3082635763416f72e6adad4e33f90d5cc94831157221dfde06272f754708"
+    },
+    "licenses/application-GPL-3.txt": {
+      "bytes": 35821,
+      "sha256": "81cbae84a29ce7e770bf2bc7b178e50bda0ce8de6067aba661b0bc7b05b562f8"
+    },
+    "licenses/imgui.txt": {
+      "bytes": 1083,
+      "sha256": "173506a2d6f7fb67990d257fb2507f188690eca39060c39469ae7bef43aae2a3"
+    },
+    "licenses/nlohmann-json.txt": {
+      "bytes": 1076,
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    "licenses/THIRD_PARTY.txt": {
+      "bytes": 587,
+      "sha256": "5daaf57546d60606c9dfeb7e3beec0ac5275b7f05f72f816c180fa667557f45c"
+    },
+    "licenses/vendor-GPL-3.txt": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "app/core/native/protocol_service.json": {
+      "bytes": 154,
+      "sha256": "6dd13719c40af36d2ebe212de05e78e7dc03d991c70be12078e36599ecb95226"
+    },
+    "app/core/native/protocol_service_8f6123d84a28e49a.exe": {
+      "bytes": 398336,
+      "sha256": "8f6123d84a28e49a392aa1684731ebad6ffb25414830ab91a5ecdf5583feb9f5"
+    },
+    "app/core/rf/chanbank/rf_backend.exe": {
+      "bytes": 654336,
+      "sha256": "bce94b7824f183a09d748a74d81ec9378893b45d2d62e47b4aa28114eabfe7e2"
+    },
+    "app/core/rf/sdrio/sdrio.dll": {
+      "bytes": 155648,
+      "sha256": "de551842efa40cdfded7debcea0e18fa332fa9a9792901df425b6f8850a44607"
+    },
+    "app/vendor/ambe2/_ambe2phaseshelf.dll": {
+      "bytes": 202052,
+      "sha256": "89220dd82245ca6ca5ecb5ce43d7c3d092afede5f4508df88c9806dabd8faa15"
+    },
+    "config/profiles/hackrf.toml": {
+      "bytes": 116,
+      "sha256": "11e0bad2bd5e2d270ff0794cf8eed64f293beb3e1a689828e218a6912ddb985f"
+    },
+    "config/profiles/rtl-sdr.toml": {
+      "bytes": 97,
+      "sha256": "ef652cb36db37b6dd1e9326d0cb363f1da74cfe41bc1099e0521f087640e461e"
+    },
+    "licenses/packages/fftw-3.3.10-nompi_h89e6982_110/COPYING": {
+      "bytes": 18002,
+      "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c"
+    },
+    "licenses/packages/libhackrf0-2024.02.1-hcfcfb64_0/COPYING": {
+      "bytes": 17962,
+      "sha256": "49b60a6288f90f49074228cc1fae0fb16871ba36b756013abdf7c2fc92f01fad"
+    },
+    "licenses/packages/libusb-1.0.29-h1839187_0/COPYING": {
+      "bytes": 26436,
+      "sha256": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a"
+    },
+    "licenses/packages/rtl-sdr-2.0.2-h2466b09_0/COPYING": {
+      "bytes": 17987,
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+    },
+    "licenses/packages/vc14_runtime-14.51.36247-habf1de7_41/LICENSE.DOCX": {
+      "bytes": 39553,
+      "sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783"
+    },
+    "licenses/packages/vc14_runtime-14.51.36247-habf1de7_41/LICENSE.RTF": {
+      "bytes": 45,
+      "sha256": "9020a331682370e8359e02c5e51762d375896d62f42e33aef331be83255036bc"
+    },
+    "licenses/packages/vc14_runtime-14.51.36247-habf1de7_41/LICENSE.TXT": {
+      "bytes": 7590,
+      "sha256": "cf89b37107c22cf8ce21043da1da143087b86ce7fd4556f91c25bc429533807e"
+    },
+    "licenses/packages/pthreads-win32-2.9.1-h2466b09_4/pthreads.2/COPYING.LIB.txt": {
+      "bytes": 26934,
+      "sha256": "885a03f54b157961236f46843e79972abfcd6890b6cbb368bc7eca328ff95a12"
+    },
+    "native_ui/bin/audio_service_native.exe": {
+      "bytes": 1440256,
+      "sha256": "c246d26accd97b83cd1f2cf13728365aee0814dad01362a980a5ee0fa8a6f66f"
+    },
+    "native_ui/bin/controller_native.exe": {
+      "bytes": 3081728,
+      "sha256": "1b8e899c63863e5008be495da315660b0024ab0a732a731f1b302e290d9a03f0"
+    },
+    "native_ui/bin/multireceiver_launcher.exe": {
+      "bytes": 522240,
+      "sha256": "e48e8bd75ce0100357ed92f3c132114b4b40c41571421c58353db5b429cbadb5"
+    },
+    "native_ui/bin/multireceiver_native.exe": {
+      "bytes": 1946112,
+      "sha256": "0101b0ba6c28381d2a4eabf50a31f6461635984f7d15b9c8fe819624fbdae672"
+    },
+    "native_ui/bin/radio_bench_native.exe": {
+      "bytes": 494080,
+      "sha256": "b2610479a0777ae39b70bccf27d27027f61c7beaee02caa284102b1e1e9481d8"
+    },
+    "native_ui/bin/recording_tool_native.exe": {
+      "bytes": 3139584,
+      "sha256": "d242d9e12707660bdf17a1c9758c502c419e045d5e67b84c44d6d1f3341c0a4e"
+    },
+    "native_ui/bin/rfplan_plan.exe": {
+      "bytes": 836608,
+      "sha256": "32cb058aa645a16c8fa0ef928d12491f150eba91df7042da9f7e9d46cef0fe3f"
+    },
+    "native_ui/bin/web_receiver_native.exe": {
+      "bytes": 3187712,
+      "sha256": "3686f05399e81d022666b19db12dd2e195a77a5f6fc8807cc2742e348cfec107"
+    },
+    "native_ui/data/demo.t98ui": {
+      "bytes": 35794680,
+      "sha256": "551b1af78f2001b79e76feee7bfb669a7671242c0a1aa0cfde966ab023b01706"
+    },
+    "native_ui/design/card_ff13609f_0_100.png": {
+      "bytes": 15862,
+      "sha256": "89e33486aff18ad985c4d01e960b374b4cc507e03817f77d4f53050517905a5a"
+    },
+    "native_ui/design/card_ff13609f_0_150.png": {
+      "bytes": 26004,
+      "sha256": "2a32530a36b2d5e08c2b85478486c33ff97c3a5f794010843cd2b382de785e21"
+    },
+    "native_ui/design/card_ff13609f_0_200.png": {
+      "bytes": 41388,
+      "sha256": "0ce2b21adc1c93d3b04de78f907162cd4d44dc447513e3429d8b7211aafc08fa"
+    },
+    "native_ui/design/card_ff13609f_0_300.png": {
+      "bytes": 66913,
+      "sha256": "baef1c70ae5208fa36329313c54bb589d634f32ccdb20e4ed8f2b9da78e460a3"
+    },
+    "native_ui/design/card_ff1f9aff_1_100.png": {
+      "bytes": 28391,
+      "sha256": "e8dee496edc968734b59aaac0946cf8023eef4b83a3f8b4963e33d7b0318681e"
+    },
+    "native_ui/design/card_ff1f9aff_1_150.png": {
+      "bytes": 49444,
+      "sha256": "29a12a61ddc46977ed5ce274f998fbd95ebb0b809d63e3db1aab043715f3e147"
+    },
+    "native_ui/design/card_ff1f9aff_1_200.png": {
+      "bytes": 79888,
+      "sha256": "3d7fb841f748ad8dffd2b8b6f9ff08c2113d12b9acb2f0b063f065096e728a80"
+    },
+    "native_ui/design/card_ff1f9aff_1_300.png": {
+      "bytes": 135502,
+      "sha256": "be8e5e22ed955fdafc93fe01122b7a94e788925fb38336f8044b2de39ef53858"
+    },
+    "native_ui/design/card_ff308d9f_0_100.png": {
+      "bytes": 16783,
+      "sha256": "729d666cb7712c3f9dda7a5f8500c372775aa4c8f6fc4a22907d3235cee79ad2"
+    },
+    "native_ui/design/card_ff308d9f_0_150.png": {
+      "bytes": 27720,
+      "sha256": "d832dff5f5445c7e5eea2fffe91d75ed671bed866b891ff4653f9faa0ca0cf21"
+    },
+    "native_ui/design/card_ff308d9f_0_200.png": {
+      "bytes": 43589,
+      "sha256": "8f0ca4e7f8790f22d93cd321f79b21e4c3296839f5a252f8323ad0c18fdf37cb"
+    },
+    "native_ui/design/card_ff308d9f_0_300.png": {
+      "bytes": 70611,
+      "sha256": "33caf5bc4c5e9073357e995ad5d8bcfb6b47cbb16d43108690611835b8c09667"
+    },
+    "native_ui/design/card_ff35209f_0_100.png": {
+      "bytes": 15521,
+      "sha256": "db34e0d28498ecf519d38405d76d7b2cb5a4b2611a6dd12f8a676a4f8cc58a02"
+    },
+    "native_ui/design/card_ff35209f_0_150.png": {
+      "bytes": 25529,
+      "sha256": "6d9b6a2e12993afa3b074e39e71abb26cdeba1e4457a0432e27e2e4d053ef0bb"
+    },
+    "native_ui/design/card_ff35209f_0_200.png": {
+      "bytes": 39913,
+      "sha256": "5490dff10291d6e30590e8e660e049da7231744593eaf319ce949cd6eb7fcc9e"
+    },
+    "native_ui/design/card_ff35209f_0_300.png": {
+      "bytes": 65282,
+      "sha256": "37fd5d71b60ad10906664a0df7742ec7b3a8d7ff79835722dcf50b0be5a3ddfb"
+    },
+    "native_ui/design/card_ff36526b_0_100.png": {
+      "bytes": 15604,
+      "sha256": "2d3f9c110fe4b7eade3465d50272d50b76c30b9ac81590cf1229e8bbbefe523c"
+    },
+    "native_ui/design/card_ff36526b_0_150.png": {
+      "bytes": 25794,
+      "sha256": "ad48979998ed59d3818ec882eaefadd2d9cba3dadd7f5a581ba329f8c68c7889"
+    },
+    "native_ui/design/card_ff36526b_0_200.png": {
+      "bytes": 40770,
+      "sha256": "5f7686d6aad25f32d29b3a282137a2ebcbfe0784e00ad88d3956157866651119"
+    },
+    "native_ui/design/card_ff36526b_0_300.png": {
+      "bytes": 65937,
+      "sha256": "ee398b1528b885f48629402fd3c0ac85e1291b06b1172a389e6e2dc353f1c6ab"
+    },
+    "native_ui/design/card_ff4de1ff_1_100.png": {
+      "bytes": 29674,
+      "sha256": "bda523be9b69daad3ecc7796fd0daed1bbf89208a8a07b2d386d0b0164ed2569"
+    },
+    "native_ui/design/card_ff4de1ff_1_150.png": {
+      "bytes": 52662,
+      "sha256": "959c94e4f5ac91c8279d38c05e70f52de021bad5a74edf3b20f685650497ea6a"
+    },
+    "native_ui/design/card_ff4de1ff_1_200.png": {
+      "bytes": 82841,
+      "sha256": "92748690f9f9455873f7aa7c8626409b21ba6813cd31558e7b36575a80b13308"
+    },
+    "native_ui/design/card_ff4de1ff_1_300.png": {
+      "bytes": 141458,
+      "sha256": "15f6dfc34c9d3e78d65d254f487a32204c087c1f0397b7c2782745df001addb3"
+    },
+    "native_ui/design/card_ff5533ff_1_100.png": {
+      "bytes": 28232,
+      "sha256": "90017fda61c8568b107b8c6a32e009437c3285a783156761cb42b5889ec5902e"
+    },
+    "native_ui/design/card_ff5533ff_1_150.png": {
+      "bytes": 48973,
+      "sha256": "1ce47a59507cda1cb21c8d80f9fdbe73d608ae36c3c6b23ff35c6fbd2906da48"
+    },
+    "native_ui/design/card_ff5533ff_1_200.png": {
+      "bytes": 79300,
+      "sha256": "e0e2c260fd5194d61d089e41b4e897e5f920016d46541628fc99bf7ba0abe0ba"
+    },
+    "native_ui/design/card_ff5533ff_1_300.png": {
+      "bytes": 134785,
+      "sha256": "22c616b9cf0b98c329b40ca517308e1571778b89381ea5177820fa11873d8672"
+    },
+    "native_ui/design/card_ff559f24_0_100.png": {
+      "bytes": 16070,
+      "sha256": "be5e8a3d126a03c9cfaf917123b1608e453044b16d4c7fd65b86033a5742d2c4"
+    },
+    "native_ui/design/card_ff559f24_0_150.png": {
+      "bytes": 26375,
+      "sha256": "315e43ea664573f7f4608c982df878fa0cad576ea07f19dc7502b83c40891e3c"
+    },
+    "native_ui/design/card_ff559f24_0_200.png": {
+      "bytes": 41756,
+      "sha256": "339ff79dbc1db18d5fd060a14b27bfd32c27b5408fa0af4f630614826d257994"
+    },
+    "native_ui/design/card_ff559f24_0_300.png": {
+      "bytes": 67411,
+      "sha256": "4c2716c4fbcddbf578bd9deb22880c84d381d88f7513bd325a513968db5bda44"
+    },
+    "native_ui/design/card_ff88ff39_1_100.png": {
+      "bytes": 29095,
+      "sha256": "7b2519107fbab17b786cac55c88ca0cf1d6e0dfb1d2723b0a0f59427c0e373f4"
+    },
+    "native_ui/design/card_ff88ff39_1_150.png": {
+      "bytes": 51274,
+      "sha256": "64ce57c9c2a09ce36f43f6efb120ee5582bdab20dbaf6903fd17402de3b0ca4e"
+    },
+    "native_ui/design/card_ff88ff39_1_200.png": {
+      "bytes": 81870,
+      "sha256": "f2d8335edf7bd94b4bbe0389364c809e0b70f62c8b105bc9e8fbc02da6b99c1d"
+    },
+    "native_ui/design/card_ff88ff39_1_300.png": {
+      "bytes": 140157,
+      "sha256": "ece5f625aa76cccce12e6e94b4eb5a29db02ce7eae87e7cf5d0be7e07f7b16e9"
+    },
+    "native_ui/design/history_sprites.png": {
+      "bytes": 119342,
+      "sha256": "f63f3908be3b4f6d75c2953e7c5a84c46f00761899f7333eef958d105279d9e5"
+    },
+    "native_ui/design/reference_card_mode0.png": {
+      "bytes": 23059,
+      "sha256": "b7e6874e809fe71b8cd25d9d3321c1640044fdd5fca30525e13484605d11ac97"
+    },
+    "native_ui/design/reference_card_mode1.png": {
+      "bytes": 44119,
+      "sha256": "4756f78db94700a091e9618b7b1381172b3f82e0085fc6f469938952492171a1"
+    },
+    "native_ui/design/reference_card_mode2.png": {
+      "bytes": 44451,
+      "sha256": "674aea66f2dacada1b7eac08091f53b93a32ba92af4aabdef94cac14c05397e6"
+    },
+    "native_ui/design/reference_card_mode3.png": {
+      "bytes": 44264,
+      "sha256": "029531264b897fc23c362f53cf1cd3d64ac35deaca87d2a72565119302cfbb76"
+    },
+    "native_ui/design/reference_card_mode4.png": {
+      "bytes": 44472,
+      "sha256": "561288fa59e15b9bab273dea94b0de26c79be562c61a24a835adfe3aeb65ea4d"
+    },
+    "native_ui/design/reference_card_mode5.png": {
+      "bytes": 44434,
+      "sha256": "60054e1f44379826cf103b46cd296831a732314244a3dad0781726fe84907325"
+    },
+    "native_ui/design/reference_card_mode6.png": {
+      "bytes": 44430,
+      "sha256": "dba30d7e4d530965f2dd4ff52175f99fde3482c4ef0f3c3eb31dfc1d01fd2a64"
+    },
+    "native_ui/design/reference_card_mode7.png": {
+      "bytes": 44503,
+      "sha256": "01e1bf2fac211f4412b30730be35076c68176d5336462855c74f59ae8af394ef"
+    },
+    "native_ui/design/reference_card_mode8.png": {
+      "bytes": 22277,
+      "sha256": "6a1a75f76cf55dd86cd38e946ca6c8a888b1cd11e0623d98e6e61ea4d66cb19a"
+    },
+    "python/Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll": {
+      "bytes": 307712,
+      "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481"
+    },
+    "python/Library/bin/fftw3.dll": {
+      "bytes": 1967616,
+      "sha256": "d193b4bdc0cf5a4a78c183735e1b6cebb5baa0bbb0cc84da5641fe41c2a8fb9e"
+    },
+    "python/Library/bin/fftw3f.dll": {
+      "bytes": 2087424,
+      "sha256": "100beea3367ae64730a27a108d8008214c5396e1c743a7d9336f799e13c8bcf7"
+    },
+    "python/Library/bin/hackrf-0.dll": {
+      "bytes": 33792,
+      "sha256": "0c883b2cd6b27d0befe5d0425b99a8c9a93633da20e0f599f704653281c54aad"
+    },
+    "python/Library/bin/libusb-1.0.dll": {
+      "bytes": 157696,
+      "sha256": "662123a3c5be757040b14b8919959b91944e0c6226781b48c8e7427911c31078"
+    },
+    "python/Library/bin/pthreadVSE2.dll": {
+      "bytes": 715776,
+      "sha256": "c8dba38b00e40fd4f32648a8a2cd21da46bbe14f4556146cea2549ac56d1aa5f"
+    },
+    "python/Library/bin/rtlsdr.dll": {
+      "bytes": 55296,
+      "sha256": "0fb5001844036537a6394f42daf1594145534515372f7d7c59f0e33e98f296d7"
+    },
+    "python/Library/bin/vcruntime140.dll": {
+      "bytes": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    }
+  }
+}
