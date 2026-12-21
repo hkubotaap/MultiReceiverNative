@@ -1,0 +1,935 @@
+{
+  "schema": "ralcwi-observed-packet-hold-probe-v1",
+  "created_at_local": "2026-10-30T07:50:44.346191+09:00",
+  "selected_positions": [
+    160,
+    193,
+    216
+  ],
+  "schedule": [
+    {
+      "hold_id": "opening_quiet",
+      "donor_packet_index": 282,
+      "donor_symbol_index": 68140,
+      "payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+      "first_frame": 2,
+      "frames": 10,
+      "file_start_seconds": 0.36,
+      "file_end_seconds": 1.16,
+      "core_file_seconds": null,
+      "pitch_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_level_words": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "spectral_candidate_words": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "marker_pitch14_short",
+      "donor_packet_index": 9,
+      "donor_symbol_index": 13833,
+      "payload_hex": "8a0d62f3fcdabfffdc5fe65a64759750bb3ccf3809db83c83f9aa467e58943044b4bfb03",
+      "first_frame": 12,
+      "frames": 20,
+      "file_start_seconds": 1.16,
+      "file_end_seconds": 2.7600000000000002,
+      "core_file_seconds": [
+        1.56,
+        2.3600000000000003
+      ],
+      "pitch_codes": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "opaque_level_words": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "marker_pitch17_long",
+      "donor_packet_index": 2,
+      "donor_symbol_index": 12489,
+      "payload_hex": "8f16028104735cdbf97b265887dacf5dd035c9a007aa9c663cf138dc43098dd1f016cb13",
+      "first_frame": 32,
+      "frames": 30,
+      "file_start_seconds": 2.7600000000000002,
+      "file_end_seconds": 5.16,
+      "core_file_seconds": [
+        3.16,
+        4.76
+      ],
+      "pitch_codes": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "opaque_level_words": [
+        10,
+        27,
+        10,
+        27
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "separator_0",
+      "donor_packet_index": 282,
+      "donor_symbol_index": 68140,
+      "payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+      "first_frame": 62,
+      "frames": 10,
+      "file_start_seconds": 5.16,
+      "file_end_seconds": 5.96,
+      "core_file_seconds": null,
+      "pitch_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_level_words": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "spectral_candidate_words": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "bit160_1_A",
+      "donor_packet_index": 181,
+      "donor_symbol_index": 47993,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf250f9adc6c7d1321dce39881d7e37adf1f",
+      "first_frame": 72,
+      "frames": 30,
+      "file_start_seconds": 5.96,
+      "file_end_seconds": 8.36,
+      "core_file_seconds": [
+        6.36,
+        7.959999999999999
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        4,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 160,
+      "state": "A",
+      "state_bit_value": 0
+    },
+    {
+      "hold_id": "bit160_2_B",
+      "donor_packet_index": 258,
+      "donor_symbol_index": 63343,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf258f9adc6c7d1321dce39881d7e37adf1f",
+      "first_frame": 102,
+      "frames": 30,
+      "file_start_seconds": 8.36,
+      "file_end_seconds": 10.76,
+      "core_file_seconds": [
+        8.76,
+        10.36
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        5,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 160,
+      "state": "B",
+      "state_bit_value": 1
+    },
+    {
+      "hold_id": "bit160_3_B",
+      "donor_packet_index": 258,
+      "donor_symbol_index": 63343,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf258f9adc6c7d1321dce39881d7e37adf1f",
+      "first_frame": 132,
+      "frames": 30,
+      "file_start_seconds": 10.76,
+      "file_end_seconds": 13.16,
+      "core_file_seconds": [
+        11.16,
+        12.76
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        5,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 160,
+      "state": "B",
+      "state_bit_value": 1
+    },
+    {
+      "hold_id": "bit160_4_A",
+      "donor_packet_index": 181,
+      "donor_symbol_index": 47993,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf250f9adc6c7d1321dce39881d7e37adf1f",
+      "first_frame": 162,
+      "frames": 30,
+      "file_start_seconds": 13.16,
+      "file_end_seconds": 15.559999999999999,
+      "core_file_seconds": [
+        13.56,
+        15.159999999999998
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        4,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 160,
+      "state": "A",
+      "state_bit_value": 0
+    },
+    {
+      "hold_id": "separator_160",
+      "donor_packet_index": 282,
+      "donor_symbol_index": 68140,
+      "payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+      "first_frame": 192,
+      "frames": 10,
+      "file_start_seconds": 15.559999999999999,
+      "file_end_seconds": 16.36,
+      "core_file_seconds": null,
+      "pitch_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_level_words": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "spectral_candidate_words": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "bit193_1_A",
+      "donor_packet_index": 174,
+      "donor_symbol_index": 46649,
+      "payload_hex": "8ea64ec100dfacdfdddda25a8750db1db236a3188f5ba4483d9861ace10f891ce35ef736",
+      "first_frame": 202,
+      "frames": 30,
+      "file_start_seconds": 16.36,
+      "file_end_seconds": 18.759999999999998,
+      "core_file_seconds": [
+        16.759999999999998,
+        18.36
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        27,
+        10,
+        10,
+        4
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 193,
+      "state": "A",
+      "state_bit_value": 0
+    },
+    {
+      "hold_id": "bit193_2_B",
+      "donor_packet_index": 184,
+      "donor_symbol_index": 48569,
+      "payload_hex": "8ea64ec100dfacdfdddda25a8750db1db236a3188f5ba4487d9861ace10f891ce35ef736",
+      "first_frame": 232,
+      "frames": 30,
+      "file_start_seconds": 18.759999999999998,
+      "file_end_seconds": 21.16,
+      "core_file_seconds": [
+        19.159999999999997,
+        20.76
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        27,
+        10,
+        10,
+        4
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 193,
+      "state": "B",
+      "state_bit_value": 1
+    },
+    {
+      "hold_id": "bit193_3_B",
+      "donor_packet_index": 184,
+      "donor_symbol_index": 48569,
+      "payload_hex": "8ea64ec100dfacdfdddda25a8750db1db236a3188f5ba4487d9861ace10f891ce35ef736",
+      "first_frame": 262,
+      "frames": 30,
+      "file_start_seconds": 21.16,
+      "file_end_seconds": 23.56,
+      "core_file_seconds": [
+        21.56,
+        23.16
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        27,
+        10,
+        10,
+        4
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 193,
+      "state": "B",
+      "state_bit_value": 1
+    },
+    {
+      "hold_id": "bit193_4_A",
+      "donor_packet_index": 174,
+      "donor_symbol_index": 46649,
+      "payload_hex": "8ea64ec100dfacdfdddda25a8750db1db236a3188f5ba4483d9861ace10f891ce35ef736",
+      "first_frame": 292,
+      "frames": 30,
+      "file_start_seconds": 23.56,
+      "file_end_seconds": 25.96,
+      "core_file_seconds": [
+        23.959999999999997,
+        25.560000000000002
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        27,
+        10,
+        10,
+        4
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 193,
+      "state": "A",
+      "state_bit_value": 0
+    },
+    {
+      "hold_id": "separator_193",
+      "donor_packet_index": 282,
+      "donor_symbol_index": 68140,
+      "payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+      "first_frame": 322,
+      "frames": 10,
+      "file_start_seconds": 25.96,
+      "file_end_seconds": 26.76,
+      "core_file_seconds": null,
+      "pitch_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_level_words": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "spectral_candidate_words": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "bit216_1_A",
+      "donor_packet_index": 133,
+      "donor_symbol_index": 38398,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf250f9adc687d13215ce398a1d7e37adf1f",
+      "first_frame": 332,
+      "frames": 30,
+      "file_start_seconds": 26.76,
+      "file_end_seconds": 29.16,
+      "core_file_seconds": [
+        27.16,
+        28.76
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        4,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 216,
+      "state": "A",
+      "state_bit_value": 0
+    },
+    {
+      "hold_id": "bit216_2_B",
+      "donor_packet_index": 205,
+      "donor_symbol_index": 52789,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf250f9adc687d1321dce398a1d7e37adf1f",
+      "first_frame": 362,
+      "frames": 30,
+      "file_start_seconds": 29.16,
+      "file_end_seconds": 31.56,
+      "core_file_seconds": [
+        29.56,
+        31.16
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        4,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 216,
+      "state": "B",
+      "state_bit_value": 1
+    },
+    {
+      "hold_id": "bit216_3_B",
+      "donor_packet_index": 205,
+      "donor_symbol_index": 52789,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf250f9adc687d1321dce398a1d7e37adf1f",
+      "first_frame": 392,
+      "frames": 30,
+      "file_start_seconds": 31.56,
+      "file_end_seconds": 33.96,
+      "core_file_seconds": [
+        31.959999999999997,
+        33.56
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        4,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 216,
+      "state": "B",
+      "state_bit_value": 1
+    },
+    {
+      "hold_id": "bit216_4_A",
+      "donor_packet_index": 133,
+      "donor_symbol_index": 38398,
+      "payload_hex": "9b144a011cd3acddb559225a0750df5cbf30cf250f9adc687d13215ce398a1d7e37adf1f",
+      "first_frame": 422,
+      "frames": 30,
+      "file_start_seconds": 33.96,
+      "file_end_seconds": 36.36000000000001,
+      "core_file_seconds": [
+        34.36,
+        35.96000000000001
+      ],
+      "pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "opaque_level_words": [
+        4,
+        27,
+        27,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": 216,
+      "state": "A",
+      "state_bit_value": 0
+    },
+    {
+      "hold_id": "separator_216",
+      "donor_packet_index": 282,
+      "donor_symbol_index": 68140,
+      "payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+      "first_frame": 452,
+      "frames": 10,
+      "file_start_seconds": 36.36000000000001,
+      "file_end_seconds": 37.160000000000004,
+      "core_file_seconds": null,
+      "pitch_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_level_words": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "spectral_candidate_words": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "marker_pitch14_end",
+      "donor_packet_index": 9,
+      "donor_symbol_index": 13833,
+      "payload_hex": "8a0d62f3fcdabfffdc5fe65a64759750bb3ccf3809db83c83f9aa467e58943044b4bfb03",
+      "first_frame": 462,
+      "frames": 30,
+      "file_start_seconds": 37.160000000000004,
+      "file_end_seconds": 39.56,
+      "core_file_seconds": [
+        37.56,
+        39.160000000000004
+      ],
+      "pitch_codes": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "opaque_level_words": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "spectral_candidate_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    },
+    {
+      "hold_id": "closing_quiet",
+      "donor_packet_index": 282,
+      "donor_symbol_index": 68140,
+      "payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+      "first_frame": 492,
+      "frames": 10,
+      "file_start_seconds": 39.56,
+      "file_end_seconds": 40.36000000000001,
+      "core_file_seconds": null,
+      "pitch_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_level_words": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "spectral_candidate_words": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contrast_position": null,
+      "state": null,
+      "state_bit_value": null
+    }
+  ],
+  "call_structure": {
+    "CSM": "200100001",
+    "anchors": {
+      "14": 9,
+      "17": 2
+    },
+    "quiet_donor_index": 282,
+    "control_msg_types_copied": [
+      0,
+      10
+    ],
+    "trusted_identity_policy_changed": false,
+    "pich_frames": 2,
+    "traffic_frames": 500,
+    "frame_seconds": 0.08,
+    "packet_repetition_is_four_subframe_cycle": true,
+    "codec_subframe_seconds": 0.02,
+    "lead_and_tail_seconds_each": 0.2,
+    "file_seconds": 40.56,
+    "hardware_decoding_of_new_sequence_tested": false
+  },
+  "source_files": {
+    "corpus_base": {
+      "path": "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\research\\ralcwi\\corpus\\20261030_022808_sync190\\djdp10_022808_base.npz",
+      "sha256": "d3cb768e526ce76afa6f2a7124345578949ca9d1a7d638cd786d22db7d946352"
+    },
+    "corpus_comparison": {
+      "path": "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\research\\ralcwi\\corpus\\20261030_022808_sync190\\djdp10_022808_pre2800.npz",
+      "sha256": "058186cbd6913c89bf522190c690368f0baed69e986b3cfae2fcd42b09cc92bf"
+    },
+    "frame_rows": {
+      "path": "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\research\\ralcwi\\captures\\20261030_022808_sync190\\normalized_frames_base.jsonl",
+      "sha256": "368d796d85a941eedb24d142db90a425ea2ac793de63f609ec3f2617f3d17bd5"
+    },
+    "matrix": {
+      "path": "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\research\\ralcwi\\results\\125740_empirical_constraints.npz",
+      "sha256": "056972647380a3301f272fd52a4844c149745f6cf0e673ef7836ca25d5c3460f"
+    },
+    "layout": {
+      "path": "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\research\\ralcwi\\results\\modular_pipeline_20261030_v2\\parameters.json",
+      "sha256": "21fa53f2a3c1d4651d48ef3a041d7b202635aba3703376d00d4d5e3f4b330ec8"
+    },
+    "source_IQ": {
+      "path": "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\std98_data\\iq_capture\\20261030_022808.cf32",
+      "sha256": "2c62151ab77c3cd11a53a02193bd82cc2fc7ec56d5b04f9b168650d1987fdbf8"
+    }
+  },
+  "contrasts": [
+    {
+      "physical_position": 160,
+      "role": "previously_level_sensitive_positive_control",
+      "pair": {
+        "physical_position": 160,
+        "a_packet_index": 181,
+        "b_packet_index": 258,
+        "a_observed_indices": [
+          181,
+          240
+        ],
+        "b_observed_indices": [
+          258
+        ],
+        "observation_counts": [
+          2,
+          1
+        ],
+        "score": [
+          1,
+          3
+        ],
+        "differing_bits": [
+          160
+        ],
+        "empirically_covered_bits_differ": 0,
+        "uncovered_bits_independently_verified": false
+      },
+      "order": "ABBA",
+      "A_bit": 0,
+      "B_bit": 1,
+      "two_distinct_observed_payloads_only": true,
+      "hamming_distance": 1,
+      "same_pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "same_protected_192_bits": true,
+      "expected_direction_or_effect_for_unknown_bit": null
+    },
+    {
+      "physical_position": 193,
+      "role": "unknown_bit",
+      "pair": {
+        "physical_position": 193,
+        "a_packet_index": 174,
+        "b_packet_index": 184,
+        "a_observed_indices": [
+          174,
+          203
+        ],
+        "b_observed_indices": [
+          184,
+          266
+        ],
+        "observation_counts": [
+          2,
+          2
+        ],
+        "score": [
+          2,
+          4
+        ],
+        "differing_bits": [
+          193
+        ],
+        "empirically_covered_bits_differ": 0,
+        "uncovered_bits_independently_verified": false
+      },
+      "order": "ABBA",
+      "A_bit": 0,
+      "B_bit": 1,
+      "two_distinct_observed_payloads_only": true,
+      "hamming_distance": 1,
+      "same_pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "same_protected_192_bits": true,
+      "expected_direction_or_effect_for_unknown_bit": null
+    },
+    {
+      "physical_position": 216,
+      "role": "unknown_bit",
+      "pair": {
+        "physical_position": 216,
+        "a_packet_index": 133,
+        "b_packet_index": 205,
+        "a_observed_indices": [
+          133
+        ],
+        "b_observed_indices": [
+          205,
+          263
+        ],
+        "observation_counts": [
+          1,
+          2
+        ],
+        "score": [
+          1,
+          3
+        ],
+        "differing_bits": [
+          216
+        ],
+        "empirically_covered_bits_differ": 0,
+        "uncovered_bits_independently_verified": false
+      },
+      "order": "ABBA",
+      "A_bit": 0,
+      "B_bit": 1,
+      "two_distinct_observed_payloads_only": true,
+      "hamming_distance": 1,
+      "same_pitch_codes": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "same_protected_192_bits": true,
+      "expected_direction_or_effect_for_unknown_bit": null
+    }
+  ],
+  "frozen_analysis_plan": {
+    "primary_unit": "whole repeated 80ms packet cycle, averaged over the stable hold core",
+    "not_twenty_ms_teacher_labels": true,
+    "exclude_each_hold_boundary_seconds": 0.4,
+    "audio_clock_association": "asymmetric marker and quiet timing; retain all compatible clocks",
+    "accept_audio_window_only_if_same_hold_under_all_clock_candidates": true,
+    "IQ_check": "ordered frame occurrences; exact intended payload plus CRC/RICH, no bit repair",
+    "maximum_payload_mismatch_in_an_accepted_window": 0,
+    "minimum_exact_IQ_core_frame_fraction": 0.95,
+    "minimum_valid_acoustic_core_fraction": 0.75,
+    "metrics": [
+      "harmonic fundamental Hz and cents",
+      "recorded RMS dBFS",
+      "32-bin relative envelope dB"
+    ],
+    "contrast": "mean of two B hold summaries minus mean of two A hold summaries",
+    "repeat_control": "compare A1 versus A2, B1 versus B2, and within-hold time trends",
+    "envelope_distance": "RMS dB difference of mean 32-bin relative envelopes",
+    "independent_replay_repetition_required_before_semantic_promotion": true,
+    "no_effect_means": "no resolved effect in this donor/state/recording; does not prove unused bit",
+    "overlapping_windows_are_not_independent_samples": true,
+    "no_new_table_or_bit_semantics_until_hardware_recording": true
+  },
+  "changes_to_observed_payload_bits": false,
+  "synthetic_unobserved_codewords_created": false,
+  "header_payload_recombination_and_hold_order_are_new": true,
+  "uncovered_bits_or_vendor_FEC_verified": false,
+  "hardware_compatibility_verified": false,
+  "RF_transmission_performed": false,
+  "receiver_or_gain_settings_changed": false,
+  "software_speech_decoder_complete": false
+}

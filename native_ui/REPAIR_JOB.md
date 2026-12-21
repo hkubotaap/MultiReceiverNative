@@ -1,0 +1,17 @@
+# Native repair job validation and committed-row counts
+
+2026-12-03: Package 1 remains in progress. Native staged-output context now owns secret T98RAW03 header validation, committed frame/key-wait counters, expected sample length and final tail/PCM-byte consistency checks. `core/audio/repair_job.py` supplies the reference adapter for older DLLs/plain wave writers. No decoder options or JSON fields are removed.
+
+A frame's waiting evidence and frame flag travel in the existing combined PCM/metadata call. The C count commits only after both writes succeed. Python reads a borrowed three-uint64 status view for the next packet index, without an extra per-frame DLL call. Begin/progress-pointer/end checks occur once per job. Before freeing the output context, scalar progress is copied and the borrowed view detached; post-close properties use cached Python integers. Calls remain serialized on the repair worker. Semantic header/timeline failures abort private stages; finish requires a validated end and exact PCM byte count. Ordinary non-job staged writers remain supported.
+
+JSON parsing/metadata transformation, row iteration, decoder dispatch, raw reads and the final publication/no-wait branch remain Python orchestration. This is not completion of the repair package. Existing C input/output/publication adapters remain active. Reference counters preserve the previous behavior when the new job symbols are absent.
+
+Also fixed an independently reproduced metadata bug: recording_quality.c used the multi-character literal 'Q_F' as the upper bound for hexadecimal A..F. Invalid escapes such as \u00GG were accepted by the native ordinary-playback quality reader while json.loads rejected them. The bound is now 'F'. Four invalid escape cases, both alone and before valid quality rows, match the reference. Valid metadata semantics are unchanged. Repair still uses Python JSON parsing and was already rejecting such escapes.
+
+Validation: header/tail/sample-count failures, incomplete decoded PCM, native/reference output/count equality, safe post-close counters and old-job-symbol fallback covered. Actual default/Koeori repair regression files match. Direct C job begin/count/wait/end checks are part of native_repair_output. Related pytest 114 passed, bundled job standalone passed, native CTests 21 passed; whitespace diff check passed.
+
+Fair bundled benchmark compares the original inline Python header/count/wait/timeline logic reconstructed as a saved reference function against the C job path, with identical native IO, decoder and publication. 120-burst complete restoration: median 89.989ms reference -> 89.383ms native; 20 alternating measured trials after warmup, exact WAV/EDU bytes. Treat whole-job speed as effectively unchanged. Additional native job state is a fixed three counters and mode/check flags; no recording-length allocation or additional per-frame native call. Artifacts: `D:/ai/ambe_ai/tmp/repair_job_20261203_v1`.
+
+Before editing, read-only module inventory confirmed the restarted receiver controller had native_service_4cc34ced5b051831.dll and ipc_framing_926ffd2c70e8529e.dll loaded; receiving services also had that IPC library loaded. No claim was made that a stale legacy PNG log entry was a new receiver error. No receiver was stopped/restarted, no physical audio output or UI/model changes performed. New staged job/quality libraries take effect on a new process start.
+
+Job library: `listening_dsp_90031850c2f94abc.dll`; quality library: `recording_io_70998182a5b0a2fe.dll`.

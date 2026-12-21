@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-17",
+  "purpose": "Unmodified independent AMBE+2 baseline before playback optimization and experimental phase synthesis",
+  "files_sha256": {
+    "bitio.py": "15733c0a0968656549270c91d71c91ed301097735e398bc98d082caf1c965da9",
+    "decoder.py": "d6ff8710b79528440a2bb727f815a359b22247df6f6fba3f56e18ccc46c2a2f7",
+    "encoder.py": "9870d08bf1f44a7e23adec5b179fa8f5ea5d3d6e70fc58ec9075914d0858668c",
+    "fast.py": "f43fadaace433b9671435308606110476d891709a378a4b536cb30d406720a8f",
+    "_ambe2c.dll": "a4703d9bba2a1560549a36dfb2fec40f325ba58aae6098fcae4f274465c26fb8",
+    "_tables.py": "160b02dad93d2fe7b7fba29d6ee72eab7b801570250e07bcf10a082e203cf9bb",
+    "__init__.py": "99f6d761d7510966958a9c4ddba85fa978f5daaa586f657395f611af2956efee",
+    "c\\ambe2.c": "db97e9da62ee6b6957266884a9ee47e30988ad1f6fa6fdf4bb4ce60680772ac6",
+    "c\\ambe2.h": "113d2c23c857076f722889bea9d69870fbf26d19f3f00b77a4da1f32c1908e3c",
+    "c\\ambe2_tables.h": "8912537ed268e250387228e8971fe388842987db6733807cc0360ad619b51951"
+  }
+}

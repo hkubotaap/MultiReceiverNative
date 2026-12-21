@@ -1,0 +1,17 @@
+# Buffered native output for repair stages
+
+2026-12-03: `src/repair_output.c` supplies buffered private WAV/EDU output for key restoration. It duplicates the two already-open, truncated stage handles, keeps 64KiB per sink and finalizes a canonical mono PCM16/8k WAV header only after successful processing. UTF-8 metadata LF is converted to CRLF in C. These are private replacement stages, not the live recording writer; no live WAV header-validity behavior changes.
+
+`core/audio/repair_output.py` retains the wave/text methods used by recording_repair. It freezes pending PCM until the same row's metadata is ready, then submits PCM and UTF-8 text in one C call. At most one pending PCM chunk is retained in Python; consecutive PCM-only writes flush the previous chunk in order. This changes output buffering only, with no future-frame input or decoder-policy change. JSON construction and the selected VoicePlayback decoder still run as before.
+
+Normal context exit finishes buffers/header, destroys the native context and closes source handles before source-stamp validation or publication. On body/write/finish failure it discards native buffers, closes duplicate handles and lets existing temporary-file cleanup remove stages. An IO failure poisons the context; it is never retried through a different writer. Destroy does not flush. Finite RIFF limits and PCM16 alignment are checked before copying. Old DLLs without the combined-row capability use the original TextIO/wave path.
+
+Validation: byte-exact WAV and UTF-8/CRLF EDU versus the original writer across empty output, zero PCM, mixed chunks, 64KiB crossings, large text, Unicode and emoji. Mutable pending PCM is frozen. Tests cover abort closure, write-after-close, actual read-only finish failure, poisoned context and old-capability fallback. Real secret-recording repair with both default and Koeori C engines matches original WAV/EDU bytes, keeps RAW immutable and leaves no stage files. Invalid JSON and no-key-wait paths preserve original files. Related pytest 127 passed; bundled standalone passed; CTests 19 passed. Native tests additionally prove duplicated handles survive original-handle closure and oversize RIFF input is rejected without dereferencing its large length.
+
+Bundled benchmark: 2000 PCM/metadata outputs plus open/finalize/close, excluding decoding and JSON construction, median 10.245ms reference -> 9.794ms native (20 alternating measured samples after warmup). Actual 120-burst key restoration including default re-decode, validation and native publication measured 96.615ms -> 96.015ms (10 measured samples). WAV/EDU bytes match. Full repair speed is effectively unchanged; this is an IO migration, not a large synthesis-speed improvement. Artifacts/script: `D:/ai/ambe_ai/tmp/repair_output_20261203_v1`.
+
+RAW reading, EDU JSON parsing/serialization, row iteration, selected decoder orchestration, repair queue/thread and source validation still remain Python. No UI changes, receiver stop/restart, physical audio tests, model changes or updates to the original comparison project.
+
+Staged library: `listening_dsp_eb6ed21cfb1de118.dll`; selected on a new process start.
+
+2026-12-03 update: a canonical native row-output bridge now binds the loaded DSP job writer directly while preserving pending PCM, error/counter behavior and fallback for overridden/old outputs. See [REPAIR_SINK.md](REPAIR_SINK.md).

@@ -1,0 +1,25 @@
+{
+  "variant": "phase",
+  "command": [
+    "C:\\Users\\creli\\radioconda\\Library\\mingw-w64\\bin\\gcc.exe",
+    "-DAMBE2_EXPERIMENTAL_PHASE=1",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-shared",
+    "-o",
+    "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\app\\vendor\\ambe2\\_ambe2phaseshelf.dll",
+    "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\app\\vendor\\c\\ambe2.c",
+    "-lm",
+    "-static",
+    "-static-libgcc"
+  ],
+  "compiler": "gcc.exe (Rev5, Built by MSYS2 project) 5.3.0",
+  "dll_sha256": "89220dd82245ca6ca5ecb5ce43d7c3d092afede5f4508df88c9806dabd8faa15",
+  "sources_sha256": {
+    "c\\ambe2.c": "ef7fd5478e24e4846976ce0a56219896e1ef60af9cfe430a88fc078a14f0131b",
+    "c\\ambe2.h": "308cf95b7431ee9c51d6c9add95a9a074362b2f75f04186a22289500842fe504",
+    "c\\ambe2_tables.h": "8912537ed268e250387228e8971fe388842987db6733807cc0360ad619b51951"
+  }
+}

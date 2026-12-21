@@ -1,0 +1,51 @@
+# HackRF One
+# Great Scott Gadgets HackRF, driven directly through libhackrf.
+# Verified on Windows (radioconda). freq_err_offset is per-unit calibration and
+# is intentionally omitted -- measure it for your own radio and set it in a copy.
+[sdr]
+driver = "hackrf"
+# HackRF cannot sample below 2 MHz.
+sample_rate = 2000000
+# The full 97-channel 351 MHz raster is 351.03125-351.63125 MHz.
+# Slot 49 is at the centre; the 128-bin PFB leaves guard bins at both edges.
+center_freq = 351331250
+# HackRF has no hardware AGC; software control adjusts gain from IQ level.
+agc = false
+auto_gain = true
+# Initial stage values. Automatic mode controls all three stages at runtime.
+# LNA: 0..40 dB (8 dB steps); VGA: 0..62 dB (2 dB steps); AMP: on/off.
+gain_element = ""
+tuner_gain = 80
+lna_gain = 40
+vga_gain = 40
+amp = false
+# bandwidth unset -> follows sample_rate, filtering out everything that would
+# alias into the captured span.
+# lo_offset unset -> the LO goes +350 kHz into the guard bins (its noise raised
+# the centre channel's floor 8.6 dB); lo_offset = 0 tunes to the centre.
+
+[channelizer]
+num_channels = 97
+pfb_num_channels = 128
+
+[demod]
+# Absolute dB, so it depends on this radio's gain/scaling. This is a starting
+# point for gain 80: if channels never open, lower it (more negative); if noise
+# opens them constantly, raise it. Check against live traffic.
+squelch_threshold = -45
+
+# 受信方式（帯域ごとの変調方式とボコーダ）。STD-T99 コミュニティ無線の2群（各9ch）を登録済み:
+#   t99_142 = 142.934375-142.984375 MHz (CH1-9)、t99_146 = 146.934375-146.984375 MHz (CH10-18、CH18が呼出)
+# 帯域は受信画面の「帯域」で切り替えます。ほかの帯域は帯域の定義（codec = "auto"）に従います。
+[reception.t99_142]
+codec = "tokuder"
+modulation = "4fsk"
+
+[reception.t99_146]
+codec = "tokuder"
+modulation = "4fsk"
+
+# 全18ch同時受信（HackRF等の8 MS/s以上対応機。RTL-SDR非対応）。
+[reception.t99]
+codec = "tokuder"
+modulation = "4fsk"

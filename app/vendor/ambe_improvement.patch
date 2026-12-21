@@ -1,0 +1,484 @@
+--- a/ambe2/decoder.py
++++ b/ambe2/decoder.py
+@@ -473,7 +473,7 @@
+     if value is True:
+         return HIGH_BAND_GAIN
+     if isinstance(value, (int, float)) and not isinstance(value, bool) \
+-            and math.isfinite(value) and 1.0 <= value <= SHELF_MAX_GAIN:
++            and 1.0 <= value <= SHELF_MAX_GAIN and math.isfinite(value):
+         return float(value)
+     raise InputInvalid(f"shelf must be True/False or a gain in 1.0..{SHELF_MAX_GAIN}")
+ 
+@@ -488,8 +488,13 @@
+     """
+ 
+     def __init__(self, shelf=False):
+-        self.shelf = shelf_gain(shelf)
++        self._shelf = shelf_gain(shelf)
+         self.state = DecoderState()
++
++    @property
++    def shelf(self):
++        """Fixed rendering gain; construct a new stream to select another gain."""
++        return self._shelf
+ 
+     def reset(self):
+         self.state = DecoderState()
+--- a/ambe2/fast.py
++++ b/ambe2/fast.py
+@@ -10,6 +10,9 @@
+ Build the library with ``python tools/build_c.py``. The C port matches the Python
+ reference exactly in all integer state and decisions; floats agree to rounding
+ (tests/test_c_port.py).
++
++Decoder() retains reference synthesis. PhaseDecoder() uses the regenerated-phase
++DLL adopted for application playback; its historical profile ID is preserved.
+ """
+ import ctypes
+ import math
+@@ -22,7 +25,10 @@
+ from .decoder import (HIGH_BAND_GAIN, PROFILE_ID, SHELF_PROFILE_ID, SOFT_PROFILE_ID,
+                       DecoderState, FrameResult, NumericInvalid, shelf_gain)
+ 
+-_LIB_PATH = Path(__file__).with_name("_ambe2c.dll" if os.name == "nt" else "_ambe2c.so")
++# Distinct filenames preserve the DLLs already loaded by a running receiver.
++_LIB_PATH = Path(__file__).with_name("_ambe2cshelf.dll" if os.name == "nt" else "_ambe2cshelf.so")
++_PHASE_LIB_PATH = Path(__file__).with_name("_ambe2phaseshelf.dll" if os.name == "nt" else "_ambe2phaseshelf.so")
++PHASE_PROFILE_ID = "HR-EXPERIMENTAL-REGENERATED-PHASE-v1"
+ FORMAT_CODES = {"DIBIT36": 0, "CODE72": 1, "INFO49": 2, "T49": 3}
+ _ACTIONS = ("VOICE", "SILENCE", "REPEAT", "MUTED", "TONE", "ZERO_TONE")
+ _WIRES = ("VOICE", "SILENCE", "TONE", "ZERO_TONE", "ERASURE", "INVALID_TONE_MARKER",
+@@ -64,12 +70,15 @@
+ 
+ _ARRAYS = ("last_lambda", "prev_v", "prev_vbar", "prev_M", "prev_E", "phi", "psi", "uw_prev")
+ _lib = None
+-
+-
+-def _load():
+-    global _lib
+-    if _lib is None and _LIB_PATH.exists():
+-        lib = ctypes.CDLL(str(_LIB_PATH))
++_phase_lib = None
++
++
++def _load(phase=False):
++    global _lib, _phase_lib
++    cached = _phase_lib if phase else _lib
++    path = _PHASE_LIB_PATH if phase else _LIB_PATH
++    if cached is None and path.exists():
++        lib = ctypes.CDLL(str(path))
+         lib.ambe2_create.restype = ctypes.c_void_p
+         lib.ambe2_create_shelf.restype = ctypes.c_void_p
+         lib.ambe2_create_shelf.argtypes = [ctypes.c_double]
+@@ -90,20 +99,27 @@
+         if lib.ambe2_state_size() != ctypes.sizeof(State):
+             raise ImportError("ambe2_state layout mismatch between c/ambe2.h and fast.py")
+         if lib.ambe2_high_band_gain() != HIGH_BAND_GAIN:
+-            raise ImportError("high-band shelf gain differs between c/ambe2.h and decoder.py")
+-        _lib = lib
+-    return _lib
+-
+-
+-def available():
+-    return _load() is not None
++            raise ImportError("high-band shelf gain differs between DLL and decoder.py")
++        if phase:
++            lib.ambe2_synthesis_profile.restype = ctypes.c_char_p
++            if lib.ambe2_synthesis_profile().decode() != PHASE_PROFILE_ID:
++                raise ImportError("regenerated-phase synthesis profile mismatch")
++            _phase_lib = lib
++        else:
++            _lib = lib
++        cached = lib
++    return cached
++
++
++def available(phase=False):
++    return _load(phase) is not None
+ 
+ 
+ def spec_sha256():
+     return _load().ambe2_spec_sha256().decode()
+ 
+ 
+-def _meta_dict(m):
++def _meta_dict(m, phase=False, shelf=1.0):
+     meta = {"profile": PROFILE_ID, "frame_index": m.frame_index, "quality": _ORIGINS[m.origin],
+             "e0": None if m.e0 < 0 else m.e0, "e1": None if m.e1 < 0 else m.e1,
+             "T": None if m.T < 0 else m.T}
+@@ -125,21 +141,55 @@
+                     VM="inf" if math.isinf(m.VM) else m.VM, AM=m.AM, aM=m.aM,
+                     v=tuple(m.v[:m.L]), vbar=tuple(m.vbar[:m.L]))
+     meta.update(wire_type=_WIRES[m.wire], action=_ACTIONS[m.action], R=m.R, invalid_run=m.invalid_run)
++    if phase:
++        meta["profile"] = PHASE_PROFILE_ID
++        meta["synthesis_experimental"] = True
++    if shelf != 1.0:
++        meta.update(render_profile=SHELF_PROFILE_ID, shelf=shelf)
+     return meta
++
++
++class PlaybackResult:
++    """Owned PCM plus lazy diagnostics. No float PCM allocation/conversion.
++
++    Metadata is a per-event snapshot, so reading it after the next decode is
++    safe. The PCM copy is intentional: callers retain frames for concatenation.
++    """
++    __slots__ = ("pcm", "action", "_raw", "_phase", "_shelf", "_meta")
++
++    def __init__(self, pcm, raw, phase, shelf=1.0):
++        self.pcm, self.action = pcm, _ACTIONS[raw.action]
++        self._raw, self._phase, self._meta = raw, phase, None
++        self._shelf = shelf
++
++    @property
++    def meta(self):
++        if self._meta is None:
++            self._meta = _meta_dict(self._raw, self._phase, self._shelf)
++        return self._meta
+ 
+ 
+ class Decoder:
+     """C-backed decoder with the interface of ambe2.decoder.Decoder."""
+ 
+-    def __init__(self, shelf=False):
+-        lib = _load()
++    def __init__(self, phase=False, shelf=False):
++        self._shelf = shelf_gain(shelf)
++        lib = _load(phase)
+         if lib is None:
+-            raise ImportError(f"C port not built: {_LIB_PATH} (run tools/build_c.py)")
++            path = _PHASE_LIB_PATH if phase else _LIB_PATH
++            raise ImportError(f"C port not built: {path} (run tools/build_c.py)")
+         self._lib = lib
+-        self.shelf = shelf_gain(shelf)
+-        self._h = lib.ambe2_create_shelf(self.shelf)
++        self._phase = phase
++        self._h = lib.ambe2_create_shelf(self._shelf)
+         if not self._h:
+-            raise MemoryError("ambe2_create_shelf failed")
++            raise MemoryError("ambe2_create failed")
++        self._pcm = (ctypes.c_int16 * 160)()
++        self._pcm_view = np.frombuffer(self._pcm, dtype="<i2")
++        self._float = None  # allocated only by the diagnostic decode() API
++
++    @property
++    def shelf(self):
++        return self._shelf
+ 
+     def __del__(self):
+         h, self._h = getattr(self, "_h", None), None
+@@ -174,8 +224,20 @@
+ 
+     def decode(self, data=None, fmt="DIBIT36", quality=None, declared_clean=False, missing=False,
+                soft_codeword=None):
+-        pcm = (ctypes.c_int16 * 160)()
+-        flt = (ctypes.c_double * 160)()
++        if self._float is None:
++            self._float = (ctypes.c_double * 160)()
++            self._float_view = np.frombuffer(self._float, dtype=float)
++        meta = self._decode_into(data, fmt, quality, declared_clean, missing, soft_codeword, self._float)
++        return FrameResult(self._pcm_view.copy(), self._float_view.copy(), _meta_dict(meta, self._phase, self._shelf))
++
++    def decode_playback(self, data=None, fmt="DIBIT36", quality=None, declared_clean=False, missing=False,
++                        soft_codeword=None):
++        """Same event/state/PCM as decode(); float PCM and diagnostics stay lazy."""
++        meta = self._decode_into(data, fmt, quality, declared_clean, missing, soft_codeword, None)
++        return PlaybackResult(self._pcm_view.copy(), meta, self._phase, self._shelf)
++
++    def _decode_into(self, data, fmt, quality, declared_clean, missing, soft_codeword, flt):
++        pcm = self._pcm
+         meta = Meta()
+         if missing:
+             if data is not None or soft_codeword is not None:
+@@ -212,8 +274,11 @@
+             raise InputInvalid("INPUT_INVALID (C port)")
+         if rc == -2:
+             raise NumericInvalid("NUMERIC_INVALID (C port)")
+-        out = _meta_dict(meta)
+-        if self.shelf != 1.0:
+-            out.update(render_profile=SHELF_PROFILE_ID, shelf=self.shelf)
+-        return FrameResult(np.frombuffer(bytes(pcm), dtype="<i2").copy(),
+-                           np.frombuffer(bytes(flt), dtype=float).copy(), out)
++        return meta
++
++
++class PhaseDecoder(Decoder):
++    """Regenerated-phase synthesis used by default for application playback."""
++
++    def __init__(self, shelf=False):
++        super().__init__(phase=True, shelf=shelf)
+--- a/c/ambe2.c
++++ b/c/ambe2.c
+@@ -310,8 +310,7 @@
+     }
+ }
+ 
+-/* HR-HIGHBAND-SHELF-v1 factor for one harmonic (HIGH_BAND_SHELF.md, not in the spec):
+- * 1 up to 2500 Hz, ramped to `gain` at 3000 Hz, flat to 3600 Hz, back to 1 at 3800 Hz. */
++/* HR-HIGHBAND-SHELF-v1: optional amplitude shelf after energy renormalisation. */
+ static double high_band_shelf(double hz, double gain)
+ {
+     double t = (hz - 2500.0) / 500.0;
+@@ -322,7 +321,6 @@
+     return 1.0 + (gain - 1.0) * t;
+ }
+ 
+-/* shelf == 1 is the spec path: every harmonic is left as §8 produced it. */
+ static void enhance(const double *M, double omega, int L, double SEprev, double shelf,
+                     double *E, double *SE, double *RM0o)
+ {
+@@ -355,6 +353,32 @@
+ }
+ 
+ /* ------------------------------------------------------------- synthesis */
++#ifdef AMBE2_EXPERIMENTAL_PHASE
++/* Optional synthesis experiment, separate from HR-PUBLIC-ALLFRAMES-v1.
++ * US5701390A Eqs. 7-9: log2 spectral envelope, even extension below DC,
++ * a 0.72/harmonic high-band tail and an odd 0.44/m edge kernel, D=19.
++ * Implemented here from those equations; no external decoder is called.
++ * Prediction, FEC, voicing, amplitudes, noise, timing and mute policy are held.
++ */
++static void envelope_phase(const double E[MAXL + 1], int L, double phase[MAXL + 1])
++{
++    double logenv[MAXL + 20];
++    logenv[0] = 0.0;
++    for (int h = 1; h <= L; ++h) logenv[h] = log2(fmax(E[h], 1e-6));
++    for (int h = L + 1; h < MAXL + 20; ++h) logenv[h] = logenv[L] - 0.72 * (h - L);
++    phase[0] = 0.0;
++    for (int h = 1; h <= MAXL; ++h) {
++        double edge = 0.0;
++        for (int distance = 1; distance <= 19; distance += 2) {
++            int lower = h - distance;
++            if (lower < 0) lower = -lower;
++            edge += (logenv[h + distance] - logenv[lower]) / distance;
++        }
++        phase[h] = 0.44 * edge;
++    }
++}
++#endif
++
+ static void synthesize(state_t *st, const model_t *m, double *s, int *luv_out, double *imag_out)
+ {
+     double f = m->f, omega = 2 * PI * m->f;
+@@ -407,10 +431,20 @@
+     int luv = 0;
+     for (int l = 1; l <= L; l++) luv += vbar[l] == 0;
+     int lmax = Lprev > L ? Lprev : L;
++#ifdef AMBE2_EXPERIMENTAL_PHASE
++    double regenerated[MAXL + 1];
++    envelope_phase(E, L, regenerated);
++#endif
+     for (int l = 1; l <= MAXL; l++) {
++#ifdef AMBE2_EXPERIMENTAL_PHASE
++        /* Bound the pulse-position phase for long-running streams. */
++        psi[l] = fmod(st->psi[l], 2 * PI) + (wprev + omega) * l * N / 2;
++        phi[l] = psi[l] + regenerated[l];
++#else
+         psi[l] = st->psi[l] + (wprev + omega) * l * N / 2;
+         double rho = 2 * PI * noise[l + 104] / 53125 - PI;
+         phi[l] = (l > L / 4 && l <= lmax) ? psi[l] + ((double)luv / L) * rho : psi[l];
++#endif
+     }
+ 
+     /* voiced (§9.3). Each harmonic's cosine is generated by rotating a phasor
+@@ -720,13 +754,20 @@
+ }
+ 
+ /* ------------------------------------------------------------- API */
++const char *ambe2_synthesis_profile(void)
++{
++#ifdef AMBE2_EXPERIMENTAL_PHASE
++    return "HR-EXPERIMENTAL-REGENERATED-PHASE-v1";
++#else
++    return "HR-PUBLIC-ALLFRAMES-v1";
++#endif
++}
++
+ ambe2_decoder *ambe2_create(void)
+ {
+     return ambe2_create_shelf(1.0);
+ }
+ 
+-/* gain 1.0 selects the spec profile; AMBE2_HIGH_BAND_GAIN selects the measured
+- * HR-HIGHBAND-SHELF-v1 variant. Out-of-range or non-finite gain returns NULL. */
+ ambe2_decoder *ambe2_create_shelf(double gain)
+ {
+     if (!(gain >= 1.0) || !(gain <= AMBE2_SHELF_MAX_GAIN)) return NULL;
+--- a/c/ambe2.h
++++ b/c/ambe2.h
+@@ -87,13 +87,10 @@
+ 
+ typedef struct ambe2_decoder ambe2_decoder;
+ 
+-/* Optional rendering variant HR-HIGHBAND-SHELF-v1 (impl/HIGH_BAND_SHELF.md). It is
+- * not part of the spec profile: ambe2_create() keeps the shelf off and its output is
+- * unchanged. ambe2_reset() keeps the selected gain. */
++AMBE2_API ambe2_decoder *ambe2_create(void);
++/* Optional HR-HIGHBAND-SHELF-v1 rendering, independent of phase selection. */
+ #define AMBE2_HIGH_BAND_GAIN 1.33352143
+ #define AMBE2_SHELF_MAX_GAIN 4.0
+-
+-AMBE2_API ambe2_decoder *ambe2_create(void);
+ AMBE2_API ambe2_decoder *ambe2_create_shelf(double gain);
+ AMBE2_API double ambe2_high_band_gain(void);
+ AMBE2_API void ambe2_destroy(ambe2_decoder *d);
+@@ -126,6 +123,8 @@
+ AMBE2_API void ambe2_set_state(ambe2_decoder *d, const ambe2_state *in);
+ 
+ AMBE2_API const char *ambe2_spec_sha256(void);
++/* Experimental phase DLL has an explicit identity; the default remains reference. */
++AMBE2_API const char *ambe2_synthesis_profile(void);
+ AMBE2_API int ambe2_state_size(void);
+ 
+ #ifdef __cplusplus
+--- a/tools/build_c.py
++++ b/tools/build_c.py
+@@ -2,7 +2,7 @@
+ # SPDX-License-Identifier: GPL-3.0-only
+ # See LICENSE and NOTICE.md at the project root.
+ 
+-"""Build the C port: c/ambe2.c -> ambe2/_ambe2c.dll (or .so).
++"""Build the merged C port: _ambe2cshelf / _ambe2phaseshelf (.dll or .so).
+ 
+     python tools/build_c.py            # regenerates c/ambe2_tables.h first
+ 
+@@ -10,6 +10,9 @@
+ cc1 crashes), or any gcc on PATH. Elsewhere: cc/gcc on PATH.
+ """
+ import os
++import argparse
++import hashlib
++import json
+ import shutil
+ import subprocess
+ import sys
+@@ -18,25 +21,41 @@
+ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parent
+ SRC = ROOT / "c" / "ambe2.c"
+-OUT = ROOT / "ambe2" / ("_ambe2c.dll" if os.name == "nt" else "_ambe2c.so")
++OUT = ROOT / "ambe2" / ("_ambe2cshelf.dll" if os.name == "nt" else "_ambe2cshelf.so")
+ 
+ 
+ def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--cc", type=Path, help="C compiler (e.g. radioconda MinGW gcc.exe)")
++    parser.add_argument("--variant", choices=("reference", "phase", "all"), default="reference")
++    args = parser.parse_args()
+     subprocess.run([sys.executable, str(HERE / "gen_c_tables.py")], check=True)
+     env = dict(os.environ)
+     mingw = Path(sys.prefix) / "Library" / "mingw-w64" / "bin"
+     if os.name == "nt" and mingw.exists():
+         env["PATH"] = str(mingw) + os.pathsep + env.get("PATH", "")
+-    cc = shutil.which("gcc", path=env["PATH"]) or shutil.which("cc", path=env["PATH"])
++    if args.cc:
++        env["PATH"] = str(args.cc.resolve().parent) + os.pathsep + env.get("PATH", "")
++    cc = str(args.cc) if args.cc else shutil.which("gcc", path=env["PATH"]) or shutil.which("cc", path=env["PATH"])
+     if not cc:
+         sys.exit("no C compiler (gcc) found")
+-    cmd = [cc, "-std=c99", "-O2", "-Wall", "-Wextra", "-shared", "-o", str(OUT), str(SRC), "-lm"]
+-    if os.name == "nt":
+-        cmd[5:5] = ["-static", "-static-libgcc"]
+-    else:
+-        cmd.insert(5, "-fPIC")
+-    subprocess.run(cmd, check=True, env=env)
+-    print(f"built {OUT}")
++    for variant in (("reference", "phase") if args.variant == "all" else (args.variant,)):
++        output = OUT if variant == "reference" else OUT.with_name("_ambe2phaseshelf" + OUT.suffix)
++        cmd = [cc, "-std=c99", "-O2", "-Wall", "-Wextra", "-shared", "-o", str(output), str(SRC), "-lm"]
++        if variant == "phase":
++            cmd.insert(1, "-DAMBE2_EXPERIMENTAL_PHASE=1")
++        if os.name == "nt":
++            cmd += ["-static", "-static-libgcc"]
++        else:
++            cmd += ["-fPIC"]
++        subprocess.run(cmd, check=True, env=env)
++        manifest = {"variant": variant, "command": cmd,
++                    "compiler": subprocess.check_output([cc, "--version"], env=env, text=True).splitlines()[0],
++                    "dll_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
++                    "sources_sha256": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
++                                       for p in (SRC, SRC.with_suffix(".h"), SRC.with_name("ambe2_tables.h"))}}
++        output.with_suffix(".build.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
++        print(f"built {output}")
+ 
+ 
+ if __name__ == "__main__":
+--- a/tools/sync_to_app.py
++++ b/tools/sync_to_app.py
+@@ -12,6 +12,8 @@
+ (vendor/c, vendor/tools) and LICENSE/NOTICE.md are copied; __pycache__ is skipped.
+ """
+ import argparse
++import hashlib
++import json
+ import os
+ import shutil
+ import subprocess
+@@ -24,7 +26,7 @@
+              "encoder.py", "encoder_cli.py")
+ # Shipped beside the binary so the app carries the DLL's corresponding source (GPL-3.0-only).
+ SOURCE_FILES = (("c", ("ambe2.c", "ambe2.h", "ambe2_tables.h")),
+-                ("tools", ("build_c.py", "gen_c_tables.py")))
++                ("tools", ("build_c.py", "gen_c_tables.py", "sync_to_app.py")))
+ LICENSE_FILES = ("LICENSE", "NOTICE.md")
+ 
+ 
+@@ -32,23 +34,40 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("app_dir", nargs="?", default=os.environ.get("AMBE2_APP_DIR"),
+                         help="receiver app directory (or set AMBE2_APP_DIR)")
++    parser.add_argument("--cc", type=Path, help="C compiler passed to build_c.py")
+     args = parser.parse_args()
+     if not args.app_dir:
+         parser.error("specify APP_DIR or set AMBE2_APP_DIR")
+     app = Path(args.app_dir).expanduser()
+     if not app.is_dir():
+         sys.exit(f"app dir not found: {app}")
+-    dll = ROOT / "ambe2" / "_ambe2c.dll"
+-    src = ROOT / "c" / "ambe2.c"
+-    # Rebuild only when the C source is newer than the DLL, so the sync still works
+-    # while the receiver has the DLL loaded (it cannot be overwritten then).
+-    if not dll.exists() or dll.stat().st_mtime < src.stat().st_mtime:
+-        subprocess.run([sys.executable, str(HERE / "build_c.py")], check=True)
+-    if not dll.exists():
+-        sys.exit("C port did not build")
++    wrapper = (ROOT / "ambe2" / "fast.py").read_text(encoding="utf-8")
++    if "class PhaseDecoder" not in wrapper or "def decode_playback" not in wrapper:
++        sys.exit("Merge the phase/playback improvements before syncing this source tree.")
++    suffix = ".dll" if os.name == "nt" else ".so"
++    dlls = [ROOT / "ambe2" / (name + suffix) for name in ("_ambe2cshelf", "_ambe2phaseshelf")]
++    sources = {str(Path("c") / name): hashlib.sha256((ROOT / "c" / name).read_bytes()).hexdigest()
++               for name in ("ambe2.c", "ambe2.h", "ambe2_tables.h")}
++
++    def current(dll):
++        try:
++            manifest = json.loads(dll.with_suffix(".build.json").read_text(encoding="utf-8"))
++            return (manifest["sources_sha256"] == sources and
++                    manifest["dll_sha256"] == hashlib.sha256(dll.read_bytes()).hexdigest())
++        except (OSError, ValueError, KeyError):
++            return False
++
++    if not all(current(dll) for dll in dlls):
++        command = [sys.executable, str(HERE / "build_c.py"), "--variant", "all"]
++        if args.cc:
++            command += ["--cc", str(args.cc)]
++        subprocess.run(command, check=True)
+     dst = app / "vendor" / "ambe2"
+     dst.mkdir(parents=True, exist_ok=True)
+-    for name in PKG_FILES + ("_ambe2c.dll",):
++    binaries = tuple(p.name for dll in dlls for p in (dll, dll.with_suffix(".build.json")))
++    # Copy binaries before wrappers, so a DLL locked by the receiver stops the
++    # sync before Python files are upgraded to an incompatible native API.
++    for name in binaries + PKG_FILES:
+         shutil.copy2(ROOT / "ambe2" / name, dst / name)
+     for folder, names in SOURCE_FILES:
+         (app / "vendor" / folder).mkdir(parents=True, exist_ok=True)
+@@ -56,6 +75,7 @@
+             shutil.copy2(ROOT / folder / name, app / "vendor" / folder / name)
+     for name in LICENSE_FILES:
+         shutil.copy2(ROOT.parent / name, app / "vendor" / name)
++    shutil.copy2(ROOT / "HIGH_BAND_SHELF.md", app / "vendor" / "HIGH_BAND_SHELF.md")
+     (app / "vendor" / "__init__.py").write_text("", encoding="utf-8")
+     sys.path.insert(0, str(ROOT))
+     import ambe2._tables as tables  # noqa: E402

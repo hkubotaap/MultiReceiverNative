@@ -1,0 +1,15 @@
+# Native repair metadata JSON ? 2026-12-03
+
+Repair EDU rows now default to `core.audio.metadata_json.loads`. The pure C tokenizer (`json_tokens.c/.h`) retains all object fields. A separate CPython stable-ABI extension (`receiver_json.c`, abi 1, linked against python3.lib, limited API 3.11) constructs dictionary/list/scalar values. It is enabled for tested CPython 3.12 only. This still requires the Python interpreter; it is a migration boundary, not standalone repair execution.
+
+Unknown fields, insertion order, duplicate-key last values, nested objects, large integers, float types/negative zero, nonfinite constants, Unicode/surrogate escapes and capture metadata are preserved. No source codebooks or model changes. Valid normal rows do not invoke the reference JSON decoder. Syntax/depth/integer-limit failures go through standard json.loads to retain its exact exception and valid deep-input behavior. Literal lone-surrogate source strings and non-str input use the reference directly. Allocation errors propagate. Native token depth is bounded to 256; buffers are freed on success/error.
+
+Build requires local Python headers and python3.lib, from sys.base_prefix or installed py -3.12 SDK. No downloads. The build script stages hash-named .pyd files and an atomic receiver_json.json manifest beside the existing native libraries. Missing manifests/unsupported interpreters use reference JSON; corrupt manifests fail visibly. Existing processes are not reloaded or restarted.
+
+Validation: 2,511 deterministic valid rows without reference parsing, 20,000 syntax mutations compared to the reference, malformed/error-position parity, deep/large fallback, bundled and system Python runs. Real default/Koeori C repair preserves unknown metadata and exact EDU/WAV bytes; RAW remains unchanged. Related pytest 96 passed; all 22 CTests passed.
+
+Bundled Python alternating 120-burst repair, 11 measured samples each after warmup: median reference 100.082 ms, native 99.465 ms. JSON-heavy 10,000-row microbenchmark 87.750 vs 87.221 ms. These are effectively unchanged throughput, not a significant speedup. Evidence: D:/ai/ambe_ai/tmp/metadata_json_20261203_v1/benchmark.py and results.json. Python-only allocation sampling after six batches of 10,000 parses showed only measurement-list growth (64 to 1300 bytes retained); native token allocations are not measured by tracemalloc. C buffers are per-call and bounded by parsed input/token count; this is not a comprehensive process memory/leak audit.
+
+Remaining: JSON serialization remains json.dumps; EDU line iteration, decoder dispatch, Python object exchange, repair worker orchestration and reference cases remain Python. Package 1 is still In progress; completed packages remain 0/8. Halfway notice is due at 4/8.
+
+2026-12-03 update: default repair JSON serialization now also uses C, with exact standard output and fallback. See [REPAIR_JSON_WRITER.md](REPAIR_JSON_WRITER.md). Decoder dispatch and line/job iteration remain Python.

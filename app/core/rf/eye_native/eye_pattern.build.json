@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\creli\\radioconda\\Library\\mingw-w64\\bin\\gcc.exe",
+    "-std=c99",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "-shared",
+    "-o",
+    "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\app\\core\\rf\\eye_native\\eye-build-n5y7zsve.dll",
+    "D:\\ai\\rtlsdr\\std_t98_decoder\\dist_grport_win\\STD-T98_grport_win\\app\\core\\rf\\eye_native\\eye.c",
+    "-lm",
+    "-static",
+    "-static-libgcc"
+  ],
+  "compiler": "gcc.exe (Rev5, Built by MSYS2 project) 5.3.0",
+  "source_sha256": "d585b5949c50232d9ac67471f6790a242c3e7661d1e0524afcfec39d905d5fda",
+  "dll_sha256": "555e5c546afac2491ecca2f08b80489dc4e7fbb714779d424a35adc7686c1fcb",
+  "abi": 1
+}

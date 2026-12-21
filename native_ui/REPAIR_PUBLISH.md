@@ -1,0 +1,17 @@
+# Native closed-call repair routing and publication
+
+2026-12-03: `src/repair_publish.c` implements the closed-call repair policy and staged WAV/EDU publication. `core/audio/repair_publish.py` normalizes canonical recorder metadata; alternate adapters retain reference short-circuit behavior. A call is repairable only when it is kept AMBE, waited for a key and has a secret header. Known key selects immediate repair; otherwise a known secret-session identity selects waiting. Routing still occurs after recording.close and radio.end; callbacks can update the final metadata before the decision.
+
+After Python has generated and validated replacement WAV/EDU and rechecked source stamps, the native publisher copies original WAV bytes into the already-created private backup, replaces WAV, then replaces EDU. EDU replacement failure attempts to restore the backup WAV and raises the original metadata error. If restoration also fails, the adapter removes the backup from temporary cleanup and reports its path via RuntimeError, matching the prior retained-original behavior. RAW is never passed to the publisher.
+
+Backup copying opens existing source/backup handles, compares file IDs before truncating, copies in bounded chunks and closes both handles before publication. An aliased/hard-linked backup is rejected before original data can be truncated. Copying keeps the existing backup's attributes rather than copying source metadata. No sharing retries or additional durability/fsync guarantee are introduced. WAV and EDU replacements are ordered individual atomic file operations, not an atomic multi-file transaction.
+
+Old DLLs and unsupported paths use the original Python path. Once native publication starts, failure is reported without replay through another backend. Phase/error outputs distinguish backup failure, first replacement failure, restored metadata failure and failed restoration. Existing os.replace-mocking regression explicitly selects the old adapter; native failure coverage uses real Windows handles that deny DELETE sharing.
+
+Validation: 144 canonical route combinations match the reference; close -> radio -> repair ordering verified. Native real-file tests cover Unicode paths, a multi-chunk 2.56MB exact backup, successful publication, a locked WAV, locked EDU with restoration, locked EDU plus read-only replacement WAV forcing restoration failure, retained backup, missing stage/backup, hard-linked backup rejection and old-DLL fallback. Actual key-restoration regressions verify re-decoding and resulting WAV/EDU semantics. Related pytest 121 passed, bundled standalone passed; native CTests 18 passed. C tests exhaust all 64 route flags and an actual failed EDU stage with restoration.
+
+Bundled-runtime benchmark: 2MiB WAV backup and WAV/EDU publication, excluding re-decode/validation and stage creation; median 12.317ms Python -> 10.194ms native (20 alternating samples after two warmups), exact original backup and replacement bytes. This is publication IO, not total repair or receiver throughput. Artifacts/script: `D:/ai/ambe_ai/tmp/repair_publish_20261203_v1`.
+
+Python still executes close/radio callbacks, creates and validates staged replacements, performs the re-decoding loop and supplies the background repair queue/thread. This change does not complete the repair worker migration. No UI changes, live receiver stop/restart, physical audio output or model changes.
+
+Staged library: `listening_dsp_75c773a23b0e91ea.dll`; selected on a new process start.

@@ -1,0 +1,18 @@
+{
+  "name": "符合表(v5L) 有声改良版",
+  "file": "ralcwi_v5L_partial_20261118.npz",
+  "sha256": "e41d3baa7b4a451d1e067f2c7647c1f39f5dfa0abea67468e86cb4e5ab342b49",
+  "location": "app/vendor/ralcwi_v5L/ralcwi_v5L_partial_20261118.npz (default table of the 符合表(v5L) engine)",
+  "library": "app/vendor/ralcwi_v5L (fork of app/vendor/ralcwi; DLL _ralcwi_v5Lc.dll, ABI 3)",
+  "change": "voicing-bit-0 subframes whose pitch code is a voiced value are rendered with harmonic share partial_voicing_mix=1.0 (noise share sqrt(1-a^2)); previously pure noise. With partial_voicing_mix absent/0 the fork's output equals the original library sample for sample.",
+  "teacher": "RALCWI_AI neural vocoder v5L output on radio train packets; table refit including partial-voicing subframes (491,711 train subframes)",
+  "selection": "partial mix and table chosen on a 57-utterance train subset by STOI/eSTOI; dev scored once after freezing",
+  "dev_ja_87_utterances_delay0": {
+    "this": {"stoi": 0.5888, "estoi": 0.3617, "level_matched_lsd_db": 10.97, "mel_cep_dist": 19.08, "vuv_err": 0.222, "whisper_cer": 0.874},
+    "previous_v5L_table": {"stoi": 0.5399, "estoi": 0.2766, "level_matched_lsd_db": 11.15, "mel_cep_dist": 20.86, "vuv_err": 0.346, "whisper_cer": 0.999},
+    "radio_measured_table": {"stoi": 0.5108, "estoi": 0.2558, "level_matched_lsd_db": 14.35, "vuv_err": 0.430, "whisper_cer": 0.924},
+    "v5L": {"stoi": 0.7227, "estoi": 0.5539, "level_matched_lsd_db": 8.32, "vuv_err": 0.168, "whisper_cer": 0.360}
+  },
+  "test": "not scored; hardware compatibility unverified",
+  "tools": "D:/ai/RALCWI_AI/tools/fit_ralcwi_table.py --include-partial, render_ralcwi_systems.py, score_ralcwi_systems.py"
+}

@@ -1,0 +1,15 @@
+# Audio service (std_t98_multi_audio_service.py).
+#
+# Independent of the RF stack: a machine that only decodes captured frames
+# needs these without GNU Radio, and an RF-only machine needs none of them.
+#
+# sounddevice needs PortAudio at runtime (Debian/Ubuntu: libportaudio2).
+
+numpy>=1.24,<2
+sounddevice>=0.4
+
+# The AMBE+2 voice decoder is the bundled independent implementation at
+# app/vendor/ambe2 (a self-contained C port loaded via ctypes, built from
+# AMBE2_DECODER_SPEC.md). It needs nothing from PyPI. mbelib / pyambelib is no
+# longer used. To refresh the bundled copy from its reference source, run
+# D:\ai\ambe\impl\tools\sync_to_app.py.

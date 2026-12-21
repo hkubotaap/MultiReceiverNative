@@ -1,0 +1,9 @@
+﻿実行時コンポーネント: Dear ImGui (MIT), nlohmann/json (MIT), FFTW (GPL), libusb (LGPL), librtlsdr (GPL), libhackrf (GPL), PortAudio (MIT), Microsoft Visual C++ runtime (Microsoft redistributable).
+各コンポーネントの権利は元の著作者に帰属します。Windows標準DLLは同梱せずOS側のものを使用します。
+https://github.com/ocornut/imgui
+https://github.com/nlohmann/json
+https://www.fftw.org/
+https://github.com/libusb/libusb
+https://osmocom.org/projects/rtl-sdr
+https://github.com/greatscottgadgets/hackrf
+https://www.portaudio.com/

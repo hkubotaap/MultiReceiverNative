@@ -1,0 +1,454 @@
+{
+  "schema": "ralcwi-receiver-pitch-observation-v1",
+  "matrix_sha256": "056972647380a3301f272fd52a4844c149745f6cf0e673ef7836ca25d5c3460f",
+  "layout": {
+    "pitch_groups": [
+      {
+        "positions": [
+          15,
+          33,
+          109,
+          182
+        ],
+        "step_signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "weight": 4,
+        "chronological_positions": [
+          15,
+          182,
+          109,
+          33
+        ]
+      },
+      {
+        "positions": [
+          47,
+          71,
+          220,
+          283
+        ],
+        "step_signature": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "weight": 16,
+        "chronological_positions": [
+          283,
+          220,
+          71,
+          47
+        ]
+      },
+      {
+        "positions": [
+          54,
+          58,
+          198,
+          229
+        ],
+        "step_signature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "weight": 8,
+        "chronological_positions": [
+          198,
+          229,
+          54,
+          58
+        ]
+      },
+      {
+        "positions": [
+          61,
+          69,
+          115,
+          262
+        ],
+        "step_signature": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "weight": 2,
+        "chronological_positions": [
+          262,
+          69,
+          115,
+          61
+        ]
+      },
+      {
+        "positions": [
+          74,
+          143,
+          152,
+          212
+        ],
+        "step_signature": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weight": 1,
+        "chronological_positions": [
+          74,
+          143,
+          212,
+          152
+        ]
+      }
+    ],
+    "level_groups": [
+      {
+        "positions": [
+          10,
+          129,
+          249,
+          266
+        ],
+        "chronological_positions": [
+          10,
+          249,
+          266,
+          129
+        ],
+        "empirical_matrix_covered": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "positions": [
+          62,
+          118,
+          138,
+          148
+        ],
+        "chronological_positions": [
+          62,
+          138,
+          118,
+          148
+        ],
+        "empirical_matrix_covered": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "positions": [
+          21,
+          87,
+          187,
+          284
+        ],
+        "chronological_positions": [
+          284,
+          87,
+          187,
+          21
+        ],
+        "empirical_matrix_covered": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "positions": [
+          43,
+          144,
+          239,
+          287
+        ],
+        "chronological_positions": [
+          239,
+          43,
+          144,
+          287
+        ],
+        "empirical_matrix_covered": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "positions": [
+          160,
+          190,
+          254,
+          255
+        ],
+        "chronological_positions": [
+          160,
+          255,
+          254,
+          190
+        ],
+        "empirical_matrix_covered": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "spectral_groups": [
+      [
+        1,
+        136,
+        83,
+        264
+      ],
+      [
+        41,
+        60,
+        131,
+        272
+      ],
+      [
+        210,
+        75,
+        73,
+        112
+      ],
+      [
+        147,
+        120,
+        227,
+        214
+      ]
+    ],
+    "uncovered_positions": [
+      0,
+      3,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      25,
+      26,
+      34,
+      39,
+      46,
+      48,
+      50,
+      51,
+      53,
+      55,
+      56,
+      76,
+      78,
+      79,
+      82,
+      86,
+      88,
+      89,
+      91,
+      94,
+      96,
+      103,
+      107,
+      110,
+      117,
+      119,
+      127,
+      128,
+      132,
+      140,
+      141,
+      142,
+      145,
+      149,
+      151,
+      153,
+      155,
+      156,
+      160,
+      161,
+      162,
+      165,
+      170,
+      171,
+      173,
+      179,
+      181,
+      183,
+      189,
+      190,
+      193,
+      194,
+      195,
+      196,
+      201,
+      202,
+      205,
+      208,
+      215,
+      216,
+      219,
+      221,
+      222,
+      223,
+      225,
+      231,
+      234,
+      236,
+      238,
+      240,
+      242,
+      243,
+      245,
+      247,
+      248,
+      251,
+      252,
+      253,
+      254,
+      255,
+      257,
+      268,
+      270,
+      275,
+      278,
+      282
+    ],
+    "spectral_groups_are_exploratory": true,
+    "level_word_is_an_opaque_key_not_confirmed_numeric_gain": true,
+    "prior_pitch_map_sha256": "13354e012ebca296d812f126ce2dd58c84d05d76da533992f46e3269f53bed96",
+    "prior_level_map_sha256": "a61853bb48051ac0ff03365fea698e135396b23880254913acc7e8e5f7a4fa2d",
+    "prior_structural_map_sha256": "4d0f4a8fe4685565f036e77331ba03f24cb5d1afdbd8cd52ac5f466c5b53ef31"
+  },
+  "quiet_input_payload_hex": "9a70f55fb09a19d3d8ddc75ae9618f194222af6e69f358f4b4e63104e9a50f44c96d5ba9",
+  "pitch_table": {
+    "kind": "conditional_mean",
+    "codes": [
+      14,
+      17,
+      18
+    ],
+    "means": [
+      [
+        157.3316718208902
+      ],
+      [
+        127.1663120558645
+      ],
+      [
+        120.77266710776905
+      ]
+    ],
+    "standard_deviations": [
+      [
+        0.017346115729957024
+      ],
+      [
+        0.01995358489034944
+      ],
+      [
+        0.3103637309065957
+      ]
+    ],
+    "counts": [
+      92,
+      135,
+      378
+    ],
+    "recording_counts": [
+      1,
+      1,
+      1
+    ],
+    "units": "receiver_output_f0_hz",
+    "minimum_count": 3,
+    "manufacturer_codebook_recovered": false
+  },
+  "reference_audio_role": "receiver_speaker_microphone",
+  "observation_sha256": "d2325f771dc1dd6c97ddcb9a042695deea227068624ba9320cb6f07e76a25808",
+  "clock_association_sha256": "2f6497fc2aa4c9af773963110d3d1ac3aaa66659bd029d4816a539e5d6c925a7",
+  "primary_mp3_sha256": "ed02be41b40d68073df337ddf3761cb5fe768728c5ad393d4e2d090d4b842f27",
+  "gain_mismatch_take_used_for_table": false,
+  "underlying_source_transmission_ids": [
+    "20261030_022808"
+  ],
+  "independent_transmission_count": 1,
+  "prior_layout_profile_sha256": "21fa53f2a3c1d4651d48ef3a041d7b202635aba3703376d00d4d5e3f4b330ec8",
+  "source_encoding_microphone_audio_known": false,
+  "hardware_decoder_output_recording_available": true,
+  "output_route": "radio_speaker_room_microphone_MP3",
+  "audio_gain_table_available": false,
+  "voicing_table_available": false,
+  "envelope_table_available": false,
+  "code18_not_a_proven_constant_frequency": true,
+  "same_record_fit_not_independent_validation": true,
+  "manufacturer_codebook_recovered": false,
+  "speech_decoder_complete": false,
+  "limits": [
+    "Only three pitch-associated codes are observed; all others stay unknown.",
+    "Observed means describe this recording and do not establish an exact pitch table.",
+    "Code18 has more measured variation than14or17; missing refinement bits or synthesis state remain possible.",
+    "No RMS, spectral envelope or voicing parameter is claimed."
+  ]
+}

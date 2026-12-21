@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "note": "Synthetic vectors (made-up CSM, position, descriptors and observations); regenerate with make_dqpsk_reference_vectors.py.",
+  "bit_order": "MSB first",
+  "crc24q_check": {
+    "ascii": "123456789",
+    "expected_crc_hex": "CDE703"
+  },
+  "pn9": {
+    "initial_bits": "111111111",
+    "recurrence": "s[n]=s[n-9] XOR s[n-5]",
+    "prefix_64_bits": "1111111110000011110111110001011100110010000010010100111011010001",
+    "period_bits": 511
+  },
+  "pich": {
+    "encoded_120_bits_hex": "71622fc8b13bbc622421d9ff8269a6",
+    "decoded_60_bits": "000100100011010001010110011110001001000000000000011011000000",
+    "information_48_bits_hex": "123456789000",
+    "expected_crc6_hex": "1b",
+    "expected_csm": "123456789",
+    "expected_viterbi_errors": 0
+  },
+  "rtcm_packet_vectors": [
+    {
+      "type": 1005,
+      "rtcm_packet_hex": "d300133ed00002b623cf067d88460c49650761b0a40a5fe851",
+      "raw_whitened_packet_hex": "bcc9baa6dc6518e9f2acaace4f9b0aff8911df1aa12194504d",
+      "raw_valid_bits": 200,
+      "pn9_index_at_this_packet_first_bit": 231,
+      "crc24q_hex": "5fe851",
+      "expected_fields": {
+        "message_type": 1005,
+        "station_id": 0,
+        "payload_bytes": 19,
+        "crc24q_ok": true,
+        "kind": "Reference station antenna reference point",
+        "itrf_realization": 0,
+        "gps_indicator": true,
+        "glonass_indicator": false,
+        "galileo_indicator": true,
+        "reference_station_indicator": false,
+        "single_receiver_oscillator": true,
+        "quarter_cycle_indicator": 0,
+        "ecef_m": [
+          -4234890.278700001,
+          3553494.8709,
+          3170373.7354
+        ],
+        "geodetic": {
+          "latitude_deg": 30.000000000023782,
+          "longitude_deg": 140.00000000026532,
+          "ellipsoid_height_m": 2.815946936607361e-05,
+          "conversion_ellipsoid": "WGS84; source ITRF realization not resolved"
+        },
+        "field_layout_ok": true
+      }
+    },
+    {
+      "type": 1033,
+      "rtcm_packet_hex": "d300414090000b54455354414e54454e4e4101085445535430303031104558414d504c4520524543454956455205312e302e301030303030303030303030303030303031ee2552",
+      "raw_whitened_packet_hex": "3a3d345289c2fd994ba3abc2914377470090e6c5ded49581f4f47010080b0dc7b98cc65087bed79cd61a665d98318e8cf777579f8a3d5de81d4d643a67a74009e24ada15dda0bf",
+      "raw_valid_bits": 568,
+      "pn9_index_at_this_packet_first_bit": 431,
+      "crc24q_hex": "ee2552",
+      "expected_fields": {
+        "message_type": 1033,
+        "station_id": 0,
+        "payload_bytes": 65,
+        "crc24q_ok": true,
+        "kind": "Receiver and antenna descriptors",
+        "antenna_descriptor": "TESTANTENNA",
+        "antenna_setup_id": 1,
+        "antenna_serial": "TEST0001",
+        "receiver_descriptor": "EXAMPLE RECEIVER",
+        "receiver_firmware": "1.0.0",
+        "receiver_serial": "0000000000000001",
+        "field_layout_ok": true
+      }
+    },
+    {
+      "type": 1074,
+      "rtcm_packet_hex": "d3004143200017d7840200204420000000000000200100007e9698a3e684649942f3815c14fa1e9710f66bc89f114005bc4ac07a753c231d48306e621b9b005d24f6c120e97a07",
+      "raw_whitened_packet_hex": "491da0bc27be39b3969fa3efdf35238dab89888062319cab737f21b7cdcbbdbcfdd5273c256e77e85578d90780655ade0c103ad261930dfd3b949bb653fc0b8610cd02dee6065b",
+      "raw_valid_bits": 568,
+      "pn9_index_at_this_packet_first_bit": 488,
+      "crc24q_hex": "e97a07",
+      "expected_fields": {
+        "message_type": 1074,
+        "station_id": 0,
+        "payload_bytes": 65,
+        "crc24q_ok": true,
+        "kind": "GPS MSM4 observations",
+        "constellation": "GPS",
+        "epoch_tow_ms": 100000000,
+        "multiple_message": true,
+        "issue_of_data_station": 0,
+        "clock_steering": 1,
+        "external_clock": 0,
+        "smoothing": false,
+        "smoothing_interval_indicator": 0,
+        "satellite_ids": [
+          "G01",
+          "G05",
+          "G10"
+        ],
+        "signal_ids": [
+          2,
+          15
+        ],
+        "signals": [
+          "L1 C/A",
+          "L2C M"
+        ],
+        "observations": [
+          {
+            "satellite": "G01",
+            "signal_id": 2,
+            "signal": "L1 C/A",
+            "pseudorange_m": 22769388.067556117,
+            "phase_range_m": 22769042.410292685,
+            "lock_time_indicator": 1,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 46
+          },
+          {
+            "satellite": "G01",
+            "signal_id": 15,
+            "signal": "L2C M",
+            "pseudorange_m": 22769424.002161298,
+            "phase_range_m": 22769661.7210331,
+            "lock_time_indicator": 0,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 36
+          },
+          {
+            "satellite": "G05",
+            "signal_id": 2,
+            "signal": "L1 C/A",
+            "pseudorange_m": 22794401.912140135,
+            "phase_range_m": 22794202.225808494,
+            "lock_time_indicator": 13,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 39
+          },
+          {
+            "satellite": "G05",
+            "signal_id": 15,
+            "signal": "L2C M",
+            "pseudorange_m": 22794419.816901144,
+            "phase_range_m": 22794372.21270715,
+            "lock_time_indicator": 12,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 45
+          },
+          {
+            "satellite": "G10",
+            "signal_id": 2,
+            "signal": "L1 C/A",
+            "pseudorange_m": 24326331.209334634,
+            "phase_range_m": 24326386.34029614,
+            "lock_time_indicator": 13,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 32
+          },
+          {
+            "satellite": "G10",
+            "signal_id": 15,
+            "signal": "L2C M",
+            "pseudorange_m": 24326203.785331868,
+            "phase_range_m": 24326281.097334947,
+            "lock_time_indicator": 8,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 36
+          }
+        ],
+        "field_layout_ok": true
+      }
+    },
+    {
+      "type": 1094,
+      "rtcm_packet_hex": "d3003344600017d7840200202010000000000000200001007a9238de98fa9d2747f3d333f75ec0c18704931d9437cd0f9f00531c558067a5e5",
+      "raw_whitened_packet_hex": "1b250803ff363d909f55133120946139561bd37208569eb231ec75925899b5f5b978ce56696028f4306426e8c41e93525fe71af7fd10a9b253",
+      "raw_valid_bits": 456,
+      "pn9_index_at_this_packet_first_bit": 34,
+      "crc24q_hex": "67a5e5",
+      "expected_fields": {
+        "message_type": 1094,
+        "station_id": 0,
+        "payload_bytes": 51,
+        "crc24q_ok": true,
+        "kind": "Galileo MSM4 observations",
+        "constellation": "Galileo",
+        "epoch_tow_ms": 100000000,
+        "multiple_message": true,
+        "issue_of_data_station": 0,
+        "clock_steering": 1,
+        "external_clock": 0,
+        "smoothing": false,
+        "smoothing_interval_indicator": 0,
+        "satellite_ids": [
+          "E02",
+          "E11"
+        ],
+        "signal_ids": [
+          2,
+          23
+        ],
+        "signals": [
+          "E1 C",
+          "E5a Q"
+        ],
+        "observations": [
+          {
+            "satellite": "E02",
+            "signal_id": 2,
+            "signal": "E1 C",
+            "pseudorange_m": 24615453.948638815,
+            "phase_range_m": 24615294.18505492,
+            "lock_time_indicator": 15,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 41
+          },
+          {
+            "satellite": "E02",
+            "signal_id": 23,
+            "signal": "E5a Q",
+            "pseudorange_m": 24615568.41759993,
+            "phase_range_m": 24615590.383654818,
+            "lock_time_indicator": 3,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 35
+          },
+          {
+            "satellite": "E11",
+            "signal_id": 2,
+            "signal": "E1 C",
+            "pseudorange_m": 21374544.2322031,
+            "phase_range_m": 21374907.94388061,
+            "lock_time_indicator": 14,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 34
+          },
+          {
+            "satellite": "E11",
+            "signal_id": 23,
+            "signal": "E5a Q",
+            "pseudorange_m": 21374441.48532105,
+            "phase_range_m": 21374813.429592483,
+            "lock_time_indicator": 0,
+            "half_cycle_ambiguity": false,
+            "cnr_dbhz": 43
+          }
+        ],
+        "field_layout_ok": true
+      }
+    }
+  ]
+}

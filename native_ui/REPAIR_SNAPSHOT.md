@@ -1,0 +1,15 @@
+# Native repair source snapshot lifetime ? 2026-12-03
+
+Package 1 now owns source-change evidence in a native per-repair snapshot. SourceSnapshot captures RAW/EDU/WAV size and modification time at setup, keeps six uint64 values in C, and compares them in C before publication. Normal checks no longer construct Python stamp tuples or recompute input path arrays. Context lifetime covers WAV validation, stage creation, decode, no-wait return, publication and cleanup. It retains no OS handles or borrowed path pointers across calls.
+
+The C snapshot uses a fixed 48-byte allocation; checks use a 48-byte stack buffer, independent of recording duration. Python caches normalized paths and owns an optional borrowed view only while the context is alive. Close clears the view before freeing; repeated close is safe. Missing/older DLLs retain the previous stamp comparison. Read-only native stat errors retry the reference stat path, preserving exception types/filename order and comparing the original evidence if the retry succeeds. Closed contexts reject checks. Memory allocation failures propagate.
+
+This preserves the prior size+mtime contract, not content hashing: same-size content replaced with the same timestamp is still considered unchanged. No new atomicity guarantee is introduced. RAW/timeline validation and staged output/publication behavior remain unchanged; no partial execution is replayed after an error.
+
+Validation covers changed EDU, explicit modification checks without Python stamp objects, pre-epoch timestamps, same-metadata semantics, missing-file ordering at setup/check, transient stat-error retry, old-DLL fallback, exception cleanup, invalid-WAV setup abort, no-key-wait return, exact default/Koeori RAW/EDU/WAV bytes and stage removal. Related pytest 120 passed, native CTests 22 passed. Standalone snapshot checks also passed with bundled Python.
+
+Bundled benchmark, seven batches of 1000 setup/check pairs: reference stamps 385.881 ms vs native snapshot 371.879 ms. Alternating real 120-burst repair, 11 measured pairs after warmup: reference 99.734 ms vs native 99.974 ms. Whole repair throughput is maintained, no meaningful end-to-end speed gain claimed. Process handle count before/after 10000 setup/check/close cycles: 172/172. Fixed allocation/free and handle checks provide a focused resource assessment, not a comprehensive process memory audit. Evidence: D:/ai/ambe_ai/tmp/repair_snapshot_20261203_v1/benchmark.py and results.json.
+
+Remaining: temporary stage naming/cleanup and publication orchestration still use Python adapters, as do packet construction and selected decoder object/engine routing. Package 1 remains In progress, total 0/8 complete; package 4 remains Claude-owned and counts only after merge/validation. No live receiver stop/restart, physical audio playback or RF/settings changes.
+
+2026-12-03 update: private stage naming/cleanup now also use a native owner. Python context/publication orchestration and selected decoder interfaces remain. See [REPAIR_STAGES.md](REPAIR_STAGES.md).

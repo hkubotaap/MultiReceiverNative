@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "packages": {
+    "ambe_ai": {
+      "root": "ambe_ai",
+      "files": 108
+    },
+    "ralcwi_ai": {
+      "root": "ralcwi_ai",
+      "files": 29
+    }
+  },
+  "files": {
+    "ambe_ai/LICENSE": {
+      "sha256": "8f3b0289322b496b8b1bc7930bc3180f4986739d56d8669f36ef4a316f06b9c7",
+      "bytes": 1095
+    },
+    "ambe_ai/NCD_LUT_CPU.md": {
+      "sha256": "d0fd4a326ea9627e9e3ae70f1b2a9cff71a7fbe20c3a00fe4b6e6a49b82a169f",
+      "bytes": 8683
+    },
+    "ambe_ai/NCD_STREAM.md": {
+      "sha256": "f07beab79fe3fe9d8c7fa6efdfff39a11261bac82eb99ee96ef28e52fd4c868d",
+      "bytes": 8356
+    },
+    "ambe_ai/NOTICE.md": {
+      "sha256": "4759ad1369995f8f6fdb838b9095b5bc51b1b8a343d14aea379c811d0b1e93e6",
+      "bytes": 1056
+    },
+    "ambe_ai/README.md": {
+      "sha256": "fbb45a5173bb96df4af00ad121540de1f4bc26892df482031ef4847a682e5bda",
+      "bytes": 4716
+    },
+    "ambe_ai/VOCODER_HANDOFF.md": {
+      "sha256": "9653ebe57f128330b207afcf2457c439d69dcab9d1533be95a21fde0c9b4732b",
+      "bytes": 11918
+    },
+    "ambe_ai/research/neural_vocoder/streaming.py": {
+      "sha256": "641de13b735754d4879130438c9dae9a701a91e12c0e59ac21e02265479dcf32",
+      "bytes": 6389
+    },
+    "ambe_ai/research/neural_vocoder/vocoder.py": {
+      "sha256": "9427acac3bdd72df91a2411d7e8bfae7d8b20aec23de06627bbe4c33b333573a",
+      "bytes": 8094
+    },
+    "ambe_ai/research/table_free_decoder/ar_codebook_infer.py": {
+      "sha256": "5cb0365e14e5ef1f328e1254269bc2d34f50503417eca514281eae56fa9ba208",
+      "bytes": 3162
+    },
+    "ambe_ai/research/table_free_decoder/ar_codebook_runtime.py": {
+      "sha256": "329432ad9ba71e235097892a61b264861578f49021a10ae0900042f1b52ad3a5",
+      "bytes": 5506
+    },
+    "ambe_ai/research/table_free_decoder/ar_codebook_train.py": {
+      "sha256": "225209642f266f11e0717fecf69170daae0d9baacabb8c278ba1a22f6383a351",
+      "bytes": 7023
+    },
+    "ambe_ai/research/table_free_decoder/categorical.py": {
+      "sha256": "4233b9753137b04954ad2786323a3672fe9caab3a69e0271060d32c22e97fa85",
+      "bytes": 4095
+    },
+    "ambe_ai/research/table_free_decoder/coherent_synth.py": {
+      "sha256": "d7766ec66b3bddc5f9ed8533ad14566b14473dd483dcea173d7e5b5504e3f041",
+      "bytes": 3213
+    },
+    "ambe_ai/research/table_free_decoder/compare_coherent.py": {
+      "sha256": "31f46b1115a1b67cfbaf6598ff825b84ae1c0d9407e5c0abb8ecd2c8f9d77811",
+      "bytes": 2121
+    },
+    "ambe_ai/research/table_free_decoder/compiled_receiver.py": {
+      "sha256": "0e3e1d52460fcbe8fc61c6e0df1a5ce3f730106d35237d627706641d79d45253",
+      "bytes": 4777
+    },
+    "ambe_ai/research/table_free_decoder/compiled_synth.py": {
+      "sha256": "8618daddec10ffba20a11fe8f787a697f8f18dc397b67198555d2ce0226faef8",
+      "bytes": 3441
+    },
+    "ambe_ai/research/table_free_decoder/device_infer.py": {
+      "sha256": "323ab9a8421d5b672769c60feb28cd4473c8b61183060dbbb1ee48faaf99b2f3",
+      "bytes": 3946
+    },
+    "ambe_ai/research/table_free_decoder/device_waveform.py": {
+      "sha256": "050a7ab924c9d6bf7b681b93756d13740f47d4b3af276d43ad604324eb8dcb95",
+      "bytes": 10596
+    },
+    "ambe_ai/research/table_free_decoder/diagnose_waveform.py": {
+      "sha256": "2c35cc8256517c805e0bf3a226639dbb9ae9045c0e243f217f36fb0a7496fb37",
+      "bytes": 2612
+    },
+    "ambe_ai/research/table_free_decoder/evaluate.py": {
+      "sha256": "6380562795817bdd6240dde9a75ea0c1303dd511024e340ac8714df940585130",
+      "bytes": 6732
+    },
+    "ambe_ai/research/table_free_decoder/evaluate_refinement.py": {
+      "sha256": "fdf2d105c217229e3209e88640e73740828d84345853fbad6a49591dd4328573",
+      "bytes": 9860
+    },
+    "ambe_ai/research/table_free_decoder/evaluate_waveform.py": {
+      "sha256": "773865c18a16ac04c039ce999302678a413f93be135161a28a50882a98b346ac",
+      "bytes": 10658
+    },
+    "ambe_ai/research/table_free_decoder/excitation.py": {
+      "sha256": "1138a5875faee9a2b28271c81dc07070ec2f596e820eab2626d25e3f72061fb0",
+      "bytes": 1913
+    },
+    "ambe_ai/research/table_free_decoder/export_refinement_report.py": {
+      "sha256": "343df68e4d84f57d25f8fb993d05b6d708972a1bf6e635cecd7e7dadb0871c90",
+      "bytes": 18205
+    },
+    "ambe_ai/research/table_free_decoder/export_report.py": {
+      "sha256": "34e9f10e9faf6e36c84ef57b18ecaf83576246873b97f4e5283f170b70b60ec9",
+      "bytes": 11338
+    },
+    "ambe_ai/research/table_free_decoder/export_waveform_report.py": {
+      "sha256": "55af8668c70f2217b191ca67699eb12db49b31bb55acb80c20b989e2c562d8b1",
+      "bytes": 17052
+    },
+    "ambe_ai/research/table_free_decoder/fast_codebook.py": {
+      "sha256": "8780b7b54c11661ad0613482994297936947aa97590aa23641152e5d8929f39a",
+      "bytes": 4865
+    },
+    "ambe_ai/research/table_free_decoder/features.py": {
+      "sha256": "76f7713b7c7d2f32fc1f059be2fa9867c3f00d5d0d70c95b00a934c12a1246b2",
+      "bytes": 2364
+    },
+    "ambe_ai/research/table_free_decoder/graph_infer.py": {
+      "sha256": "95d725bf4aadbd6773e7ac4ff6a87105500f92108b438fa4c58e93ac2ce94e19",
+      "bytes": 3369
+    },
+    "ambe_ai/research/table_free_decoder/graph_waveform.py": {
+      "sha256": "6170c72292cdb92e0ce3d90827ad296a51c7ce4ad8b99eef7a817b7f2a72d141",
+      "bytes": 7763
+    },
+    "ambe_ai/research/table_free_decoder/harmonic_codebook_features.py": {
+      "sha256": "281f06f71c9ece2ebbf78bef0e8b4744c9d21e2728ea96945e00c8bfec2a20ab",
+      "bytes": 3346
+    },
+    "ambe_ai/research/table_free_decoder/harmonic_codebook_synth.py": {
+      "sha256": "09caaebb4c5353a19cdd52972f412b55d2e5b00db6be3c281c88e743cb416ee5",
+      "bytes": 3335
+    },
+    "ambe_ai/research/table_free_decoder/harmonic_codebook_train.py": {
+      "sha256": "3248cd6c86947e7cc4423a1a2e7402d7461726d606f13ca2339ed95b1882caa5",
+      "bytes": 5471
+    },
+    "ambe_ai/research/table_free_decoder/harmonic_waveform_train.py": {
+      "sha256": "17322b9308afd64030e3f9f8b126293fe40ad6c2bd4e92dd93cc8398644ba60b",
+      "bytes": 5635
+    },
+    "ambe_ai/research/table_free_decoder/infer.py": {
+      "sha256": "40840f4ce678f2633ad88f73334bd0e4308772bd03e8dd33dfe1d98e111bd8f3",
+      "bytes": 1508
+    },
+    "ambe_ai/research/table_free_decoder/intelligibility_train.py": {
+      "sha256": "6fbfc98302fa701db2dd226f60eb8e98f5bcd2af8be9db1669ef754dd95774cf",
+      "bytes": 5150
+    },
+    "ambe_ai/research/table_free_decoder/lookup_regularization.py": {
+      "sha256": "32d406b58a65c06dce1ff4d4c95951b4dcfc8fee478b33fa4de915013c225fce",
+      "bytes": 1194
+    },
+    "ambe_ai/research/table_free_decoder/metrics.py": {
+      "sha256": "925a7ad74bcea70fc35617b6a9fc266bdc06b10d152c5c8966ade0703d8f41fd",
+      "bytes": 2405
+    },
+    "ambe_ai/research/table_free_decoder/model.py": {
+      "sha256": "052dd352d85e0ee7762c2a09c467a47de86dc197950f0ac82e5626df63fa64f4",
+      "bytes": 2303
+    },
+    "ambe_ai/research/table_free_decoder/native/ncd_lut_cpu.c": {
+      "sha256": "9f58d9dc0b9efe3861fe6eb2906d0d78c83fab512347e57129607ae9b4399c10",
+      "bytes": 27490
+    },
+    "ambe_ai/research/table_free_decoder/native_codebook_runtime.py": {
+      "sha256": "6f8beacf6d3e8ca63cb25cf14b76523bf9f7e599b704f86aa8ddcf701dc61ac4",
+      "bytes": 14419
+    },
+    "ambe_ai/research/table_free_decoder/numpy_receiver.py": {
+      "sha256": "05644210830a9198884d12b02b18d6cb1d41f91a4810affe324897dfc58a577b",
+      "bytes": 5178
+    },
+    "ambe_ai/research/table_free_decoder/perceptual_loss.py": {
+      "sha256": "3a7b3708ff72ed270e36b6f996bbdd9aae6a286f0c41ba700f23b3c5c068d0b3",
+      "bytes": 1748
+    },
+    "ambe_ai/research/table_free_decoder/prepare.py": {
+      "sha256": "6fcf792795485d1000e0c0eedf3f66040b0f7a191ef3cd046782f37af7a48833",
+      "bytes": 8071
+    },
+    "ambe_ai/research/table_free_decoder/prepare_fresh_holdout.py": {
+      "sha256": "c807dc884973f62f650f61de29f069937fa1e82ce83fcc8ec1cdfc7252960bb6",
+      "bytes": 3482
+    },
+    "ambe_ai/research/table_free_decoder/project_paths.py": {
+      "sha256": "6af0e57c346eaf7bc3ebf291b3733c3248eddb8ffef7e863297a2c221c7f75e2",
+      "bytes": 691
+    },
+    "ambe_ai/research/table_free_decoder/receiver_codebook.py": {
+      "sha256": "1fe375ed3f42e2bb85083cf42b4d304041f8e253f8ee86d91e8d5a9e027ed1db",
+      "bytes": 3621
+    },
+    "ambe_ai/research/table_free_decoder/receiver_infer.py": {
+      "sha256": "4a8d7491cd07185768fcede4818e7416005ba33f374df9434b5ee222deda5d71",
+      "bytes": 4208
+    },
+    "ambe_ai/research/table_free_decoder/refine_features.py": {
+      "sha256": "9b68af890f7ce73bb8d9f4a70dc4da9e844aeb72f05262f528d391d979885df6",
+      "bytes": 10036
+    },
+    "ambe_ai/research/table_free_decoder/refined_infer.py": {
+      "sha256": "0b18dd5000bc8ae530622b9b3ac0eec29440e5393b5d55bc726710728df5bef8",
+      "bytes": 2400
+    },
+    "ambe_ai/research/table_free_decoder/refined_waveform.py": {
+      "sha256": "b9486a74462cb65c4a24873d487b99b94dcfb97d5e954b74bcbf55069a7defa0",
+      "bytes": 1851
+    },
+    "ambe_ai/research/table_free_decoder/select_refinement.py": {
+      "sha256": "218893438ee6be05f7615c065172b42a02154a2146a4c343aaaaca36420a46fa",
+      "bytes": 5829
+    },
+    "ambe_ai/research/table_free_decoder/startup_state.py": {
+      "sha256": "faf77dc9ad224db1cde4939dfc56110dd42154a5d6b7558bfe83e2aa430048a8",
+      "bytes": 906
+    },
+    "ambe_ai/research/table_free_decoder/synth.py": {
+      "sha256": "2bf82c214e5b9ad36590494101dbfe4fb5cafeb8777d503470168b08fd5e5a82",
+      "bytes": 4445
+    },
+    "ambe_ai/research/table_free_decoder/table_objective.py": {
+      "sha256": "010d8329fcd70b5b404a437c73b32fd25a20a483463514b055151068e9516a0c",
+      "bytes": 2446
+    },
+    "ambe_ai/research/table_free_decoder/test_ar_codebook.py": {
+      "sha256": "a35cd95e7202922b82442515ef7b050b977040bee4f5f1b6bd0467b9d3e308a4",
+      "bytes": 8511
+    },
+    "ambe_ai/research/table_free_decoder/test_categorical.py": {
+      "sha256": "a6a61ab6dc34ac185be4c632301602c9cf2929615568c3804ad90b0500b1ccae",
+      "bytes": 2979
+    },
+    "ambe_ai/research/table_free_decoder/test_coherent.py": {
+      "sha256": "2516e894c41fd5868e527256cfd35f88cc92a1d9c2a5bdfd2d76fa189e918ff1",
+      "bytes": 2378
+    },
+    "ambe_ai/research/table_free_decoder/test_compiled_receiver.py": {
+      "sha256": "706970d1d5f9ee54f4ff51ef6dbffe427c813071f400f92e1655d61edc14707c",
+      "bytes": 2053
+    },
+    "ambe_ai/research/table_free_decoder/test_compiled_synth.py": {
+      "sha256": "66b2c41d937386834650f189999042213e850834b8b23420e1385baa392da5e9",
+      "bytes": 1108
+    },
+    "ambe_ai/research/table_free_decoder/test_device.py": {
+      "sha256": "90fb4087c1b5a9cbf6a20611aba9a518d9798df7c9201f57e71f8968de0a6fc0",
+      "bytes": 3443
+    },
+    "ambe_ai/research/table_free_decoder/test_fast_codebook.py": {
+      "sha256": "fefdeabe8ae1f87085c6f36692e5733227fcbae45c2279ec6853a93817408f3a",
+      "bytes": 2197
+    },
+    "ambe_ai/research/table_free_decoder/test_graph.py": {
+      "sha256": "b5d14ad7ae8f9a3cb469671962a99e6fa6eae9a75720be5c6ab097cd7e8db88f",
+      "bytes": 2312
+    },
+    "ambe_ai/research/table_free_decoder/test_harmonic_codebook.py": {
+      "sha256": "7f760693f756cce9defe6fa39a692b4a84413af9925eb01574eac60b7fa69bba",
+      "bytes": 4426
+    },
+    "ambe_ai/research/table_free_decoder/test_harmonic_waveform.py": {
+      "sha256": "19c028e678dc5b2b3ae0ef9d0302218b79b8a84b6935e89a8a1fe69fd720a6af",
+      "bytes": 11313
+    },
+    "ambe_ai/research/table_free_decoder/test_intelligibility_train.py": {
+      "sha256": "91d06d7c93cda5acd31664d8bc71059c376369638a7d8857a471da37e0233ab9",
+      "bytes": 1955
+    },
+    "ambe_ai/research/table_free_decoder/test_lookup_regularization.py": {
+      "sha256": "663c31590476ed0acd54059880b702ff94f2ef111dea0d280299f56a61c73fa3",
+      "bytes": 1454
+    },
+    "ambe_ai/research/table_free_decoder/test_native_codebook.py": {
+      "sha256": "847f49101c6b6f26a728827e2391fe93f0aee85cba1ed129685f11eb3b2e938e",
+      "bytes": 10611
+    },
+    "ambe_ai/research/table_free_decoder/test_numpy_receiver.py": {
+      "sha256": "76b3d1ad7c7127ea20479e084437c4a5798d6b1869488ba394b21662c7746d29",
+      "bytes": 1614
+    },
+    "ambe_ai/research/table_free_decoder/test_pilot.py": {
+      "sha256": "df29bd186795de7d45d0f89df9a85453211e3a223fc73f66dd0fb1386f8ccb10",
+      "bytes": 3394
+    },
+    "ambe_ai/research/table_free_decoder/test_receiver_codebook.py": {
+      "sha256": "ab02a198977060d7312a866c94fe5fd3e6cb466c2693eee048d7bf6d4a8efcbd",
+      "bytes": 2766
+    },
+    "ambe_ai/research/table_free_decoder/test_receiver_selection.py": {
+      "sha256": "83a129d22b24ee54afd681ca9fc4a3febec2d804ffe642cb55b136fd7a92dc96",
+      "bytes": 5140
+    },
+    "ambe_ai/research/table_free_decoder/test_refinement.py": {
+      "sha256": "29858b5401cf0e5e584e4c66373ff4cfb91f625293a89a116f96a2ba1aba5c10",
+      "bytes": 3145
+    },
+    "ambe_ai/research/table_free_decoder/test_table_objective.py": {
+      "sha256": "7ed60aa86356404f1f48ad21268db4f166146248d92455dc61afaa37b4b03161",
+      "bytes": 908
+    },
+    "ambe_ai/research/table_free_decoder/test_waveform.py": {
+      "sha256": "07594bd587ce4c81b6bbc11b55a5b25d6184cb5f0c3fb43d474dc7fd27359c9c",
+      "bytes": 3766
+    },
+    "ambe_ai/research/table_free_decoder/test_waveform_objective.py": {
+      "sha256": "ca202ee2d1950ae9fc874c58a35ca08aff0725bc4aa6215859a0b9f452206d61",
+      "bytes": 2863
+    },
+    "ambe_ai/research/table_free_decoder/train.py": {
+      "sha256": "0ba137520bf6dd2add09eb77e81a5afba75397be7223f773c152b1a158266e56",
+      "bytes": 8013
+    },
+    "ambe_ai/research/table_free_decoder/train_aligned.py": {
+      "sha256": "3d15522a1d4bad9033614fa8a50296217c1f5c939f4667e8b2623f9ac09b48f8",
+      "bytes": 8276
+    },
+    "ambe_ai/research/table_free_decoder/train_categorical.py": {
+      "sha256": "c99508b1c1e55b55d9983c9d4935637a74a1b28c72b8a62a3558d9fe86409e4e",
+      "bytes": 9501
+    },
+    "ambe_ai/research/table_free_decoder/train_voice.py": {
+      "sha256": "30cb7d52fbdbdc22c2c14148b079206d0d2daefc063bb8a47201aabbfd9122fb",
+      "bytes": 6466
+    },
+    "ambe_ai/research/table_free_decoder/tune_synthesis.py": {
+      "sha256": "100639a22d7ed678404240496b515b8d3586141c8bfb7025e219ed8786bce574",
+      "bytes": 3987
+    },
+    "ambe_ai/research/table_free_decoder/tuned_waveform.py": {
+      "sha256": "fc0887427192d16d25607ebedd059568be16db84cf927a2a3483cc8e406947cf",
+      "bytes": 3023
+    },
+    "ambe_ai/research/table_free_decoder/verify_bundle.py": {
+      "sha256": "2fdb6d4e23ce8b0fcba3f8ba2342c797620e0ebe2bb9623fcbba26a83f12f021",
+      "bytes": 3448
+    },
+    "ambe_ai/research/table_free_decoder/verify_refinement_bundle.py": {
+      "sha256": "19855f3532ed0f87452b4d4fc998b4c226647dde4c56d564eb40816f1b619d96",
+      "bytes": 5331
+    },
+    "ambe_ai/research/table_free_decoder/verify_waveform_bundle.py": {
+      "sha256": "85233bbef99a84649511230e377ea28d4bbcd5f8c1fc258df6bae4b45574ef78",
+      "bytes": 5101
+    },
+    "ambe_ai/research/table_free_decoder/voice_features.py": {
+      "sha256": "a25189259ca4ca1c6b7d6f16b4db2bf5a0b6cf2ab679d622a86528024148f6a7",
+      "bytes": 3331
+    },
+    "ambe_ai/research/table_free_decoder/waveform.py": {
+      "sha256": "8236a7ffeede55b080fba90e9f87609b9220666a6c2d9cb2ec0d268aee9cdbff",
+      "bytes": 1677
+    },
+    "ambe_ai/research/table_free_decoder/waveform_infer.py": {
+      "sha256": "c7adc374c445620fd02b8e59295e9c19af9ad4e5eeeea1c9adc587fee4139317",
+      "bytes": 1813
+    },
+    "ambe_ai/research/table_free_decoder/waveform_objective.py": {
+      "sha256": "5e6a0a32ed703867c06bb129b1ca1dbcf23823f972d1d30e454a96c46a825b42",
+      "bytes": 3860
+    },
+    "ambe_ai/tmp/human_speech_20261108/training_gpu/candidates/multiscale_00009054_1794116797684126800/feature_model.pt": {
+      "sha256": "ea1902b7853bcc135d6ab854e559a4389530890635964213a6107da4fe3e2ad0",
+      "bytes": 1771069
+    },
+    "ambe_ai/tmp/human_speech_20261108/training_gpu/candidates/multiscale_00009054_1794116797684126800/voice_head.pt": {
+      "sha256": "9f31892db4c583d55b50acd80da578a2af1890b5f9473049408dd08f368147fe",
+      "bytes": 442745
+    },
+    "ambe_ai/tmp/human_speech_20261108/training_gpu/frozen_selection.json": {
+      "sha256": "ac87ca9a85c29cb01f6e4eb0862d52b3a33eecca2374d518f33f9a4781e33a6e",
+      "bytes": 2170
+    },
+    "ambe_ai/tmp/ncd_lut_cpu_packed_speed_20261109/ncd_lut_cpu.dll": {
+      "sha256": "ae48dd17754eb4690ff10849747c61c2c50956f56fc33553bca9f1ddabb0f641",
+      "bytes": 16896
+    },
+    "ambe_ai/tmp/ncd_lut_cpu_packed_speed_20261109/source_snapshot/ar_codebook_infer.py": {
+      "sha256": "4aa197394ecdb3bb9767cdafdee03c90aa00fa9069b4637b4151e400b0ac28b3",
+      "bytes": 1978
+    },
+    "ambe_ai/tmp/ncd_lut_cpu_packed_speed_20261109/source_snapshot/ar_codebook_runtime.py": {
+      "sha256": "329432ad9ba71e235097892a61b264861578f49021a10ae0900042f1b52ad3a5",
+      "bytes": 5506
+    },
+    "ambe_ai/tmp/ncd_lut_cpu_packed_speed_20261109/source_snapshot/evaluate_native_lut.py": {
+      "sha256": "520754f0c7b6ba227c344954b0b811b52b799a0724ab8031526597ca5288cec8",
+      "bytes": 10502
+    },
+    "ambe_ai/tmp/ncd_lut_cpu_packed_speed_20261109/source_snapshot/native_codebook_runtime.py": {
+      "sha256": "fa9d836b4de777c5f5473884fda10c4b17a0412a532f386da3cbd6abef0c568f",
+      "bytes": 6662
+    },
+    "ambe_ai/tmp/ncd_lut_cpu_packed_speed_20261109/source_snapshot/test_native_codebook.py": {
+      "sha256": "33b55154e0bd4c2726a2012a829410abb05e57db4274aec41b2fed74406fa952",
+      "bytes": 7610
+    },
+    "ambe_ai/tmp/ncd_lut_japanese_final_v2_20261109/frozen_selection.json": {
+      "sha256": "1d30bec3c2f7aa749efb490a737de7933d553ae4f9c998e1686ddce17e341fb9",
+      "bytes": 17864
+    },
+    "ambe_ai/tmp/ncd_lut_japanese_final_v2_20261109/protocol.json": {
+      "sha256": "19d9b0348216f8b3761908216d21d7b10062b33c5ef0b82897b3e13a294552be",
+      "bytes": 930
+    },
+    "ambe_ai/tmp/ncd_lut_japanese_final_v2_20261109/scale1024_context50_cold0.npz": {
+      "sha256": "104b6b0097917d3c2ba94867295bd7f4cfa7447d8cabe5e1dc6faccf7455c7df",
+      "bytes": 13288599
+    },
+    "ambe_ai/tmp/ncd_lut_v3_build_20261111/ncd_lut_cpu.dll": {
+      "sha256": "e409cce7f3be24c5049066f671b7028badfaadd43eac57a6ac2b75bdff6b7812",
+      "bytes": 37888
+    },
+    "ambe_ai/tmp/neural_vocoder_20261118/causal_bits_d288/best.pt": {
+      "sha256": "21ad7768c531343d4c682645ab2b3118a5e0179eb30f760c2a1efe9d7961076f",
+      "bytes": 2665563
+    },
+    "ambe_ai/tmp/neural_vocoder_20261118/selection_v2.json": {
+      "sha256": "b10c6cede07258c2f2b435660533e962187b8cf84307843f812543dce7498d03",
+      "bytes": 1412
+    },
+    "ambe_ai/tmp/receiver_quality_20261109/codebook_voice.pt": {
+      "sha256": "8d58b7f7fbdfbcb41d4b09506d8b5ca261dcef6de54896b3016c127da6bdf8ab",
+      "bytes": 2211037
+    },
+    "ambe_ai/tmp/receiver_quality_20261109/frozen_selection.json": {
+      "sha256": "6f2373780a86be3eb7b53f8c16ee6d2a292bcb64361d5e87d81987816c8861c1",
+      "bytes": 1996
+    },
+    "ambe_ai/tmp/receiver_quality_20261109/protocol.json": {
+      "sha256": "9d5dc05619f51bf7f536f0ad2313aa84bbd4dd4433f62d2cc005079b38cb9db9",
+      "bytes": 664002
+    },
+    "ambe_ai/tmp/table_free_decoder/cpu_verified/feature_model.pt": {
+      "sha256": "4e62d7b7cd94ef89129facb849e45f087b5df98caa9c6812be5414805f1c6278",
+      "bytes": 1770877
+    },
+    "ralcwi_ai/HANDOFF_RADIO_VOCODER.md": {
+      "sha256": "e477f6161da3398b4d4ccd000fe226c8b336cf237588e9b88bf280ef7b0b04dc",
+      "bytes": 11176
+    },
+    "ralcwi_ai/LICENSE": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    "ralcwi_ai/NOTICE.md": {
+      "sha256": "d989fdc971d828997bf2c85b1203a9df953f23017cbc7299441d3f6dd4e689af",
+      "bytes": 2897
+    },
+    "ralcwi_ai/README.md": {
+      "sha256": "b92e2cdb65ba5fdfcac32e272b6484c4fc2fb8bec493d421475a159659ce2cb6",
+      "bytes": 10844
+    },
+    "ralcwi_ai/licenses/AMBE_AI_MIT.txt": {
+      "sha256": "8f3b0289322b496b8b1bc7930bc3180f4986739d56d8669f36ef4a316f06b9c7",
+      "bytes": 1095
+    },
+    "ralcwi_ai/ralcwi_ai/__init__.py": {
+      "sha256": "df8e152b0a3cfad05abec04ce4551e133b7126609e3664b24554b140ab81aa5a",
+      "bytes": 264
+    },
+    "ralcwi_ai/ralcwi_ai/__main__.py": {
+      "sha256": "716a3e7e3d026b4e8762af45fda4eef86383dec9948a5801b9cde549225d6cbf",
+      "bytes": 3330
+    },
+    "ralcwi_ai/ralcwi_ai/coherent_synth.py": {
+      "sha256": "56c8051c841edc47d222b9001aadad2cdf44dfdceaa833a2124e935e8ce47dcb",
+      "bytes": 3021
+    },
+    "ralcwi_ai/ralcwi_ai/correction.py": {
+      "sha256": "ebc4369a70c2b8680f6cc1b5cac12da1b0f1214c4f6ac144fd1fcd23cee954ee",
+      "bytes": 2296
+    },
+    "ralcwi_ai/ralcwi_ai/decoder.py": {
+      "sha256": "d88b85abe160e252a14566476482f9e179c4256a895bcdc8e48c50364218de0b",
+      "bytes": 3897
+    },
+    "ralcwi_ai/ralcwi_ai/evaluate.py": {
+      "sha256": "de369cbf7219ba2cdbba31d92711f9794b9d46d6f96d026070fafcbfd202b91f",
+      "bytes": 14821
+    },
+    "ralcwi_ai/ralcwi_ai/features.py": {
+      "sha256": "5414b4bbe60327d5b2700fae1ef1160033ae7c62a41b4f2abcf0d402b6dec2df",
+      "bytes": 1599
+    },
+    "ralcwi_ai/ralcwi_ai/io.py": {
+      "sha256": "62c9de729f1565c8fe9437ab28ca7d72eab9e9019ecb23e16df169735a6486ac",
+      "bytes": 830
+    },
+    "ralcwi_ai/ralcwi_ai/layout.py": {
+      "sha256": "0e7de61cd25965f3cf30f574486a6dd8a3204296c54b0839d433b7b9a821cd75",
+      "bytes": 4120
+    },
+    "ralcwi_ai/ralcwi_ai/metrics.py": {
+      "sha256": "925a7ad74bcea70fc35617b6a9fc266bdc06b10d152c5c8966ade0703d8f41fd",
+      "bytes": 2405
+    },
+    "ralcwi_ai/ralcwi_ai/model.py": {
+      "sha256": "b44641ba04549def98f7d05381b7da29f8bae871819171555f59c4c7082826f3",
+      "bytes": 1666
+    },
+    "ralcwi_ai/ralcwi_ai/prepare.py": {
+      "sha256": "59127981d68b74f88a078def0a027fcb9500870d2ccf7a3dacf87978c262625a",
+      "bytes": 8599
+    },
+    "ralcwi_ai/ralcwi_ai/radio_build.py": {
+      "sha256": "a041e5763f6433517e1812710f7503b0c4deb0ce96c32aaa9eb80323d3b7fdbd",
+      "bytes": 21795
+    },
+    "ralcwi_ai/ralcwi_ai/radio_collect.py": {
+      "sha256": "38d9e18b9dfd7da36bef2e99390327f844e0e966d68e94c66f8ba90de5ebac8a",
+      "bytes": 33046
+    },
+    "ralcwi_ai/ralcwi_ai/radio_report.py": {
+      "sha256": "34f9bb95df9bf315a8aca5b07e6c32df743af046e10132dee6593fddf79cf93a",
+      "bytes": 8587
+    },
+    "ralcwi_ai/ralcwi_ai/receiver_files.py": {
+      "sha256": "128f539094eaf7090fbfdfddc3b7e91e5a508fd8213f8d69329cb2089117d47c",
+      "bytes": 5841
+    },
+    "ralcwi_ai/ralcwi_ai/stdio.py": {
+      "sha256": "922307d69a2ca58049dbe4dff7fb6b562775d72972d7423b6c0d2d24d5f0f5fc",
+      "bytes": 4520
+    },
+    "ralcwi_ai/ralcwi_ai/synth.py": {
+      "sha256": "4e2b7bb996032239adfa4f748ddb2704e2d9eefd3c96b25432bc9d7f9558b46c",
+      "bytes": 3177
+    },
+    "ralcwi_ai/ralcwi_ai/train.py": {
+      "sha256": "274d8ebd46cf1e733305f8088c5c0511a58f3f7467ecc4f33201e297e23e4cc3",
+      "bytes": 15714
+    },
+    "ralcwi_ai/ralcwi_ai/voice_features.py": {
+      "sha256": "7cb76f484b21d3aeb2b616b697db887ee5c53c8f27a554acee0d255d174f0581",
+      "bytes": 3014
+    },
+    "ralcwi_ai/ralcwi_ai/wave_decoder.py": {
+      "sha256": "0d89c71412cf0a26d10bfc6cab09a37f08b98c1a0d65c9f6457a24ce1efa3059",
+      "bytes": 4595
+    },
+    "ralcwi_ai/ralcwi_ai/wave_model.py": {
+      "sha256": "9ca345b4166c3af5923619477cf1fef7da605d38271f94f3fb4e74f1fa383ca2",
+      "bytes": 6448
+    },
+    "ralcwi_ai/ralcwi_ai/wave_train.py": {
+      "sha256": "dcbb1c95e1fd28c0938d42fdf7c225d112c5c47ecd912544cfa47f70466b3d1b",
+      "bytes": 20445
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v6/decoder.pt": {
+      "sha256": "87a1bdfaacca333839f58c06cecc2f5a55e2d1a253fa835f322a4ab9cfb48643",
+      "bytes": 61709991
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5b/decoder.pt": {
+      "sha256": "89c2ed868ad145fea0b5f473cba4a8fc38a02610ccd87c4bd29899f2e835912b",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5c/decoder.pt": {
+      "sha256": "722c0d0b5e8385ac530dd54b7a980757a4621a0b976bd08613085d17be7e9a9f",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5d/decoder.pt": {
+      "sha256": "72d62d8cc76f6c7ee9642944ce3c34a39597820a37a1a3455038ff640e6bea08",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5e/decoder.pt": {
+      "sha256": "d67b85d21b41b3b793b9445c5bee207e17d576495ef7b87089e6db0799c2dcb5",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5f/decoder.pt": {
+      "sha256": "ef1a09feb7e22f4d30efebdd0f81c140f48e493c096eaadbf8bd2cf4cc68ecc6",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5g/decoder.pt": {
+      "sha256": "ae6d30cdae401075f8b7df807abd1d3b06bfab44a0e774162818c73dc114ad1e",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5h/decoder.pt": {
+      "sha256": "b24c6b85b0addd5975bff6b5f2bc79114c8bb99208e9a5c0689dffc1589a2e53",
+      "bytes": 61704195
+    },
+    "ralcwi_ai/tmp/wave_release_ja_v5i/decoder.pt": {
+      "sha256": "274d19849f6da211058bd9cadacf827a0106a71f976ce23e42d182b951fbcaee",
+      "bytes": 61704195
+    }
+  }
+}

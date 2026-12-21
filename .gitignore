@@ -1,0 +1,31 @@
+# Bundled Python runtime (copied, not versioned)
+/python/
+# Per-installation settings and received data
+/config/
+/data/
+# Build output and caches
+/native_ui/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Run-time leftovers
+imgui.ini
+native_ui_error.log
+*.log
+diagnostics/
+# RALCWI preview runs (research/ralcwi/ralcwi_external_decoder.py)
+/research/ralcwi/results/external_decoder_runs/
+# DLLs a running app kept open during a library sync (ralcwi sync_to_app.py)
+app/vendor/ralcwi/_ralcwic.old-*.dll
+
+# Training data and experiment outputs (not versioned)
+/tmp/
+app/core/rf/chanbank/chanbank.old-*.dll
+
+# Generated, private inference bundles (manifest and packaging logic are versioned).
+/vocoders/ambe_ai/
+/vocoders/ralcwi_ai/
+/vocoders/tokuder/
+/app/core/rf/chanbank/rf_dqpsk.dll
+native_ui/bin/*.map
+/vocoders/voicefixer/

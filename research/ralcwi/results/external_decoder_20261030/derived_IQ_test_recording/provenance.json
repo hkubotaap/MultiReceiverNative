@@ -1,0 +1,10 @@
+{
+  "source_corpus_sha256": "d3cb768e526ce76afa6f2a7124345578949ca9d1a7d638cd786d22db7d946352",
+  "source_frame_rows_sha256": "368d796d85a941eedb24d142db90a425ea2ac793de63f609ec3f2617f3d17bd5",
+  "derived_recording": true,
+  "not_the_live_receiver_recording": true,
+  "observed_payload_bits_modified": false,
+  "timing_note": "observed symbol spacing rounded to nearest nominal 80ms packet; first packet is zero",
+  "raw_sha256": "6eb506261306f99b201b2cd1d2e757e7bbd1b058b3ccc869d279c8bc6e78ff01",
+  "edu_sha256": "9b46fda3fc0f8fa4ab4943b4564100c71641bfa7256e3d0d0967fe40c475d9fb"
+}

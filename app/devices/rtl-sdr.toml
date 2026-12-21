@@ -1,0 +1,26 @@
+# RTL-SDR
+# RTL2832U dongles, driven directly through librtlsdr. These values are also the
+# backend's built-in defaults, so this preset mainly serves as a second example
+# of the format. freq_err_offset is per-unit; measure and add it in your copy.
+[sdr]
+driver = "rtlsdr"
+sample_rate = 1200000
+
+[demod]
+squelch_threshold = -25
+
+# 受信方式（帯域ごとの変調方式とボコーダ）。STD-T99 コミュニティ無線の2群（各9ch）を登録済み:
+#   t99_142 = 142.934375-142.984375 MHz (CH1-9)、t99_146 = 146.934375-146.984375 MHz (CH10-18、CH18が呼出)
+# 帯域は受信画面の「帯域」で切り替えます。ほかの帯域は帯域の定義（codec = "auto"）に従います。
+[reception.t99_142]
+codec = "tokuder"
+modulation = "4fsk"
+
+[reception.t99_146]
+codec = "tokuder"
+modulation = "4fsk"
+
+# 全18ch同時受信（HackRF等の8 MS/s以上対応機。RTL-SDR非対応）。
+[reception.t99]
+codec = "tokuder"
+modulation = "4fsk"

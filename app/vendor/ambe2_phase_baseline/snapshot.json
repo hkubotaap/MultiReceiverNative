@@ -1,0 +1,21 @@
+{
+  "description": "Adopted regenerated-phase codec before shelf merge, 2026-10-17",
+  "files_sha256": {
+    "bitio.py": "15733c0a0968656549270c91d71c91ed301097735e398bc98d082caf1c965da9",
+    "decoder.py": "d6ff8710b79528440a2bb727f815a359b22247df6f6fba3f56e18ccc46c2a2f7",
+    "encoder.py": "9870d08bf1f44a7e23adec5b179fa8f5ea5d3d6e70fc58ec9075914d0858668c",
+    "encoder_cli.py": "447fb41e1d67058fdc3b2441bbfbd10c44094ce1203c5ab2da3d35eea5b92369",
+    "fast.py": "e197dace886aa4bbffd5f7119e6d176bcc1a5545b4366eb9b2a68e6c3f193c94",
+    "_ambe2c.dll": "a4703d9bba2a1560549a36dfb2fec40f325ba58aae6098fcae4f274465c26fb8",
+    "_ambe2phase.build.json": "f0bdd836e9a708573d0e2b3d71293e6a1b7a940f8b6efbd889c1d1faec3bd22e",
+    "_ambe2phase.dll": "932c380691b65c6486267b1c158385b5042bfffb31f1c3245451cc45768b1790",
+    "_tables.py": "160b02dad93d2fe7b7fba29d6ee72eab7b801570250e07bcf10a082e203cf9bb",
+    "__init__.py": "99f6d761d7510966958a9c4ddba85fa978f5daaa586f657395f611af2956efee",
+    "__main__.py": "b4c97833292de16875370b20247a4fa34d8ee75fab5758a42b3574bf8ca1177c",
+    "c/ambe2.c": "572c82ba5d9b0f54fd5a9f46f706515de291e3e96b41a299e1e0e5189eb08644",
+    "c/ambe2.h": "73331671fe561137b2cf0334d4bb33815911409a9e1fa0fb89ae7a1d356c37ac",
+    "c/ambe2_tables.h": "8912537ed268e250387228e8971fe388842987db6733807cc0360ad619b51951",
+    "tools/build_c.py": "a459a0cf2b1199e7e8357334be6782663d710025a4e1559ac33de3df84faaa62",
+    "tools/gen_c_tables.py": "bf8ab5b94be156ca91d5916d862b9d679c53c515bb29ca5d045289bf8c666ecf"
+  }
+}

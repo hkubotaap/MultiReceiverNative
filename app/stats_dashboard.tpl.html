@@ -1,0 +1,511 @@
+<title>STD-T98 受信ログ統計</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f3f4f2; --surface:#fcfcfb; --surface-2:#f6f7f4;
+    --line:#e2e3de; --line-strong:#d0d1cb;
+    --ink:#14150f; --ink-2:#54554e; --ink-3:#87887f;
+    --accent:#2a78d6;
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#4a3aa7; --s7:#008300; --s8:#e34948;
+    --grid:#eceded; --good:#1baf7a; --warn:#eda100; --crit:#e34948; --gray:#8f9088;
+    --shadow:0 1px 2px rgba(20,21,15,.05),0 1px 8px rgba(20,21,15,.04);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#111210; --surface:#1a1a19; --surface-2:#212220;
+    --line:#2c2d2a; --line-strong:#3a3b37; --ink:#f4f4ee; --ink-2:#c3c2b7; --ink-3:#8d8e84;
+    --accent:#3987e5; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#9085e9; --s7:#008300; --s8:#e66767;
+    --grid:#2a2b28; --good:#199e70; --warn:#c98500; --crit:#e66767; --gray:#7c7d75;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);
+  }}
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#111210; --surface:#1a1a19; --surface-2:#212220;
+    --line:#2c2d2a; --line-strong:#3a3b37; --ink:#f4f4ee; --ink-2:#c3c2b7; --ink-3:#8d8e84;
+    --accent:#3987e5; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#9085e9; --s7:#008300; --s8:#e66767;
+    --grid:#2a2b28; --good:#199e70; --warn:#c98500; --crit:#e66767; --gray:#7c7d75;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:14px}
+  .wrap{max-width:1180px;margin:0 auto;padding-block:22px 56px;padding-left:16px;padding-right:16px}
+  .tnum{font-variant-numeric:tabular-nums} .mono{font-family:var(--mono)}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+  .brand{display:flex;flex-direction:column;gap:3px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balance}
+  .grow{flex:1 1 auto}
+  .toggle{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:9px;padding:8px 12px;font-family:var(--mono);font-size:12px;cursor:pointer}
+  .toggle:hover{border-color:var(--accent);color:var(--ink)}
+  .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .filterbar{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);
+             padding:13px 15px;margin-bottom:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .fld{display:flex;flex-direction:column;gap:3px}
+  .fld label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .fld input{font-family:var(--mono);font-size:13px;background:var(--surface-2);color:var(--ink);
+             border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px}
+  .fld select{font-family:var(--mono);font-size:13px;background:var(--surface-2);color:var(--ink);
+             border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;max-width:100%}
+  .fld input:focus-visible,.fld select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  #tblShare tbody tr{cursor:pointer} #tblShare tbody tr.sel{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .presets button{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);border-radius:20px;
+                  padding:5px 11px;font-size:12px;font-family:var(--mono);cursor:pointer}
+  .presets button:hover{border-color:var(--accent);color:var(--ink)}
+  .presets button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .fstatus{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-left:auto;text-align:right}
+  .fstatus b{color:var(--ink)}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow)}
+  .kpi .lab{font-size:11.5px;color:var(--ink-3);letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+  .kpi .val{font-family:var(--mono);font-weight:600;font-size:27px;color:var(--ink);margin-top:6px;line-height:1;letter-spacing:-.02em}
+  .kpi .sub{font-size:11.5px;color:var(--ink-2);margin-top:5px}
+  .kpi.accent{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))} .kpi.accent .val{color:var(--accent)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+  .card.wide{grid-column:1 / -1}
+  .card h2{font-size:14.5px;font-weight:600;margin:0 0 2px;letter-spacing:-.005em;display:flex;align-items:center;gap:8px}
+  .card .note{font-size:11.5px;color:var(--ink-3);margin:0 0 12px}
+  .chart-box{position:relative;width:100%}
+  .empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--ink-3);font-family:var(--mono);font-size:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)}
+  .legend i{width:10px;height:10px;border-radius:3px;flex:none}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+  thead th{position:sticky;top:0;background:var(--surface-2);color:var(--ink-3);font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase;z-index:1}
+  tbody tr:last-child td{border-bottom:none} tbody tr:hover{background:var(--surface-2)}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;font-family:var(--mono)}
+  .bar-cell{position:relative}
+  .bar-cell .b{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+  .bar-cell span{position:relative}
+  .sec-head{grid-column:1/-1;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:14px 2px 0;display:flex;align-items:center;gap:10px}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;font-family:var(--mono)}
+  @media (max-width:720px){ .grid{grid-template-columns:1fr} h1{font-size:22px} .fstatus{margin-left:0;text-align:left;width:100%} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow">STD-T98 · デジタル簡易無線 受信ログ</div>
+      <h1>受信ログ 利用統計</h1>
+    </div>
+    <div class="grow"></div>
+    <button class="toggle" id="themeBtn" type="button">◐ テーマ</button>
+  </header>
+
+  <section class="filterbar">
+    <div class="fld"><label for="fFrom">開始日時</label><input type="datetime-local" id="fFrom"></div>
+    <div class="fld"><label for="fTo">終了日時</label><input type="datetime-local" id="fTo"></div>
+    <div class="presets" id="presets">
+      <button type="button" data-p="all">全期間</button>
+      <button type="button" data-p="1h">直近1時間</button>
+      <button type="button" data-p="24h">直近24時間</button>
+      <button type="button" data-p="today">今日</button>
+      <button type="button" data-p="yday">昨日</button>
+    </div>
+    <div class="fstatus" id="fstatus"></div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="sec-head">利用状況</div>
+    <div class="card wide"><h2>受信タイムライン</h2><p class="note">1時間あたりの交信数(選択期間)</p>
+      <div class="chart-box" style="height:200px"><canvas id="cTimeline"></canvas><div class="empty" id="eTimeline">この期間のデータはありません</div></div></div>
+    <div class="card"><h2>帯域別の交信</h2><p class="note">交信数(内側)。ホバーで通信時間合計</p>
+      <div class="chart-box" style="height:230px"><canvas id="cBand"></canvas><div class="empty" id="eBand">データなし</div></div>
+      <div class="legend" id="bandLegend"></div></div>
+    <div class="card"><h2>時間帯別の活動</h2><p class="note">時刻(0–23時)ごとの交信数</p>
+      <div class="chart-box" style="height:230px"><canvas id="cHour"></canvas></div></div>
+    <div class="card"><h2>交信の長さの分布</h2><p class="note">1交信あたりの通信時間(秒)・信号のあった交信のみ</p>
+      <div class="chart-box" style="height:220px"><canvas id="cDur"></canvas></div></div>
+    <div class="card"><h2>秘話の内訳</h2><p class="note">交信ごとの秘話ステート判定</p>
+      <div class="chart-box" style="height:220px"><canvas id="cSecret"></canvas><div class="empty" id="eSecret">データなし</div></div>
+      <div class="legend" id="secretLegend"></div></div>
+
+    <div class="sec-head">チャンネル・局・ユーザ</div>
+    <div class="card"><h2>チャンネル別 交信数</h2><p class="note">上位12ch(公式ch番号 / 周波数)</p>
+      <div class="chart-box" style="height:300px"><canvas id="cCh"></canvas></div></div>
+    <div class="card"><h2>局(CSM)別 交信数</h2><p class="note">上位12局(発信局名記憶=CSM)</p>
+      <div class="chart-box" style="height:300px"><canvas id="cCsm"></canvas></div></div>
+    <div class="card"><h2>ユーザ(UC)別 交信数</h2><p class="note">上位12ユーザコード(通話相手識別UC・0=一斉)</p>
+      <div class="chart-box" style="height:300px"><canvas id="cUser"></canvas></div></div>
+    <div class="card" style="padding:14px"><h2 style="margin-bottom:10px">ユーザ(UC)一覧(交信数順)</h2>
+      <div class="tbl-wrap" style="max-height:300px;overflow-y:auto"><table id="tblUser"><thead><tr>
+        <th>UC</th><th class="num">交信</th><th class="num">合計(s)</th><th class="num">局数</th><th class="num">ch数</th>
+      </tr></thead><tbody></tbody></table></div></div>
+
+    <div class="sec-head">チャンネル重複利用</div>
+    <div class="card wide" style="padding:14px"><h2 style="margin-bottom:2px">チャンネル共用一覧(ユーザ数順)</h2>
+      <p class="note">1つのチャンネルを複数ユーザ(UC)が使っているか。共用時間帯=2ユーザ以上が受信された「日付+時台」の数。近接切替=別ユーザの交信が下の秒数以内に続いた回数(混信・待ち合いの目安)。行クリックで下に詳細</p>
+      <div class="filterbar" style="box-shadow:none;margin-bottom:10px;padding:9px 12px">
+        <div class="fld"><label for="shCh">詳細を見るチャンネル</label><select id="shCh" class="mono"></select></div>
+        <div class="fld"><label for="shGap">近接判定(秒)</label><input type="number" id="shGap" min="0" max="3600" step="5" value="60" style="width:90px"></div>
+        <div class="fld"><label for="shMin">ユーザ最小交信数</label><input type="number" id="shMin" min="1" max="100" step="1" value="2" style="width:90px"></div>
+        <div style="font-size:11.5px;color:var(--ink-3);max-width:420px">このチャンネルで交信数が最小値未満のUCは誤検出の可能性が高いので、ユーザ数・共用時間帯・近接切替・グラフの色分けから除外(1=全て数える)。除外UCはユーザ別表で薄く表示</div>
+      </div>
+      <div class="tbl-wrap" style="max-height:340px;overflow-y:auto"><table id="tblShare"><thead><tr>
+        <th>ch</th><th>周波数</th><th class="num">交信</th><th class="num">ユーザ数</th><th>主なユーザ</th>
+        <th class="num">平文</th><th class="num">秘話</th><th class="num">不明</th><th class="num">共用時間帯</th><th class="num">近接切替</th>
+      </tr></thead><tbody></tbody></table></div></div>
+    <div class="card wide"><h2 id="shTitle">時間帯別 ユーザ内訳</h2><p class="note">選択チャンネルの時刻(0–23時)ごとの交信数をユーザ別に積み上げ(上位6ユーザ+その他)</p>
+      <div class="chart-box" style="height:240px"><canvas id="cShare"></canvas><div class="empty" id="eShare">この期間・チャンネルのデータはありません</div></div>
+      <div class="legend" id="shareLegend"></div></div>
+    <div class="card wide" style="padding:14px"><h2 style="margin-bottom:10px">ユーザ別 利用状況(選択ch)</h2>
+      <div class="tbl-wrap" style="max-height:320px;overflow-y:auto"><table id="tblShareUser"><thead><tr>
+        <th>UC</th><th class="num">交信</th><th class="num">合計(s)</th><th>主な時間帯</th><th class="num">平文</th><th class="num">秘話</th><th>最終受信</th>
+      </tr></thead><tbody></tbody></table></div></div>
+    <div class="card wide" style="padding:14px"><h2 style="margin-bottom:10px">近接切替の明細(選択ch・新しい順)</h2>
+      <div class="tbl-wrap" style="max-height:320px;overflow-y:auto"><table id="tblHandoff"><thead><tr>
+        <th>時刻</th><th>前のUC</th><th>次のUC</th><th class="num">間隔(s)</th><th>秘話 前→次</th>
+      </tr></thead><tbody></tbody></table></div></div>
+
+    <div class="sec-head">受信品質(CRC)</div>
+    <div class="card wide"><h2>チャンネル別 CRC OK率 <span class="chip" id="crcCov"></span></h2>
+      <p class="note">SACCH CRC の平均一致率。デバッグ記録(edu)のある交信のみが対象で、全交信の一部です。緑=良好 / 黄=注意 / 赤=不良</p>
+      <div class="chart-box" style="height:300px"><canvas id="cCrc"></canvas><div class="empty" id="eCrc">この期間の edu 記録はありません</div></div></div>
+
+    <div class="sec-head">明細</div>
+    <div class="card wide" style="padding:14px"><h2 style="margin-bottom:10px">チャンネル一覧(交信数順)</h2>
+      <div class="tbl-wrap" style="max-height:360px;overflow-y:auto"><table id="tblCh"><thead><tr>
+        <th>ch</th><th>周波数</th><th>帯域</th><th class="num">交信</th><th class="num">合計(s)</th><th class="num">平均(s)</th><th class="num">局数</th>
+      </tr></thead><tbody></tbody></table></div></div>
+    <div class="card wide" style="padding:14px"><h2 style="margin-bottom:10px">局(CSM)一覧(交信数順)</h2>
+      <div class="tbl-wrap" style="max-height:360px;overflow-y:auto"><table id="tblCsm"><thead><tr>
+        <th>CSM</th><th>帯域</th><th class="num">交信</th><th class="num">合計(s)</th><th class="num">使用ch数</th><th class="num">秘話交信</th>
+      </tr></thead><tbody></tbody></table></div></div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="__CHARTJS__"></script>
+<script>
+const RAW = __STATS_JSON__;
+// session = [t_epoch, dur, freq, csm, secret, uc(-1=無)]
+const T=0,DUR=1,FREQ=2,CSM=3,SEC=4,UC=5;
+const CH_STEP=6250;
+function buildDcr(){const m={};const put=(b,st,c,air)=>{for(let i=0;i<c;i++)m[b+i*CH_STEP]=[st+i,air];};
+  put(351200000,1,30,false);put(351387500,31,40,false);put(351031250,71,12,false);put(351168750,1,5,true);put(351106250,6,10,true);return m;}
+const DCR=buildDcr();
+function channelLabel(f){ if(DCR[f]){const e=DCR[f];return e[1]?`ch${e[0]}a`:`ch${e[0]}`;}
+  let d=f-467000000; if(d>=0&&d%CH_STEP===0){const i=d/CH_STEP; if(i<65)return `ch${i+1}`;}
+  let d2=f-154443750; if(d2>=0&&d2%CH_STEP===0){const i=d2/CH_STEP; if(i<28)return i<19?`ch${i+1}`:`D${i-19+1}`;}
+  return (f/1e6).toFixed(5)+"MHz"; }
+function band(f){ if(f>=351e6&&f<352e6)return"登録局351"; if(f>=467e6&&f<468e6)return"免許局467"; if(f>=154e6&&f<155e6)return"免許局154"; return"その他"; }
+
+const p2=n=>String(n).padStart(2,"0");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = n => (n==null?"–":Number(n).toLocaleString("ja-JP"));
+function secs(s){ if(s==null) return "–"; s=Math.round(s); if(s<60) return s+"s"; return Math.floor(s/60)+"m "+(s%60)+"s"; }
+function toInput(ep){const d=new Date(ep*1000);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;}
+function fromInput(v){const t=new Date(v).getTime();return isNaN(t)?null:Math.floor(t/1000);}
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const UALIAS=RAW.meta.user_alias||{};
+// UC 表示名: 別名があれば「N 別名」、0 は別名なしなら「0 (一斉)」
+function ucLabel(u){ if(u<0)return"不明"; const a=UALIAS[String(u)]; return a?`${u} ${a}`:(u===0?"0 (一斉)":String(u)); }
+// 秘話ステート → 平文 / 秘話 / 不明 の3区分
+function secCat(v){ return v==="Off"?"plain":(v==="KeyApplied"||v==="KeyMismatch"||v==="SuspectedOn")?"secret":"unk"; }
+const SEC_JA={plain:"平文",secret:"秘話",unk:"不明"};
+function fdt(ep){const d=new Date(ep*1000);return `${p2(d.getMonth()+1)}/${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;}
+
+const BAND_COLOR={"登録局351":"--s1","免許局467":"--s2","免許局154":"--s3","その他":"--gray"};
+const SECRET=[["Off","平文","--s3"],["KeyApplied","復号OK(鍵一致)","--s1"],["KeyMismatch","鍵不一致","--s2"],
+              ["SuspectedOn","秘話ON疑い","--s4"],["Unknown","判定なし/短信号","--gray"]];
+
+let state={from:RAW.meta.span_start_ts, to:RAW.meta.span_end_ts, shFreq:null, shGap:60, shMin:2};
+
+// 積み上げの色はチャンネルごと「全期間の交信数順」で固定(期間フィルタで色が入れ替わらないように)。
+const SHARE_COLORS=["--s1","--s2","--s3","--s4","--s5","--s6"];
+const SHARE_TOP={};
+(()=>{const cnt={};RAW.sessions.forEach(s=>{if(s[UC]<0)return;const m=cnt[s[FREQ]]||(cnt[s[FREQ]]={});m[s[UC]]=(m[s[UC]]||0)+1;});
+  Object.keys(cnt).forEach(f=>{const m=cnt[f];SHARE_TOP[f]=Object.keys(m).sort((a,b)=>m[b]-m[a]).slice(0,SHARE_COLORS.length).map(Number);});})();
+function shareColorOf(freq,u){const i=(SHARE_TOP[freq]||[]).indexOf(u);return i>=0?SHARE_COLORS[i]:"--gray";}
+let A=null, charts=[];
+
+function aggregate(){
+  const F=state.from,To=state.to;
+  const S=RAW.sessions.filter(s=>s[T]>=F&&s[T]<=To);
+  const real=S.filter(s=>s[DUR]>0);
+  const a={n:S.length,real:real.length,comm:Math.round(S.reduce((x,s)=>x+s[DUR],0)),
+    uch:new Set(S.map(s=>s[FREQ])).size, ucsm:new Set(S.filter(s=>s[CSM]).map(s=>s[CSM])).size,
+    uuc:new Set(S.filter(s=>s[UC]>=0).map(s=>s[UC])).size, secret:{}};
+  S.forEach(s=>a.secret[s[SEC]]=(a.secret[s[SEC]]||0)+1);
+  const bc={},bd={}; S.forEach(s=>{const b=band(s[FREQ]);bc[b]=(bc[b]||0)+1;bd[b]=(bd[b]||0)+s[DUR];});
+  a.band=Object.keys(bc).map(b=>({band:b,count:bc[b],dur:Math.round(bd[b])})).sort((x,y)=>y.count-x.count);
+  const bf={}; S.forEach(s=>{const d=bf[s[FREQ]]||(bf[s[FREQ]]={count:0,dur:0,csms:new Set()});d.count++;d.dur+=s[DUR];if(s[CSM])d.csms.add(s[CSM]);});
+  a.channels=Object.keys(bf).map(f=>({freq:+f,mhz:+( +f/1e6).toFixed(5),ch:channelLabel(+f),band:band(+f),
+    count:bf[f].count,dur:Math.round(bf[f].dur),avg:+(bf[f].dur/bf[f].count).toFixed(1),nstations:bf[f].csms.size})).sort((x,y)=>y.count-x.count);
+  const bcs={}; S.forEach(s=>{if(!s[CSM])return;const d=bcs[s[CSM]]||(bcs[s[CSM]]={count:0,dur:0,freqs:new Set(),secret:0});
+    d.count++;d.dur+=s[DUR];d.freqs.add(s[FREQ]);if(s[SEC]==="KeyApplied"||s[SEC]==="KeyMismatch"||s[SEC]==="SuspectedOn")d.secret++;});
+  a.csms=Object.keys(bcs).map(c=>({csm:c,count:bcs[c].count,dur:Math.round(bcs[c].dur),nfreq:bcs[c].freqs.size,
+    band:band(Math.min(...bcs[c].freqs)),secret:bcs[c].secret})).sort((x,y)=>y.count-x.count);
+  const bu={}; S.forEach(s=>{if(s[UC]<0)return;const d=bu[s[UC]]||(bu[s[UC]]={count:0,dur:0,csms:new Set(),freqs:new Set()});
+    d.count++;d.dur+=s[DUR];d.freqs.add(s[FREQ]);if(s[CSM])d.csms.add(s[CSM]);});
+  a.users=Object.keys(bu).map(u=>({uc:+u,count:bu[u].count,dur:Math.round(bu[u].dur),ncsm:bu[u].csms.size,nch:bu[u].freqs.size})).sort((x,y)=>y.count-x.count);
+  const hh=new Array(24).fill(0),hd=new Array(24).fill(0);
+  S.forEach(s=>{const h=new Date(s[T]*1000).getHours();hh[h]++;hd[h]+=s[DUR];});
+  a.hourly=hh.map((c,h)=>({hour:h,count:c,dur:Math.round(hd[h])}));
+  const bins=[0,1,2,5,10,20,30,60,1e9],labels=["0-1","1-2","2-5","5-10","10-20","20-30","30-60","60+"],hist=new Array(8).fill(0);
+  real.forEach(s=>{for(let i=0;i<8;i++){if(s[DUR]>=bins[i]&&s[DUR]<bins[i+1]){hist[i]++;break;}}});
+  a.dur_hist=labels.map((r,i)=>({range:r,count:hist[i]}));
+  const tl={}; S.forEach(s=>{const d=new Date(s[T]*1000);const k=`${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:00`;tl[k]=(tl[k]||0)+1;});
+  a.timeline=Object.keys(tl).sort().map(k=>({t:k,count:tl[k]}));
+  const E=RAW.edu.filter(e=>e[0]>=F&&e[0]<=To); const ce={};
+  E.forEach(e=>{const d=ce[e[1]]||(ce[e[1]]={tot:0,ok:0,files:0});d.tot+=e[2];d.ok+=e[3];d.files++;});
+  a.crc_by_ch=Object.keys(ce).filter(f=>ce[f].tot>=20).map(f=>({ch:channelLabel(+f),mhz:+(+f/1e6).toFixed(5),
+    pct:Math.round(100*ce[f].ok/ce[f].tot),files:ce[f].files,frames:ce[f].tot})).sort((x,y)=>y.frames-x.frames).slice(0,20);
+  a.crc_files=E.length;
+
+  // --- チャンネル重複利用 ---
+  const G=state.shGap, MIN=state.shMin, byF={};
+  S.forEach(s=>(byF[s[FREQ]]||(byF[s[FREQ]]=[])).push(s));
+  a.share=Object.keys(byF).map(f=>{
+    const L=byF[f].slice().sort((x,y)=>x[T]-y[T]);
+    const uc={},slot={},hand=[],sc={plain:0,secret:0,unk:0};
+    L.forEach(s=>{sc[secCat(s[SEC])]++; if(s[UC]>=0)uc[s[UC]]=(uc[s[UC]]||0)+1;});
+    // 有効UC: この期間・このチャンネルで MIN 回以上出たもの(散発的なUCは誤検出とみなして数えない)
+    const valid=new Set(Object.keys(uc).map(Number).filter(u=>uc[u]>=MIN));
+    const V=L.filter(s=>valid.has(s[UC]));
+    V.forEach(s=>{const d=new Date(s[T]*1000);const k=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}`;
+      (slot[k]||(slot[k]=new Set())).add(s[UC]);});
+    // 近接切替: 有効UCの直前交信と比べ、別UCが G 秒以内(負値=時間が重なった)に始まったもの
+    let prev=null;
+    V.forEach(s=>{if(prev&&prev[UC]!==s[UC]){const gap=s[T]-(prev[T]+prev[DUR]);
+        if(gap<=G)hand.push({t:s[T],from:prev[UC],to:s[UC],gap:Math.round(gap*10)/10,sf:secCat(prev[SEC]),st:secCat(s[SEC])});}
+      prev=s;});
+    const users=[...valid].sort((x,y)=>uc[y]-uc[x]);
+    return {freq:+f,ch:channelLabel(+f),mhz:+(+f/1e6).toFixed(5),count:L.length,nuser:users.length,
+      nexcl:Object.keys(uc).length-users.length,valid,
+      top:users.slice(0,3).map(u=>({uc:u,count:uc[u]})),sc,
+      shared:Object.values(slot).filter(v=>v.size>=2).length,hand,sessions:L};
+  }).sort((x,y)=>y.nuser-x.nuser||y.hand.length-x.hand.length||y.count-x.count);
+  return a;
+}
+
+function kpis(){
+  const s=A.secret, sc=(s.KeyApplied||0)+(s.KeyMismatch||0)+(s.SuspectedOn||0);
+  const items=[
+    {lab:"総セッション",val:fmt(A.n),sub:`うち信号あり ${fmt(A.real)}`,accent:true},
+    {lab:"通信時間 合計",val:secs(A.comm),sub:"選択期間の実通信長"},
+    {lab:"チャンネル数",val:fmt(A.uch),sub:"受信した周波数の種類"},
+    {lab:"局数(CSM)",val:fmt(A.ucsm),sub:"識別できた発信局"},
+    {lab:"ユーザ数(UC)",val:fmt(A.uuc),sub:`秘話 ${fmt(sc)} / 平文 ${fmt(s.Off||0)}`},
+  ];
+  document.getElementById("kpis").innerHTML=items.map(k=>`<div class="kpi ${k.accent?"accent":""}">
+    <div class="lab">${k.lab}</div><div class="val tnum">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
+  document.getElementById("crcCov").textContent=`${fmt(A.crc_files)}交信`;
+  document.getElementById("crcCov").style.cssText="background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)";
+  document.getElementById("foot").textContent=`生成 ${RAW.meta.generated} · 全 ${fmt(RAW.meta.n_sessions)}交信中 ${fmt(A.n)}件を集計 · CRCは edu ${fmt(A.crc_files)}交信から`;
+}
+
+function showEmpty(id,on){const e=document.getElementById(id);if(e)e.style.display=on?"flex":"none";}
+function baseOpts(extra){const ink=css("--ink-2"),grid=css("--grid");
+  return Object.assign({responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),
+      borderColor:css("--line-strong"),borderWidth:1,padding:10,cornerRadius:8,titleFont:{family:css("--sans"),weight:"600"},bodyFont:{family:css("--mono")}}},
+    scales:{x:{ticks:{color:ink,font:{family:css("--mono"),size:11}},grid:{color:grid,drawTicks:false},border:{color:css("--line")}},
+            y:{ticks:{color:ink,font:{family:css("--mono"),size:11}},grid:{color:grid,drawTicks:false},border:{display:false}}}},extra||{});}
+function doughnutOpts(items){return {responsive:true,maintainAspectRatio:false,cutout:"58%",
+  plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),
+    borderColor:css("--line-strong"),borderWidth:1,padding:10,cornerRadius:8,bodyFont:{family:css("--mono")},callbacks:items}}};}
+
+function build(){
+  charts.forEach(c=>c.destroy()); charts=[];
+  const accent=css("--accent");
+
+  showEmpty("eTimeline",A.timeline.length===0);
+  charts.push(new Chart(document.getElementById("cTimeline"),{type:"line",
+    data:{labels:A.timeline.map(d=>d.t),datasets:[{data:A.timeline.map(d=>d.count),borderColor:accent,
+      backgroundColor:"color-mix(in srgb,"+accent+" 16%,transparent)",fill:true,borderWidth:2,pointRadius:0,pointHoverRadius:4,pointHoverBackgroundColor:accent,tension:.25}]},
+    options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+" 交信"}}},
+      scales:{x:{ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:10},maxRotation:0,autoSkip:true,maxTicksLimit:9},grid:{display:false},border:{color:css("--line")}},
+              y:{beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}}}})}));
+
+  showEmpty("eBand",A.band.length===0);
+  charts.push(new Chart(document.getElementById("cBand"),{type:"doughnut",
+    data:{labels:A.band.map(b=>b.band),datasets:[{data:A.band.map(b=>b.count),backgroundColor:A.band.map(b=>css(BAND_COLOR[b.band]||"--gray")),
+      borderColor:css("--surface"),borderWidth:2,hoverOffset:4}]},
+    options:doughnutOpts({label:c=>{const b=A.band[c.dataIndex];return ` ${fmt(b.count)}交信 · ${secs(b.dur)}`;}})}));
+  document.getElementById("bandLegend").innerHTML=A.band.map(b=>`<span><i style="background:${css(BAND_COLOR[b.band]||"--gray")}"></i>${b.band} <b class="tnum" style="color:var(--ink)">${fmt(b.count)}</b></span>`).join("");
+
+  charts.push(new Chart(document.getElementById("cHour"),{type:"bar",
+    data:{labels:A.hourly.map(d=>d.hour),datasets:[{data:A.hourly.map(d=>d.count),backgroundColor:accent,borderRadius:4,borderSkipped:false,maxBarThickness:22}]},
+    options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>c[0].label+"時台",label:c=>c.parsed.y+" 交信"}}},
+      scales:{x:{ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:10},callback:(v,i)=>i%2===0?A.hourly[i].hour:""},grid:{display:false},border:{color:css("--line")}},
+              y:{beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}}}})}));
+
+  charts.push(new Chart(document.getElementById("cDur"),{type:"bar",
+    data:{labels:A.dur_hist.map(d=>d.range),datasets:[{data:A.dur_hist.map(d=>d.count),backgroundColor:css("--s3"),borderRadius:4,borderSkipped:false,maxBarThickness:40}]},
+    options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>c[0].label+" 秒",label:c=>c.parsed.y+" 交信"}}},
+      scales:{x:{ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:10}},grid:{display:false},border:{color:css("--line")}},
+              y:{beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}}}})}));
+
+  const sd=SECRET.filter(s=>A.secret[s[0]]);
+  showEmpty("eSecret",sd.length===0);
+  charts.push(new Chart(document.getElementById("cSecret"),{type:"doughnut",
+    data:{labels:sd.map(s=>s[1]),datasets:[{data:sd.map(s=>A.secret[s[0]]),backgroundColor:sd.map(s=>css(s[2])),borderColor:css("--surface"),borderWidth:2,hoverOffset:4}]},
+    options:doughnutOpts({label:c=>` ${fmt(c.parsed)} 交信`})}));
+  document.getElementById("secretLegend").innerHTML=sd.map(s=>`<span><i style="background:${css(s[2])}"></i>${s[1]} <b class="tnum" style="color:var(--ink)">${fmt(A.secret[s[0]])}</b></span>`).join("");
+
+  const ch=A.channels.slice(0,12);
+  charts.push(new Chart(document.getElementById("cCh"),{type:"bar",
+    data:{labels:ch.map(c=>`${c.ch}  ${c.mhz.toFixed(5)}`),datasets:[{data:ch.map(c=>c.count),backgroundColor:accent,borderRadius:4,borderSkipped:false,maxBarThickness:18}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${fmt(c.parsed.x)}交信 · ${secs(ch[c.dataIndex].dur)}`}}},
+      scales:{x:{beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}},
+              y:{ticks:{color:css("--ink"),font:{family:css("--mono"),size:11},autoSkip:false},grid:{display:false},border:{color:css("--line")}}}})}));
+
+  const cs=A.csms.slice(0,12);
+  charts.push(new Chart(document.getElementById("cCsm"),{type:"bar",
+    data:{labels:cs.map(c=>c.csm),datasets:[{data:cs.map(c=>c.count),backgroundColor:css("--s6"),borderRadius:4,borderSkipped:false,maxBarThickness:18}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>"CSM "+c[0].label,label:c=>`${fmt(c.parsed.x)}交信 · ${secs(cs[c.dataIndex].dur)} · ${cs[c.dataIndex].band}`}}},
+      scales:{x:{beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}},
+              y:{ticks:{color:css("--ink"),font:{family:css("--mono"),size:11},autoSkip:false},grid:{display:false},border:{color:css("--line")}}}})}));
+
+  const us=A.users.slice(0,12);
+  charts.push(new Chart(document.getElementById("cUser"),{type:"bar",
+    data:{labels:us.map(u=>ucLabel(u.uc)),datasets:[{data:us.map(u=>u.count),backgroundColor:css("--s4"),borderRadius:4,borderSkipped:false,maxBarThickness:18}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>"UC "+ucLabel(us[c[0].dataIndex].uc),label:c=>`${fmt(c.parsed.x)}交信 · ${secs(us[c.dataIndex].dur)} · ${us[c.dataIndex].ncsm}局`}}},
+      scales:{x:{beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}},
+              y:{ticks:{color:css("--ink"),font:{family:css("--mono"),size:11},autoSkip:false},grid:{display:false},border:{color:css("--line")}}}})}));
+
+  const cc=A.crc_by_ch; showEmpty("eCrc",cc.length===0);
+  const qcol=p=>p>=80?css("--good"):p>=60?css("--warn"):css("--crit");
+  charts.push(new Chart(document.getElementById("cCrc"),{type:"bar",
+    data:{labels:cc.map(c=>`${c.ch}  ${c.mhz.toFixed(5)}`),datasets:[{data:cc.map(c=>c.pct),backgroundColor:cc.map(c=>qcol(c.pct)),borderRadius:4,borderSkipped:false,maxBarThickness:16}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`CRC OK ${c.parsed.x}% · ${fmt(cc[c.dataIndex].frames)}frame · ${cc[c.dataIndex].files}交信`}}},
+      scales:{x:{beginAtZero:true,max:100,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},callback:v=>v+"%"},grid:{color:css("--grid")},border:{display:false}},
+              y:{ticks:{color:css("--ink"),font:{family:css("--mono"),size:10},autoSkip:false},grid:{display:false},border:{color:css("--line")}}}})}));
+}
+
+function tables(){
+  const maxc=Math.max(1,...A.channels.map(c=>c.count));
+  document.querySelector("#tblCh tbody").innerHTML=A.channels.map(c=>`<tr>
+    <td class="mono" style="font-weight:600">${c.ch}</td><td class="mono">${c.mhz.toFixed(5)}</td><td>${c.band}</td>
+    <td class="num bar-cell"><span class="b" style="width:${(c.count/maxc*100).toFixed(1)}%"></span><span>${fmt(c.count)}</span></td>
+    <td class="num">${fmt(c.dur)}</td><td class="num">${c.avg.toFixed(1)}</td><td class="num">${fmt(c.nstations)}</td></tr>`).join("")
+    || `<tr><td colspan="7" style="color:var(--ink-3)">この期間のデータはありません</td></tr>`;
+  const maxs=Math.max(1,...A.csms.map(c=>c.count));
+  document.querySelector("#tblCsm tbody").innerHTML=A.csms.map(c=>`<tr>
+    <td class="mono" style="font-weight:600">${c.csm}</td><td>${c.band}</td>
+    <td class="num bar-cell"><span class="b" style="width:${(c.count/maxs*100).toFixed(1)}%"></span><span>${fmt(c.count)}</span></td>
+    <td class="num">${fmt(c.dur)}</td><td class="num">${fmt(c.nfreq)}</td>
+    <td class="num">${c.secret?`<span class="chip" style="background:color-mix(in srgb,var(--s2) 18%,transparent);color:var(--s2)">${fmt(c.secret)}</span>`:'<span style="color:var(--ink-3)">–</span>'}</td></tr>`).join("")
+    || `<tr><td colspan="6" style="color:var(--ink-3)">この期間のデータはありません</td></tr>`;
+  const maxu=Math.max(1,...A.users.map(u=>u.count));
+  document.querySelector("#tblUser tbody").innerHTML=A.users.map(u=>`<tr>
+    <td class="mono" style="font-weight:600">${esc(ucLabel(u.uc))}</td>
+    <td class="num bar-cell"><span class="b" style="width:${(u.count/maxu*100).toFixed(1)}%"></span><span>${fmt(u.count)}</span></td>
+    <td class="num">${fmt(u.dur)}</td><td class="num">${fmt(u.ncsm)}</td><td class="num">${fmt(u.nch)}</td></tr>`).join("")
+    || `<tr><td colspan="5" style="color:var(--ink-3)">この期間のデータはありません</td></tr>`;
+}
+
+// チャンネル重複利用: 一覧・積み上げ・ユーザ別・近接切替
+let shareChart=null;
+function renderShare(){
+  if(!A.share.some(c=>c.freq===state.shFreq)) state.shFreq=A.share.length?A.share[0].freq:null;
+  const sel=document.getElementById("shCh");
+  sel.innerHTML=A.share.map(c=>`<option value="${c.freq}" ${c.freq===state.shFreq?"selected":""}>${esc(c.ch)}  ${c.mhz.toFixed(5)}MHz  (${c.nuser}ユーザ)</option>`).join("");
+  const chip=(n,v)=>n?`<span class="chip" style="background:color-mix(in srgb,var(${v}) 18%,transparent);color:var(--ink)">${fmt(n)}</span>`:'<span style="color:var(--ink-3)">–</span>';
+  document.querySelector("#tblShare tbody").innerHTML=A.share.map(c=>`<tr data-f="${c.freq}" class="${c.freq===state.shFreq?"sel":""}">
+    <td class="mono" style="font-weight:600">${esc(c.ch)}</td><td class="mono">${c.mhz.toFixed(5)}</td>
+    <td class="num">${fmt(c.count)}</td><td class="num"><b>${fmt(c.nuser)}</b>${c.nexcl?`<span style="color:var(--ink-3)" title="最小交信数未満で除外したUC"> +${fmt(c.nexcl)}</span>`:""}</td>
+    <td>${c.top.map(t=>`<span class="mono">${esc(ucLabel(t.uc))}</span><span style="color:var(--ink-3)">×${t.count}</span>`).join("&nbsp; ")||'<span style="color:var(--ink-3)">–</span>'}</td>
+    <td class="num">${fmt(c.sc.plain)}</td><td class="num">${fmt(c.sc.secret)}</td><td class="num" style="color:var(--ink-3)">${fmt(c.sc.unk)}</td>
+    <td class="num">${chip(c.shared,"--s4")}</td><td class="num">${chip(c.hand.length,"--s2")}</td></tr>`).join("")
+    || `<tr><td colspan="10" style="color:var(--ink-3)">この期間のデータはありません</td></tr>`;
+
+  const c=A.share.find(x=>x.freq===state.shFreq)||null;
+  document.getElementById("shTitle").textContent=c?`時間帯別 ユーザ内訳 — ${c.ch} ${c.mhz.toFixed(5)}MHz`:"時間帯別 ユーザ内訳";
+  const L=c?c.sessions:[];
+  // ユーザ別(UC不明は「不明」行にまとめて最後に)
+  const bu={}; L.forEach(s=>{const d=bu[s[UC]]||(bu[s[UC]]={count:0,dur:0,plain:0,secret:0,last:0,hours:new Array(24).fill(0)});
+    d.count++;d.dur+=s[DUR];const k=secCat(s[SEC]);if(k!=="unk")d[k]++;d.last=Math.max(d.last,s[T]);d.hours[new Date(s[T]*1000).getHours()]++;});
+  const users=Object.keys(bu).map(Number).sort((x,y)=>(x<0)-(y<0)||bu[y].count-bu[x].count);
+  const peak=h=>h.map((n,i)=>[n,i]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]).sort((x,y)=>x-y).map(i=>i+"時").join(" ");
+  // 除外UC(最小交信数未満)は薄く表示し、色も「その他」と同じグレーにする
+  const colOf=u=>c.valid.has(u)?shareColorOf(c.freq,u):"--gray";
+  document.querySelector("#tblShareUser tbody").innerHTML=users.map(u=>{const d=bu[u];const ex=u>=0&&!c.valid.has(u);return `<tr style="${ex?"opacity:.5":""}" title="${ex?"最小交信数未満のため集計から除外":""}">
+    <td class="mono" style="font-weight:600"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(${u<0?"--gray":colOf(u)})"></i>${esc(ucLabel(u))}${ex?' <span style="font-weight:400;color:var(--ink-3)">(除外)</span>':""}</td>
+    <td class="num">${fmt(d.count)}</td><td class="num">${fmt(Math.round(d.dur))}</td><td class="mono">${peak(d.hours)}</td>
+    <td class="num">${fmt(d.plain)}</td><td class="num">${fmt(d.secret)}</td><td class="mono">${fdt(d.last)}</td></tr>`;}).join("")
+    || `<tr><td colspan="7" style="color:var(--ink-3)">データなし</td></tr>`;
+  const H=c?c.hand.slice().reverse():[];
+  document.querySelector("#tblHandoff tbody").innerHTML=H.slice(0,200).map(h=>`<tr>
+    <td class="mono">${fdt(h.t)}</td><td class="mono">${esc(ucLabel(h.from))}</td><td class="mono">${esc(ucLabel(h.to))}</td>
+    <td class="num" style="${h.gap<0?"color:var(--crit);font-weight:600":""}">${h.gap<0?"重複 ":""}${h.gap}</td>
+    <td>${SEC_JA[h.sf]}→${SEC_JA[h.st]}</td></tr>`).join("")
+    || `<tr><td colspan="5" style="color:var(--ink-3)">近接切替なし(判定 ${state.shGap}秒以内)</td></tr>`;
+
+  // 時間帯×ユーザ 積み上げ(色は全期間順位で固定、上位6以外と UC不明は「その他/不明」)
+  if(shareChart){shareChart.destroy();shareChart=null;}
+  showEmpty("eShare",L.length===0);
+  const groups={}; L.forEach(s=>{const col=s[UC]<0?"--gray":colOf(s[UC]);const key=col==="--gray"?"other":String(s[UC]);
+    const g=groups[key]||(groups[key]={col,label:key==="other"?"その他/不明/除外":ucLabel(s[UC]),hours:new Array(24).fill(0),n:0});
+    g.hours[new Date(s[T]*1000).getHours()]++;g.n++;});
+  const order=SHARE_COLORS.concat(["--gray"]);
+  const ds=Object.values(groups).sort((x,y)=>order.indexOf(x.col)-order.indexOf(y.col));
+  shareChart=new Chart(document.getElementById("cShare"),{type:"bar",
+    data:{labels:[...Array(24).keys()],datasets:ds.map(g=>({label:g.label,data:g.hours,backgroundColor:css(g.col),
+      borderColor:css("--surface"),borderWidth:{top:2},borderRadius:3,borderSkipped:false,maxBarThickness:26}))},
+    options:baseOpts({plugins:{legend:{display:false},tooltip:{mode:"index",filter:i=>i.parsed.y>0,
+        callbacks:{title:t=>t[0].label+"時台",label:i=>` ${i.dataset.label}: ${i.parsed.y} 交信`}}},
+      scales:{x:{stacked:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:10}},grid:{display:false},border:{color:css("--line")}},
+              y:{stacked:true,beginAtZero:true,ticks:{color:css("--ink-2"),font:{family:css("--mono"),size:11},precision:0},grid:{color:css("--grid")},border:{display:false}}}})});
+  document.getElementById("shareLegend").innerHTML=ds.map(g=>`<span><i style="background:${css(g.col)}"></i>${esc(g.label)} <b class="tnum" style="color:var(--ink)">${fmt(g.n)}</b></span>`).join("");
+}
+
+function fstatus(){
+  const f=new Date(state.from*1000), t=new Date(state.to*1000);
+  const g=d=>`${d.getFullYear()}/${p2(d.getMonth()+1)}/${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  document.getElementById("fstatus").innerHTML=`<b>${fmt(A.n)}</b> 交信 &nbsp;|&nbsp; ${g(f)} → ${g(t)}`;
+}
+function render(){ A=aggregate(); kpis(); tables(); fstatus(); build(); renderShare(); }
+
+// ---- filter controls ----
+const fFrom=document.getElementById("fFrom"), fTo=document.getElementById("fTo");
+function syncInputs(){ fFrom.value=toInput(state.from); fTo.value=toInput(state.to); }
+function setPresetActive(p){ document.querySelectorAll("#presets button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); }
+fFrom.addEventListener("change",()=>{const v=fromInput(fFrom.value); if(v!=null){state.from=v; setPresetActive(""); render();}});
+fTo.addEventListener("change",()=>{const v=fromInput(fTo.value); if(v!=null){state.to=v; setPresetActive(""); render();}});
+document.getElementById("presets").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return; const p=b.dataset.p;
+  const S=RAW.meta.span_start_ts, E=RAW.meta.span_end_ts;
+  const dayStart=ep=>{const d=new Date(ep*1000);d.setHours(0,0,0,0);return Math.floor(d.getTime()/1000);};
+  if(p==="all"){state.from=S;state.to=E;}
+  else if(p==="1h"){state.to=E;state.from=E-3600;}
+  else if(p==="24h"){state.to=E;state.from=E-86400;}
+  else if(p==="today"){state.from=dayStart(E);state.to=E;}
+  else if(p==="yday"){const ds=dayStart(E);state.from=ds-86400;state.to=ds-1;}
+  setPresetActive(p); syncInputs(); render();
+});
+
+// ---- theme ----
+let userTheme=null;
+function applyTheme(){ if(userTheme) document.documentElement.setAttribute("data-theme",userTheme); else document.documentElement.removeAttribute("data-theme"); }
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+  userTheme=dark?"light":"dark"; applyTheme(); try{localStorage.setItem("t98theme",userTheme);}catch(e){} build(); renderShare();
+});
+try{const s=localStorage.getItem("t98theme"); if(s){userTheme=s;applyTheme();}}catch(e){}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!userTheme){build();renderShare();}});
+document.getElementById("shCh").addEventListener("change",e=>{state.shFreq=+e.target.value;renderShare();});
+document.getElementById("tblShare").addEventListener("click",e=>{const tr=e.target.closest("tr[data-f]");if(!tr)return;
+  state.shFreq=+tr.dataset.f;renderShare();document.getElementById("shTitle").scrollIntoView({behavior:"smooth",block:"start"});});
+document.getElementById("shGap").addEventListener("change",e=>{const v=+e.target.value;if(v>=0){state.shGap=v;render();}});
+document.getElementById("shMin").addEventListener("change",e=>{const v=Math.floor(+e.target.value);if(v>=1){state.shMin=v;render();}});
+
+syncInputs(); setPresetActive("all"); render();
+</script>

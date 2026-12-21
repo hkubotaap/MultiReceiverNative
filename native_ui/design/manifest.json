@@ -1,0 +1,1437 @@
+{
+  "policy": "Existing Qt design is authoritative. Native runtime must not require Qt.",
+  "header_sha256": "9ab177a0131439705aee9a61c47a324d7915f8889e9f116074d18376397faec9",
+  "label_order": [
+    "_title",
+    "_frequency",
+    "_rx",
+    "_crc",
+    "_protocol",
+    "_audio",
+    "_sacch",
+    "_csm",
+    "_secret",
+    "_age"
+  ],
+  "card_layouts": [
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          24
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          16,
+          91,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          16,
+          103,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          115,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          128,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          140,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          16,
+          106,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          16,
+          118,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          130,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          143,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          155,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          106,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          119,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          131,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          106,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          119,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          131,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          106,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          119,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          131,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          16,
+          106,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          16,
+          118,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          130,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          143,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          155,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          16,
+          106,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          16,
+          118,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          130,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          143,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          155,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          26
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          16,
+          106,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          16,
+          118,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          130,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          143,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          155,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ],
+    [
+      {
+        "field": "_title",
+        "rect": [
+          16,
+          24,
+          167,
+          24
+        ],
+        "font": "HGPMinchoE",
+        "size": 23,
+        "kind": 1,
+        "visible": true,
+        "stretch": 0.8,
+        "tracking": 0.0
+      },
+      {
+        "field": "_frequency",
+        "rect": [
+          16,
+          49,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_rx",
+        "rect": [
+          22,
+          64,
+          155,
+          24
+        ],
+        "font": "Times New Roman",
+        "size": 17,
+        "kind": 3,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 1.1875
+      },
+      {
+        "field": "_crc",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 4,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_protocol",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_audio",
+        "rect": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": false,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_sacch",
+        "rect": [
+          16,
+          91,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_csm",
+        "rect": [
+          16,
+          104,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_secret",
+        "rect": [
+          16,
+          116,
+          167,
+          11
+        ],
+        "font": "Consolas",
+        "size": 10,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      },
+      {
+        "field": "_age",
+        "rect": [
+          16,
+          194,
+          167,
+          12
+        ],
+        "font": "Consolas",
+        "size": 11,
+        "kind": 2,
+        "visible": true,
+        "stretch": 1.0,
+        "tracking": 0.0
+      }
+    ]
+  ],
+  "sprite_widths": [
+    12,
+    20,
+    32,
+    48
+  ],
+  "files": {
+    "card_ff36526b_0_100.png": "2d3f9c110fe4b7eade3465d50272d50b76c30b9ac81590cf1229e8bbbefe523c",
+    "card_ff1f9aff_1_100.png": "e8dee496edc968734b59aaac0946cf8023eef4b83a3f8b4963e33d7b0318681e",
+    "card_ff13609f_0_100.png": "89e33486aff18ad985c4d01e960b374b4cc507e03817f77d4f53050517905a5a",
+    "card_ff88ff39_1_100.png": "7b2519107fbab17b786cac55c88ca0cf1d6e0dfb1d2723b0a0f59427c0e373f4",
+    "card_ff559f24_0_100.png": "be5e8a3d126a03c9cfaf917123b1608e453044b16d4c7fd65b86033a5742d2c4",
+    "card_ff4de1ff_1_100.png": "bda523be9b69daad3ecc7796fd0daed1bbf89208a8a07b2d386d0b0164ed2569",
+    "card_ff308d9f_0_100.png": "729d666cb7712c3f9dda7a5f8500c372775aa4c8f6fc4a22907d3235cee79ad2",
+    "card_ff5533ff_1_100.png": "90017fda61c8568b107b8c6a32e009437c3285a783156761cb42b5889ec5902e",
+    "card_ff35209f_0_100.png": "db34e0d28498ecf519d38405d76d7b2cb5a4b2611a6dd12f8a676a4f8cc58a02",
+    "card_ff36526b_0_150.png": "ad48979998ed59d3818ec882eaefadd2d9cba3dadd7f5a581ba329f8c68c7889",
+    "card_ff1f9aff_1_150.png": "29a12a61ddc46977ed5ce274f998fbd95ebb0b809d63e3db1aab043715f3e147",
+    "card_ff13609f_0_150.png": "2a32530a36b2d5e08c2b85478486c33ff97c3a5f794010843cd2b382de785e21",
+    "card_ff88ff39_1_150.png": "64ce57c9c2a09ce36f43f6efb120ee5582bdab20dbaf6903fd17402de3b0ca4e",
+    "card_ff559f24_0_150.png": "315e43ea664573f7f4608c982df878fa0cad576ea07f19dc7502b83c40891e3c",
+    "card_ff4de1ff_1_150.png": "959c94e4f5ac91c8279d38c05e70f52de021bad5a74edf3b20f685650497ea6a",
+    "card_ff308d9f_0_150.png": "d832dff5f5445c7e5eea2fffe91d75ed671bed866b891ff4653f9faa0ca0cf21",
+    "card_ff5533ff_1_150.png": "1ce47a59507cda1cb21c8d80f9fdbe73d608ae36c3c6b23ff35c6fbd2906da48",
+    "card_ff35209f_0_150.png": "6d9b6a2e12993afa3b074e39e71abb26cdeba1e4457a0432e27e2e4d053ef0bb",
+    "card_ff36526b_0_200.png": "5f7686d6aad25f32d29b3a282137a2ebcbfe0784e00ad88d3956157866651119",
+    "card_ff1f9aff_1_200.png": "3d7fb841f748ad8dffd2b8b6f9ff08c2113d12b9acb2f0b063f065096e728a80",
+    "card_ff13609f_0_200.png": "0ce2b21adc1c93d3b04de78f907162cd4d44dc447513e3429d8b7211aafc08fa",
+    "card_ff88ff39_1_200.png": "f2d8335edf7bd94b4bbe0389364c809e0b70f62c8b105bc9e8fbc02da6b99c1d",
+    "card_ff559f24_0_200.png": "339ff79dbc1db18d5fd060a14b27bfd32c27b5408fa0af4f630614826d257994",
+    "card_ff4de1ff_1_200.png": "92748690f9f9455873f7aa7c8626409b21ba6813cd31558e7b36575a80b13308",
+    "card_ff308d9f_0_200.png": "8f0ca4e7f8790f22d93cd321f79b21e4c3296839f5a252f8323ad0c18fdf37cb",
+    "card_ff5533ff_1_200.png": "e0e2c260fd5194d61d089e41b4e897e5f920016d46541628fc99bf7ba0abe0ba",
+    "card_ff35209f_0_200.png": "5490dff10291d6e30590e8e660e049da7231744593eaf319ce949cd6eb7fcc9e",
+    "card_ff36526b_0_300.png": "ee398b1528b885f48629402fd3c0ac85e1291b06b1172a389e6e2dc353f1c6ab",
+    "card_ff1f9aff_1_300.png": "be8e5e22ed955fdafc93fe01122b7a94e788925fb38336f8044b2de39ef53858",
+    "card_ff13609f_0_300.png": "baef1c70ae5208fa36329313c54bb589d634f32ccdb20e4ed8f2b9da78e460a3",
+    "card_ff88ff39_1_300.png": "ece5f625aa76cccce12e6e94b4eb5a29db02ce7eae87e7cf5d0be7e07f7b16e9",
+    "card_ff559f24_0_300.png": "4c2716c4fbcddbf578bd9deb22880c84d381d88f7513bd325a513968db5bda44",
+    "card_ff4de1ff_1_300.png": "15f6dfc34c9d3e78d65d254f487a32204c087c1f0397b7c2782745df001addb3",
+    "card_ff308d9f_0_300.png": "33caf5bc4c5e9073357e995ad5d8bcfb6b47cbb16d43108690611835b8c09667",
+    "card_ff5533ff_1_300.png": "22c616b9cf0b98c329b40ca517308e1571778b89381ea5177820fa11873d8672",
+    "card_ff35209f_0_300.png": "37fd5d71b60ad10906664a0df7742ec7b3a8d7ff79835722dcf50b0be5a3ddfb",
+    "history_sprites.png": "f63f3908be3b4f6d75c2953e7c5a84c46f00761899f7333eef958d105279d9e5"
+  },
+  "sources": {
+    "app/app/channel_card.py": "7f8cd92175b0b0ca7416a0cb6012e32218e6570fee683eab14f66884914c861e",
+    "app/app/card_background.py": "4eb514eef5dc6d1e1295f2759b51dc5b04c2f8d82e2b0a4b1e457b49f0ce99b6",
+    "app/app/channel_waterfall.py": "b8e23b94cb69cb46817d821680749b6a952afcc174dd34463090e1df70202284",
+    "app/app/theme.py": "4c09a579a9e2d40c3ee3c16814189780e11e788c032685b198051fc60f6f2405"
+  }
+}

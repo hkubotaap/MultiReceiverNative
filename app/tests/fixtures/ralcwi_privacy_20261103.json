@@ -1,0 +1,2790 @@
+{
+ "secret": {
+  "source": "20261103_063651_926956_ch43_351293750_83afe261871d_ralcwi",
+  "raw_sha256": "422eff9e7815d3ecb0e20fd15d199fe9d17171c4dac4d0178ab261e74072f40b",
+  "edu_sha256": "b4fda611c846559a9b3dc97d6affbe1b85466bf369b46b5c5908c8bc56a71f4c",
+  "raw_hex": "54393852415730333651f01400000000d694319ea101000004000000090000003230303432373032320000000000000001010000f2f8531962ff09b6c81c83124eb9c55960263b6e2df3146270dc09f54ead1744d09a3aaaf4ec437774dfb1b7f00a2f58ef5164957c644725084cd54dcfdf61ea9a2ca6e88213d765f9eec87a636dd1aed044ff90b0411fd418ac92193de8158db831f975efa8a4b4b8cfc88f2bc9316232c9ac35c81dc3907226685ccc3ebde79d538be110ad0c0d7725aa8cb999249a0bfd7f455dbdb9932a1a440560847ed76ece830c0d9780102704431162e3bb64153761f1b90ba9ad9a1bc4d5f018ab98127d2518c2b63f8a2ca1b5c395b31e821329b703c55537dffd116b57506f136314f009122fcf0509412cff6015a5bb087ce64636fb9cf6c412c4552a6a438e6f83d1cbe20c1240000289cc97903e8eb2e52c7092bc62b464e28efd20b22ee80a7d7e9b4d35ac3cefe940e99abaa7c35cba107f52252a2106fda78a816d8cd6fe99cf58a9a7eee81c467da896bd9de1126d57a948cbaa7cc1aff3f1ecb00ac5576f1a94e838ed718971d61b4809083db7bd572f18198de555f3b4faf3a5229e247c367f9b47ae10324947048ca27761afe95bd71a80be8710121abe0834bb6d10072e90805b3ef8b743159af030b491995b27d1038b9af78fc10935921c2881599f109de3841941a1f2c93e4f6321feab587b40a5430d5877aad138e3f885c110dc852180c62e09427209a702298f651547054c6c19db352e3d926ae6c486e19de9ca3d1870441b503bc6f0a3e9902dc96a895a5e0db77efd7fc3a9eae7bf88b3e137f35a18ee69920928884d842e03652ecf34acf1e3e9a4e19d70daa8a9b9280fccafdb0a84f8e7e9dfc39a80740750590a487719c26f272c63bd4d66ac5acc4324edae3066e6ac4084bdb8fd3d5290b109d0183abdd8deaf3e7999393e654d66bc3e97db29d2b9fb9f4b05898245eeb908ef9284e52bdd521a3bc4c173ca401d80960fa4b4a1d1f0fcdb957fd30af0d8aeab9fad1a4718e642af5c1e036969d7f14a64f0252dedfd2e4fdf6b011ebf0be5151a7e0dbb2e4765374f032fdf491b481a742c5c8d259e829109c6882152c85aaeaddb7d09e38b33b48a49c82d006dcf4905d62c2cf8573f27caddee8aed35b2ce789a91d1981d65e1dccc2d83e6d9b87d127020295004a4bf6a1f63e10bf3a15cf70dbe92e4a3ead1a86f75b29283750c329843271250f4888881277acc2c652be238f56cd78fbf2cd40ac1f0a8ed08fbcbd43b34abbd0a9498177fd7199f3adb2f498aaf64b17e51ffc7b8d2e499973fad07fe48a2edf1f4238c88a990d1b30d04b134dfba73ffe1e9fc889c67673462203a05808b5f9482b7adff482e98d04b5238a00951c53cad35b97df18fb9cf36e5f7169a80835c7c0807ef9330e85131aeb86ca30a8884cb49683f564567df7f8acc4f2cc5cf230e81389d55aa610ce0245c0a571709ce3702e31b03555f1f5e660d2825a5ec132ce78da70052296090d0e7f95e2a0cb8c3bee4ee01103102935c159f2cc5868a880658d17d07c22b7a2b030ce009f6df4e67c89cdb3390aafd0283ca031412967ffc386e81affc6d893cec8df99209499836f49cfd239e129f963ce92ae2d50446efbefc2c94e78906d169b0cbda9210fdeea630edd9beb7b850bcb0a9b8d9fd4990a0b6844c2f0dd2589d9d0b4cf82670fff43679a879bf3d9818833b8c04e278f8a5c6731ab1e5b3593c9b1be0d58a82a6ac23446ecc314fe563bc5e3f5dd376e9aa90a1fbadaaefc2ccc51f196c88fc5f158f54cc78c05840232be322eec2a2924931cae729bf0fbaf9a96f12b25b00146f1ab8449f1b99e439f821fdd130dc843b436e382039f383f03945ff8cb40b1292b9af697f4d1382861899b22116947e73aaaa0b490b109ca65e7b3d784db0ff803cab187322290131368b5e53acda8da8bc3c9725bebc642220f9099105f9b59a0f0eb569be13109bb2a35c63183b26158de561352b34299129ecd88ab5d6b875e83299f131410ea30e896d238842a47de249093c7d38b51c1c56519ea921308f977c757b81e14d5176312282cba42f5b971ae8db1e02985b7eff715ff7e83c23abd3b3c81020e274e76990f4bb1af258ce1192ef9b699194a8d84e5dc1c9813dc6dcc50925a8e5334c182825d349a2ddadeb089c4a42e32eae5da60810843c2c2413c69329321ce412722e237a89351ebfd035db45f5ff61f1c5c659dbfa9fc7706fec625beb1fe37e507c8fb1fbf9f77165b8",
+  "rows": [
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 2,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": false,
+     "userCode": 68,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 2,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 120,
+     "makerCode": 110,
+     "callStat": 0,
+     "msgType": 7
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 2,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 2,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 2
+    },
+    "sacch": {
+     "crcOK": false,
+     "userCode": 474,
+     "makerCode": 90,
+     "callStat": 2,
+     "msgType": 15
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 1,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 101,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI試験合成（音色は推定・会話の復号ではありません）",
+     "scope": "saved_pcm"
+    }
+   }
+  ]
+ },
+ "plain": {
+  "source": "20261103_065049_041387_ch42_351287500_1b57d8017f29_ralcwi",
+  "raw_sha256": "11112171f76fdbfcec70c7e20fd7e8686212cd7333d5898fed932ba970d7c2d7",
+  "edu_sha256": "3e3209dce19793402d6c1966f706ea9f427f002cb3d0c28bba1e2e0c44eff661",
+  "raw_hex": "5439385241573033cc38f01400000000d15a3e9ea101000004000000090000000000000000000000000000000000000001010000febec51538f2b5db901fa3d214c02eacc642214270e043c12d0b002320cf3a24eac8d0b1608015299092eccaa8cda7d8e24c835073bcc9312fab169cd8b1f197421a4a65137a14a90b06247339896d53a80955405991a99cd818a5cd3ce4d9337dc9f2864bbbe0e3a81d15289d4c0e099814cc82e8db815ab5014300dab8ba5b154b83f51dfacdf36082d3701bb3b1999c6dc45ffaf075dab41b1b5a8d35db19c8b8adbc4ee9bdd577eb07a5d6999af4a3f2bd2b8a2e83daf5b1650370498b5a2e61aa05a32e2b116de7bd3a7d20b447c1016493a91fd12ed43f06a2d85928525d977c582afdcb5d0a22c5ce0947beac589a1a6c33a8c894124a3f339055075cfa8e0597bd7965da15c7639847acbc4457c3d6f5d9923d6d52aa60f629bb9abd27b936fba7d05bd26587cf588f107fccc320cf571701b9747c5e45aef6bb06d0b036d4ababa04ed8b1d299d6ac5f3d5ac7c16f9dc3bbfd0e0d5bbedc3c82b1a5f81d0e582b6d942f96d267e78e5601d99c1eb1d0b5822f04db16176eda5e1cf02c7c1243e2a290021989882a9b5d24df4cb241d108cf4350620697dde7b89d3505840774915169f4720f7903ba01684db895b44834f4284d9b0020eb29cbc92bd06208452238091894e61bb8aa05890a0a1929925d31866e807604c71c8b83c220b07f54d421af592d3f5dd67072fdf63aafd4f49176f02d2bb5544955ed5c38aa363f0db40c91921a40d2153e5d32223c3b3247023541420cbdc08e2dc006fbbc121487280fe55a6dd4eb89c139f8ab0df92f75f8adc907721bd45582cd0d2986b344d33f1a2d5f489ea75a3dba8301642291ee7eb591d8a9f82404429136509a6dd12ae68e46d24c46bdc36891df5ab2d00d50a228a90dbef530f2b4a88e94521a4812a306118be7797fe0cebe54dba4217f483b4fc7913b3e4bd6a8c65552cda6f456429df2d630d0148b6eab4ae4985a2d5ff00df55a3a384b1d96b2eb1e0bcfbfdd28c354c6600b6074a196d4ab2be4c434e43300d7195f1d506a94359cc302ac8316643d97e4dbae14e3aba02710044424b1f6647088a6608218c55358112be7956522ba05cae49431eb31236ac6b2e0d7548184a19431e49ca13299debcffa39a4f06d7944d3bdd3811db1cb4644801a5620b9c50a86d7cadc5f855335f3269d3889b8fda9ecfae5948268ba81d2ad8d4f429e146ea9b44540a695d2b9a717698a3db3faef81f1b18d3ed661dd9b28f49752d581c7030c5e664b30a58a8b970299d3df788781a0cc3886f47583a2adb11fc3fee9748d1363ccec3b1234a275a5418af0c2b27469cfd1880c0db389abb50181a6314fe308a554d523891981957066835a2da01b6a088615fe0b8b865f8ce79b0a55aa86b5f4c642e4ff961596232eb37dade523040f1319c95bb321eba8f97796dcf7dbfa6d8ce107f159b385914ef13954cf12112be510d03856a43fa956ae6f57b13b33d96bd5d2bd85bbabe90e20e0f6c0bf2c0117c85b20f43b321b30b637b1459a68cffa451618d3d87234a62123f9c9f877fe71711e06850425022bf346901e440c9255e46feaae870b019ad053e50839d2954da379c7703b081d34e35567bfabe74f02a4b650fe1220d49969088623b7577e14b5e25d3d2498a8a63952f07a341a70c695a8d6908d248ee888d1f769b1dfd02a971269a25b23f144ca7e08157f34ee13d4a29fe4805cf91287bf7108ad2ae6f96ccadca6c5ac9588ee19b19a13a6e3a079d655ed1266406c0ae80780062692bc4941faf22a3589f85aec35ae5989d14d53ee3eab49abdba399920de491efeb53b27101bdc5c9785ec7b55e279bbbbc89cce8f58d2b08ce6d52b2654ddb3cdf67002c2b91220d01bc14c463ea4632abbd90b25c8c95ad244692f2e4045a47d5cf639303e46b56af3ab15889d842bc56f460ba7dfc44fdf588166b94013b1e00a627364925e9d668de239eede9a17d5b938ab9f88cdaba5c96cad3b528d3b23105ba1a9b73509c8555d313de65a8ec236302eb13985b4f9513678bddab012915848394b10f034e8650f1da9daa3a75186688910d8816a913fbee7dce658e85ef8d90f2758c4f30b11193b69807f1a26d4f9f784abca80b3b79006b99b181db63d36d0cccff0eccbdad1618759422002664feb4f16bb4a3e34c4b1d6dd2a6d5d8bb6174522eedb51144957075ac77d295c278ab95157766fb834fbba0c68a5f9ace9e5ff1c9651ffa8f988715adc29735af4c50b5cddb1f8911baef510f0ab91a02834cb55b21c99b9fc6886536c53ad87908bcf1af0d9e514dd3a64283523f159d1177176f8bdc6f628b5658e4942cc284efc5cfca881abd0149bf598621b9f869d8eed745dcad0f432bc1210038e558d63f8e6bd2419cccf817d0fda25f87755d0350803779196d59f1c2ce5e609e0d53336d18af51a94bfa9fa3516948fa15a30cb994474bc00a16486a9dfdd99cbb34801e4428266b90aade4dcfff96dd150adfba7503f36f4182a0f7c02f50590f8985c0dace0b0d4f123be881c311dadf1e17774caedefa3d2abdd7fdc7d24ebd6ad87efd57d78cf5f68211ae79076a41def24567eb550fd93d0090fd82f6fe791ee30cf1b2d5c11dcfc167b8c500be062aaa338bbe660467e397a9dc2e80b175ae1230fdcc8b69a1f2d735c3da9f97585ca9d0cccb9fd592b9e61f40a75b7fbf329ec8b589ca04351683bcb4f27c7da353e8f51ac4ca74ed4b06cdc3d3669f61a8d10bfda59addf580acb5f144727a8484104dc15661d37ee4cb38e50386910a5",
+  "rows": [
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 3,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": false,
+     "userCode": 404,
+     "makerCode": 48,
+     "callStat": 0,
+     "msgType": 17
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": false,
+     "userCode": 104,
+     "makerCode": 73,
+     "callStat": 1,
+     "msgType": 13
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 3,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 2,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": false,
+     "userCode": 104,
+     "makerCode": 89,
+     "callStat": 2,
+     "msgType": 26
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 1,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 1,
+     "callStat": 0,
+     "msgType": 0
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   },
+   {
+    "type": "frame",
+    "F": 1,
+    "missed": 0,
+    "rich": {
+     "F": 1,
+     "parityOK": true,
+     "M": 3
+    },
+    "sacch": {
+     "crcOK": true,
+     "userCode": 0,
+     "makerCode": 117,
+     "callStat": 0,
+     "msgType": 10
+    },
+    "codec": "ralcwi",
+    "playback": {
+     "actions": [
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE",
+      "UNAVAILABLE"
+     ],
+     "reason": "RALCWI（無線機の受信音）",
+     "scope": "saved_pcm"
+    }
+   }
+  ]
+ }
+}

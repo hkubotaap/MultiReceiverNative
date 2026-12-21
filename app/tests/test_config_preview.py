@@ -1,0 +1,126 @@
+# This file is part of MultiReceiverNative.
+# Copyright (C) 2026 MultiReceiverNative authors.
+#
+# This program is free software: you can redistribute it and/or modify it under the terms of the
+# GNU General Public License, version 3 (see licenses/application-GPL-3.txt). It is distributed
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.
+from textwrap import dedent
+
+from app.config_preview import (
+    detect_sdrs,
+    list_device_presets,
+    preview_config,
+)
+
+
+def _write(tmp_path, text):
+    path = tmp_path / "cfg.toml"
+    path.write_text(dedent(text))
+    return path
+
+
+def test_preview_empty_path_uses_defaults():
+    result = preview_config("")
+    assert result.ok is True
+    assert "built-in defaults" in result.summary
+
+
+def test_preview_missing_file_is_error():
+    result = preview_config("/no/such/file.toml")
+    assert result.ok is False
+    assert "not found" in result.error.lower()
+
+
+def test_preview_resolves_uhd_config(tmp_path):
+    path = _write(tmp_path, """
+        [sdr]
+        driver = "uhd"
+        sample_rate = 2000000
+        antenna = "TX/RX"
+        agc = false
+        tuner_gain = 30
+        gain_element = "PGA"
+        freq_err_offset = 1030
+        [demod]
+        squelch_threshold = -40
+    """)
+    result = preview_config(str(path))
+    assert result.ok is True
+    assert "driver=uhd" in result.summary
+    assert "TX/RX" in result.summary
+    assert "+1030 Hz" in result.summary
+    assert "2,000,000 Hz" in result.summary
+    assert result.warnings == []
+
+
+def test_preview_applies_freq_err_override(tmp_path):
+    path = _write(tmp_path, """
+        [sdr]
+        driver = "uhd"
+        center_freq = 351293750
+    """)
+    base = preview_config(str(path))
+    over = preview_config(str(path), freq_err_offset_override=1030)
+    assert "+0 Hz" in base.summary
+    assert "+1030 Hz" in over.summary
+    assert "saved calibration" in over.summary
+
+
+def test_preview_override_on_builtin_defaults():
+    result = preview_config("", freq_err_offset_override=-340)
+    assert result.ok is True
+    assert "-340 Hz" in result.summary
+
+
+def test_list_device_presets_reads_comment_header(tmp_path):
+    (tmp_path / "b.toml").write_text(dedent("""
+        # USRP B210
+        # Ettus/LibreSDR B210 over uhd.
+        [sdr]
+        driver = "uhd"
+    """))
+    (tmp_path / "a.toml").write_text('[sdr]\ndriver = "rtlsdr"\n')
+
+    presets = list_device_presets(tmp_path)
+    # sorted by filename: a.toml (no header -> stem), b.toml (header)
+    assert [p.path.name for p in presets] == ["a.toml", "b.toml"]
+    assert presets[0].name == "a"
+    assert presets[1].name == "USRP B210"
+    assert presets[1].description == "Ettus/LibreSDR B210 over uhd."
+
+
+def test_list_device_presets_missing_dir_is_empty(tmp_path):
+    assert list_device_presets(tmp_path / "nope") == []
+
+
+def test_shipped_presets_load(tmp_path):
+    # The repo's presets must be valid, loadable backend configs.
+    from pathlib import Path
+
+    devices = Path(__file__).resolve().parent.parent / "devices"
+    presets = list_device_presets(devices)
+    assert {p.path.name for p in presets} >= {"hackrf.toml", "rtl-sdr.toml"}
+    for preset in presets:
+        assert preview_config(str(preset.path)).ok is True
+
+
+def test_detect_sdrs_lists_the_units_the_device_layer_finds(monkeypatch):
+    from core.rf import sdr_device
+    monkeypatch.setattr(sdr_device, "list_devices", lambda: [
+        {"driver": "rtlsdr", "index": 0, "serial": "00000001", "label": "Generic RTL2832U OEM"},
+        {"driver": "hackrf", "index": 0, "serial": "", "label": "HackRF One"}])
+    devices, error = detect_sdrs()
+    assert error == "" and [(d.driver, d.serial) for d in devices] == [("rtlsdr", "00000001"), ("hackrf", "")]
+    assert devices[0].label == "Generic RTL2832U OEM" and devices[0].extra == {"index": "0"}
+
+
+def test_detect_sdrs_says_so_when_the_device_layer_is_missing(monkeypatch):
+    from core.rf import sdr_device
+
+    def missing():
+        raise OSError("sdrio.dll is missing")
+
+    monkeypatch.setattr(sdr_device, "list_devices", missing)
+    devices, error = detect_sdrs()
+    assert devices is None and "sdrio.dll is missing" in error

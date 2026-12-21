@@ -1,0 +1,124 @@
+{
+  "mbelib": {
+    "url": "https://github.com/szechyjs/mbelib",
+    "commit": "9a04ed5c78176a9965f3d43f7aa1b1f5330e771f",
+    "sha256": "f8adf2f4c39b66a28fdbd478b46a6756bc1e79950f08245ddf088a515dd37695",
+    "command": [
+      "gcc.exe",
+      "-O3",
+      "-std=gnu11",
+      "-shared",
+      "-static-libgcc",
+      "app/tools/codec_compare_bridge.c",
+      "-I",
+      "diagnostics/codec_sources/mbelib",
+      "diagnostics/codec_sources/mbelib/ambe3600x2400.c",
+      "diagnostics/codec_sources/mbelib/ambe3600x2450.c",
+      "diagnostics/codec_sources/mbelib/ecc.c",
+      "diagnostics/codec_sources/mbelib/imbe7100x4400.c",
+      "diagnostics/codec_sources/mbelib/imbe7200x4400.c",
+      "diagnostics/codec_sources/mbelib/mbelib.c",
+      "-lm",
+      "-o",
+      "app/vendor/codec_compare/mbelib.dll"
+    ]
+  },
+  "mbelib-neo": {
+    "url": "https://github.com/arancormonk/mbelib-neo",
+    "commit": "0a2335cf203fa1ff7229d26e2900613c7c1be45a",
+    "sha256": "d08668a28c6f6d849765f2623d7db574e28f76e43b9ae32adfaae12f8a456ceb",
+    "command": [
+      "gcc.exe",
+      "-O3",
+      "-std=gnu11",
+      "-shared",
+      "-static-libgcc",
+      "app/tools/codec_compare_bridge.c",
+      "-DCOMPARE_NEO",
+      "-I",
+      "diagnostics/voice_20261016/mbelib-neo/include",
+      "-L",
+      "diagnostics/voice_20261016/mbelib-build-mingw",
+      "-lmbe-neo",
+      "-lm",
+      "-o",
+      "app/vendor/codec_compare/mbelib-neo.dll"
+    ]
+  },
+  "opendmr": {
+    "url": "https://github.com/MW0MWZ/OpenDMR",
+    "commit": "d28164b39ba4d91ad5948ff22707937f8944f70f",
+    "sha256": "bb7a7481003964a47b98ce29d997cacb530357a7c74f66787e7fc1250e362582",
+    "command": [
+      "gcc.exe",
+      "-O3",
+      "-std=gnu11",
+      "-shared",
+      "-static-libgcc",
+      "app/tools/codec_compare_bridge.c",
+      "-DCOMPARE_OPENDMR",
+      "-DMBE_STATIC",
+      "-I",
+      "diagnostics/codec_sources/OpenDMR/decoder",
+      "diagnostics/codec_sources/OpenDMR/decoder/ambe3600x2450.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/ambe_common.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/ecc.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/ecc_const.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/fftpack.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/mbelib.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/mbe_adaptive.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/mbe_unvoiced_fft.c",
+      "diagnostics/codec_sources/OpenDMR/decoder/pffft.c",
+      "-lm",
+      "-o",
+      "app/vendor/codec_compare/opendmr.dll"
+    ]
+  },
+  "ambe2-c": {
+    "url": "https://github.com/tallcat4/ambe2-c",
+    "commit": "70e32cbfc1cf5a08f3e9a3fbe41f6a9873cc4ca6",
+    "sha256": "af87b2437a7e0f7ccf9fb7bbf52f7d258f7aa5a2a60eef48b09745123b42441c",
+    "command": [
+      "gcc.exe",
+      "-O3",
+      "-std=gnu11",
+      "-shared",
+      "-static-libgcc",
+      "app/tools/codec_compare_bridge.c",
+      "-DCOMPARE_AMBE2C",
+      "-I",
+      "app/vendor/codec_compare/sources/ambe2-c/decoder/include",
+      "-I",
+      "app/vendor/codec_compare/sources/ambe2-c/decoder/src",
+      "app/vendor/codec_compare/sources/ambe2-c/decoder/src/*.c",
+      "-lm",
+      "-o",
+      "app/vendor/codec_compare/ambe2-c.dll"
+    ]
+  },
+  "ambe2-neurodec": {
+    "url": "https://github.com/tallcat4/ambe2-neurodec",
+    "commit": "f062aa698a9f78be1e24c207fd5b99461e00822c",
+    "sha256": "a84109d0122bae412a70cae60111c29ab6a9f5220270a3eddeafe9ff48f866b3",
+    "model_sha256": "0b82e1b1430e0aa18a40d0e1d5864312616823b9f23454d191bfbeb27a929c7d",
+    "command": [
+      "gcc.exe",
+      "-O2",
+      "-std=c99",
+      "-shared",
+      "-static-libgcc",
+      "-I",
+      "app/vendor/codec_compare/sources/ambe2-neurodec/ambe2_neurodec/csrc/include",
+      "-I",
+      "app/vendor/codec_compare/sources/ambe2-neurodec/ambe2_neurodec/csrc/src",
+      "app/vendor/codec_compare/sources/ambe2-neurodec/ambe2_neurodec/csrc/src/*.c",
+      "-o",
+      "app/vendor/codec_compare/sources/ambe2-neurodec/ambe2_neurodec/_lib/blip25.dll"
+    ]
+  },
+  "dependencies": {
+    "libmbe-neo.dll": "62cc57e7bcdc045541a91555c4371c3e714f544c61c4d95f3667159fe5a4e04d",
+    "libgcc_s_seh-1.dll": "58bff7edc7864c52560c2db731b3e864f37fa352f0234e4887bb4d7c9ce1e2c6",
+    "libwinpthread-1.dll": "6f6359c0fda76adceb781d3797a982cb3bb5f491a1ed206afa00c63681236bd2"
+  }
+}

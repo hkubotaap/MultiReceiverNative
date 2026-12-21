@@ -1,0 +1,23 @@
+# RF backend (std_t98_30ch_multi_rf_backend.py) and the protocol service.
+#
+# GNU Radio is NOT installable from PyPI in any usable form: it is a compiled
+# package, so it must come from the distribution or from radioconda. Install it
+# first, then use this file for the rest. See README "動作要件" for per-distro
+# commands and the versions this has been run against.
+#
+# RTL-SDR and HackRF are driven directly through librtlsdr and libhackrf (the
+# device layer in core/rf/sdrio, built by build_sdrio.bat): SoapySDR is not needed.
+#
+# Required system packages (Debian/Ubuntu names):
+#   gnuradio            -- GNU Radio runtime
+#   librtlsdr0          -- RTL-SDR driver (with the bias-tee call: rtl-sdr-blog's build)
+#   libhackrf0          -- HackRF driver
+#
+# Verify with:
+#   python3 -c "from gnuradio import gr; print(gr.version())"
+#   python3 -c "from core.rf import sdr_device; print(sdr_device.list_devices())"   (from app/)
+
+numpy>=1.24,<2
+
+# Optional pi/4-DQPSK/RTCM acquisition
+scipy>=1.10

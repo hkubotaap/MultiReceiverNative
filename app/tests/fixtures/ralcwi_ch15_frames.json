@@ -1,0 +1,76 @@
+{
+  "source": "20261029_112750.cf32",
+  "source_sha256": "18c5d85e74bf39ca992334106cf30b69fda11d3aee33c884c4d302a0d332b120",
+  "description": "Hard symbols from the supplied CH15 RALCWI capture, normalized to the standard sync polarity. Invert before feeding the RF scanner.",
+  "csm": "200100001",
+  "frames": [
+    {
+      "normalized_frame_hex": "a9e595e794a8ab4aa0280ec9a28a28348c242aa322685a5ac2382b8c2e690002222822aa028088080a020002f82c8257",
+      "rich": {
+        "F": 0,
+        "Res1": 0,
+        "Res2": 0,
+        "M": 4,
+        "D": 0,
+        "Parity": 1,
+        "Parity_OK": true
+      },
+      "pich": {
+        "CSM": "200100001",
+        "Reserve": "00000000000000000000000000000000000000000000",
+        "CRC_OK": true,
+        "CRC_Recv": "011000110101",
+        "CRC_Calc": "011000110101",
+        "BitErrors": 0
+      }
+    },
+    {
+      "normalized_frame_hex": "cdf59dddd8ccbb04e79086e81872d5573abab3715ad5e5d04369a7916a0aaf646f7178dc76cc9ba4cb25a7dec1cdf1ab",
+      "rich": {
+        "F": 1,
+        "Res1": 0,
+        "Res2": 0,
+        "M": 3,
+        "D": 0,
+        "Parity": 1,
+        "Parity_OK": true
+      },
+      "sacch": {
+        "F": 1,
+        "Wr": 0,
+        "MsgType": 0,
+        "CallStat": 0,
+        "UserCode": 0,
+        "MakerCode": 1,
+        "CRC_OK": true,
+        "CRC_Recv": "000010",
+        "CRC_Calc": "000010",
+        "BitErrors": 0
+      }
+    },
+    {
+      "normalized_frame_hex": "cdf59dddd5218002b183906d50f4e59d2312ef787291c152c0db1311c38dbf36870d7d96ff0f6953f08d98c8990ed229",
+      "rich": {
+        "F": 1,
+        "Res1": 0,
+        "Res2": 0,
+        "M": 3,
+        "D": 0,
+        "Parity": 1,
+        "Parity_OK": true
+      },
+      "sacch": {
+        "F": 0,
+        "Wr": 0,
+        "MsgType": 10,
+        "CallStat": 0,
+        "UserCode": 0,
+        "MakerCode": 117,
+        "CRC_OK": true,
+        "CRC_Recv": "010111",
+        "CRC_Calc": "010111",
+        "BitErrors": 0
+      }
+    }
+  ]
+}

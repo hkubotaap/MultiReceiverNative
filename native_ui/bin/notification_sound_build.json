@@ -1,0 +1,8 @@
+{
+  "imgui_tag": "v1.93.0",
+  "imgui_commit": "c1aaac65e896a45f81f47a4d68f9959e0f86c859",
+  "executable_sha256": "4ab8e461c55aeb67676d60cc2327215d9d473ca5052e6b89d61b19a7163a67aa",
+  "compiler": "Visual Studio Community 2026",
+  "build_type": "Release",
+  "runtime": "static MSVC"
+}

@@ -1,0 +1,15 @@
+# C PCMの直接受け渡しと中断可能な再接続待機
+
+`listening_dsp_queue_take` が先頭ノードを待機列から切り離し、独立して所有するleaseとして返す。Cキューの破棄・clear後もleaseのPCMは有効で、書込完了後に元のDLLの `listening_dsp_queue_release` で解放する。Pythonの `NativePcmBlock` がこの所有権を保持し、正常・エラー・空入力・停止のすべてで書込ループのfinallyから解放する。公開popleftは従来どおりbytesを返す。
+
+通常のnative prepared queue→NativeWriterでは、PCMをPython bytesへ戻さず、CノードのアドレスをPa_WriteStreamへ渡す。PCMの順序・長さ・チャンネル集合を維持する。旧DLL・参照deque・カスタム出力の場合は既存のbytes経路へ戻す。C書込が返るまでPCMを保持し、待機列を消しても処理中のPCMを先に解放しない。
+
+`library_audio_retry_*` はWindows manual-reset eventで再接続待機を行う。停止・出力デバイス変更でsignalし、再オープン時にはcondition内で設定を取得してeventをresetする。停止なら未書込PCMを解放して終了、デバイス変更なら同じ処理中PCMを保持して更新後の出力へ開き直す。書込失敗時のPCM破棄、正常書込後だけの表示更新、連続アンダーフローの扱いは維持する。旧DLLではthreading.Eventを使う。
+
+中断するのはアプリ側の再試行待機であり、実行中のPa_OpenStream/Pa_WriteStreamを強制中断する機能ではない。これらが戻るまでleaseは有効に保持する。再試行・出力のwhileループ、condition、表示・メトリクスへの反映はまだPythonに残る。出力ループ全体のC移行完了とは扱わない。
+
+2026-12-03検証: テスト専用PortAudio DLLでPCM hashとframesが一致。to_bytesを禁止してnative直接転送を確認。ソースキューの破棄後もleaseから書込可能。10秒の再試行待機中でも停止要求で1秒以内にスレッド終了、スピーカー変更で待機を中断して同じPCMを新デバイスへ出力。ブロッキング書込中に別スレッドからclose/キューclearしても、解放済みメモリを読まずPCM hashが一致。GCと二重closeも検証。同梱Pythonでも通常終了。実デバイスは開かない。
+
+関連pytest271件成功・1件スキップ、CTest7件成功。C単体テストにはqueue破棄後のlease寿命とeventのsignal/reset/waitを追加。実機の出力遅延と速度比較は未測定。UI変更・受信停止なし。library_audio_803ce4c2c3b15359.dll、listening_dsp_3a58aa6131b4e9d5.dllを配置し、次回プロセス起動時に適用。
+
+残作業は出力ループと状態通知の統合、逐次再生用spool。続いて録音管理、IPC/サービス管理へ進む。

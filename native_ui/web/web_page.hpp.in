@@ -1,0 +1,3 @@
+#pragma once
+namespace t98::web { inline constexpr char kPage[] = R"t98web(@T98_WEB_PAGE@)t98web";
+inline constexpr char kClientScript[] = R"t98web(@T98_WEB_CLIENT@)t98web"; }
