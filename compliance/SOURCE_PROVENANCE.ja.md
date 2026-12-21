@@ -144,6 +144,26 @@
 この変更を含まない、`b1ddeb5` から戻した状態（配布バイナリとの差を測った状態）の差分は、`compliance/reconstruction/revert_post_release_changes.patch`（種別列などを戻した分）に記録しています。
 その後の変更（1、2）の差分は、公開時に、リポジトリの履歴（コミット）に残します。
 
+### 3 の追記（2026-12-22 その5）：公開したソースの動作確認（GitHub から新しくクローンして実施）
+
+`https://github.com/hkubotaap/MultiReceiverNative`（コミット `0eb6989`）を、認証なしでクローンし、ゼロからビルドして、起動と復号を確認しました。
+
+| 項目 | 結果 |
+|---|---|
+| `native_ui` の全ターゲットのビルド（MSVC、CMake、Ninja） | 500 ステップ、エラー 0 |
+| `ctest` | 25 件すべて成功 |
+| `sdrio.dll`（`build_sdrio.bat`） | ビルド成功。サイズが配布版と一致（155,648 バイト） |
+| `rf_backend.exe`（`build_chanbank.bat`） | ビルド成功。サイズが配布版と一致（654,336 バイト） |
+| AMBE+2 の DLL（`app/vendor/tools/build_c.py --variant phase`、MinGW gcc） | ビルド成功。サイズが配布版と一致（202,052 バイト）。再生成した `ambe2_tables.h` は、公開したものと同一 |
+| `DCR_Receiver_cpp_controller.bat`（ダブルクリック相当） | 18 秒後に、受信画面（`MultiReceiver Native`）、`multireceiver_launcher`、`controller_native`、`recording_tool_native` が応答 |
+| `DCR_Receiver_demo.bat`（模擬受信） | 受信画面が応答 |
+| 録音の復号（`keytool_render`、マスターの録音 120 件のうち小さいもの） | 平文の通話 75 件は音声になる（RMS 平均約 2,100）。秘話の通話 45 件は、鍵なしのため、ほぼ無音（RMS 約 3） |
+
+- 組み立ての前提（リポジトリに含まれていないもの）：**ビルド済みの exe ・dll**（上記のとおりビルドが必要）、**同梱の `python/` フォルダ**（librtlsdr・libhackrf・FFTW などの実行時 DLL。第三者のもの）、**`config/`**（既定のプロファイル）、
+  `rf_backend.exe` のビルドに必要な **FFTW のヘッダー**（`python/Library/include/fftw3.h`）、AMBE+2 の DLL のビルドに必要な **MinGW の gcc**。今回は、配布フォルダ、またはマスターの同梱環境から補いました。
+- 公開したソースだけでは、`DCR_Receiver.bat` はそのままでは動きません（exe と `python/` が無いため）。起動時に、`The Python runtime was not found` と表示されます。
+- 確認していないこと：SDR（RTL-SDR・HackRF）を接続した実際の受信、音声のスピーカー出力、秘話の鍵ありの再生、長時間の動作。
+
 ## 4. この文書の限界・未確認事項
 
 - 配布時点のソースの完全な再現はできていません。上記の差の原因は未特定です。
