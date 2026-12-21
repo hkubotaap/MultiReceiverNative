@@ -4,6 +4,20 @@
 
 MultiReceiverNative は、次の GPL-3.0 の原著作物を利用・改変して作られています。原著作者による承認や推奨を意味するものではありません。
 
+## 確認中の事項：AMBE+2 の復号表（TIA 規格の数値表から生成したもの）
+
+**状態：確認中です（2026-12-22 時点で、結論は出ていません）。**
+
+- 対象：`app/vendor/ambe2/_tables.py`、`app/vendor/c/ambe2_tables.h`（および `ambe2_baseline`、`ambe2_phase_baseline` の同等の表）。これらは、AMBE+2 の復号仕様書（`app/vendor/AMBE2_DECODER_SPEC.md`）の附録にある数値表から生成したもので、
+  その数値表は TIA の規格から取得したデータを含みます（出典と取得の範囲は `app/vendor/SOURCES.md`、原資料の転載制限の記録は同 §3、現在の注意書きは `app/vendor/NOTICE.md`）。
+- 配布への影響：配布したバイナリ（`v2026.12.19`）の既定の AMBE+2 デコーダー（`_ambe2phaseshelf.dll`）は、この表を使っています。このリポジトリのソースにも、この表が含まれます。
+- 分かっていること：
+  - 開発側の記録では、「数値表およびそれを含む成果物の配布条件の確認は未完了」で、「この未確認の表に対して、GPL の再許諾が完了したとは表示しない」としています（`app/vendor/NOTICE.md`）。
+  - 規格の原本 PDF、全抽出テキスト、ページ画像は、成果物に含めていません。
+  - 関連する特許の法的状態も、未判断です（`app/vendor/UNRESOLVED.md` の U-015）。
+- 分かっていないこと：規格の発行元の条件のもとで、数値表（およびそれから生成した表）を、このように再配布してよいかどうか。
+- 今後：確認の結果と、必要な対応（表の記述の整理、公開範囲の見直しなど）を、この文書とリポジトリの履歴に記録します。それまでの間、この表に対して GPL の再許諾が完了したものとは扱いません。
+
 ## 1. tokuder-neurodec
 
 - 上流：https://github.com/tallcat4/tokuder-neurodec （作者の表示：tallcat4）
@@ -90,7 +104,7 @@ MultiReceiverNative は、次の GPL-3.0 の原著作物を利用・改変して
 | DeepFilterNet3（`app/vendor/deepfilternet`） | MIT OR Apache-2.0（© 2021 Hendrik Schröter。`LICENSE-MIT`、`LICENSE-APACHE` を同梱） | `denoiser_model.onnx` は https://huggingface.co/kimtos-labs/denoiser-dfn3 から取得（SHA-256 は `README.md` に記録） |
 | RALCWI の試験用コーデック（`app/vendor/ralcwi*`、`research/ralcwi`） | GPL-3.0-only（独自のコード） | 「手元の ALINCO DJ-DP10 を使った自前の測定だけ」から作ったと `NOTICE.md` に記載。RALCWI の仕様書・特許・文献は使っていない |
 | 秘話の学習済みモデル（`app/models/secret_voice/*`） | 上流 std-t98-tools（GPL-3.0）と同一のファイル（SHA-256 一致）。モデル個別のライセンス記載は上流にもない | 上流 README に「学習済みモデルは同梱済み」とのみ記載 |
-| AMBE+2 の復号表（`app/vendor/ambe2/_tables.py`、`c/ambe2_tables.h`） | TIA 規格の数値表から生成。**配布条件の確認は未了**（`app/vendor/NOTICE.md`） | 規格の原本 PDF・全抽出テキスト・ページ画像は含めていない。特許の法的状態は未判断（`UNRESOLVED.md` U-015） |
+| AMBE+2 の復号表（`app/vendor/ambe2/_tables.py`、`c/ambe2_tables.h`） | TIA 規格の数値表から生成。**配布条件は確認中**（上の「確認中の事項」、`app/vendor/NOTICE.md`） | 規格の原本 PDF・全抽出テキスト・ページ画像は含めていない。特許の法的状態は未判断（`UNRESOLVED.md` U-015） |
 
 ## 4. 今後の作業
 

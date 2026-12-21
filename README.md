@@ -16,7 +16,7 @@ Windows x64向けの、STD-T98（デジタル簡易無線）多チャンネル�
 > - 開発用の説明（ビルド方法・構成など）：[`README.source.md`](README.source.md)、[`RECONSTRUCTION.ja.md`](RECONSTRUCTION.ja.md)
 >
 > 配布版のバイナリには、秘話の鍵探索・RALCWI・追加のAMBE+2エンジンの**コードが含まれていました**（モデルを同梱せず、実行時の設定で無効にしていました）。公開時の「非同梱」という説明は、この点で正確ではありませんでした。
-> このソースには、それらのコードも含まれています。既定のAMBE+2の復号表（TIA規格由来）の配布条件は、未確認です。
+> このソースには、それらのコードも含まれています。既定のAMBE+2の復号表（TIA規格由来）の配布条件は、**確認中**です（[`compliance/NOTICE_AND_MODIFICATIONS.ja.md`](compliance/NOTICE_AND_MODIFICATIONS.ja.md#確認中の事項ambe2-の復号表tia-規格の数値表から生成したもの)）。
 
 ## 概要（できること）
 
