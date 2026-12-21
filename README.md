@@ -35,6 +35,48 @@ SDR（RTL-SDR・HackRF）につないで、デジタル簡易無線（STD-T98）
 
 配布版のバイナリ（`v2026.12.19`）は、2026-12-21 に配布を停止しています。ソースからビルドしてください（ビルド方法は [`README.source.md`](README.source.md)）。
 
+## ソースからビルドして動かす
+
+このリポジトリには、ビルド済みの exe・dll は含まれません。**ビルドして、必要な部品をそろえてから**、`DCR_Receiver.bat` などを実行します。
+ビルド前に `DCR_Receiver.bat` をダブルクリックすると、`The Python runtime was not found` と表示されて止まります（`native_uiin\multireceiver_launcher.exe` が無いため）。
+
+動作確認（2026-12-22、GitHub から新しくクローンして実施）：ビルド、`ctest`（25 件）、`DCR_Receiver_cpp_controller.bat` と `DCR_Receiver_demo.bat` の起動、録音の復号は確認済みです。
+SDR（RTL-SDR・HackRF）を接続した実際の受信、スピーカーへの音声出力は、確認していません。詳細は [`compliance/SOURCE_PROVENANCE.ja.md`](compliance/SOURCE_PROVENANCE.ja.md)。
+
+### 必要なもの
+
+- Windows x64、Visual Studio の C++ ビルドツール（MSVC。2026-12-22 の確認は 14.51）、CMake、Ninja。
+- `rf_backend.exe` のビルド用に、FFTW のヘッダー（`fftw3.h`）がある環境（radioconda などの環境の `Library\include`）。
+- AMBE+2 の DLL のビルド用に、MinGW の gcc（例：radioconda の `Library\mingw-w64in\gcc.exe`）と、Python 3。
+- 実行時の DLL（librtlsdr、libhackrf、libusb、FFTW、pthreads、MSVC ランタイム）を入れた **`python\Libraryin`**（第三者のファイルのため、このリポジトリには含みません。配布版の `python` フォルダと同じ構成）。
+- SDR のプロファイル **`config\profiles\*.toml`**：機種ごとの雛形が `app\devices\`（`rtl-sdr.toml`、`hackrf.toml`、説明は `app\devices\README.md`）にあります。画面の「New from device…」でも作れます（雛形から作る手順は、この版では未検証）。
+
+### 手順（「x64 Native Tools Command Prompt」などで）
+
+```
+cmake -S native_ui -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build
+```
+
+1. 上のビルドで、`native_uiin` に `controller_native.exe`、`multireceiver_native.exe`、`radio_bench_native.exe`、`rfplan_plan.exe` ができます。
+   **`build` フォルダにできる `audio_service_native.exe`、`multireceiver_launcher.exe`、`recording_tool_native.exe`、`web_receiver_native.exe`（秘話の鍵探索を使うなら `secret_service_native.exe`）を、`native_uiin` にコピーしてください。**
+   同時に、プロトコルサービスなどが `app\core
+ative` に、ハッシュ付きの名前で配置されます。
+2. `app\coref\sdriouild_sdrio.bat` を実行します（`sdrio.dll`）。
+3. `app\coref\chanbankuild_chanbank.bat <FFTW を含む環境のフォルダ>` を実行します（`chanbank.dll`、`rf_backend.exe`）。
+4. `python appendor	oolsuild_c.py --cc <gcc.exe のパス> --variant phase` を実行します（`appendormbe2\_ambe2phaseshelf.dll`）。
+5. `python\Libraryin` と `config\profiles` をそろえます（上の「必要なもの」）。
+
+### 起動
+
+| ファイル | 内容 |
+|---|---|
+| `DCR_Receiver.bat` | 受信画面。「受信開始」で SDR を開きます |
+| `DCR_Receiver_cpp_controller.bat` | 同上（C++ のコントローラーを指定） |
+| `DCR_Receiver_demo.bat` | 模擬受信（97ch のデモ）。SDR を開かず、`config\` に書き込みません |
+| `DCR_Replay.bat` | 表示の再生のみ（`native_ui\data\demo.t98ui`） |
+
 ## 画面イメージ
 
 ### 受信画面
