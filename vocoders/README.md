@@ -1,3 +1,8 @@
+> **このリポジトリの `vocoders/` について（2026-12-22）**
+> 含まれるのは `tokuder/`（TOKUDER〈STD-T99〉の重み `tokuder48_causal_v1.tkw`、構成 `tokuder48_causal_v1.json`、上流の `LICENSE`、注記 `NOTICE.md`）だけです。
+> 以下の説明にある `ambe_ai/`、`ralcwi_ai/` のモデル・推論コードと、`voicefixer/` のモデルは、配布版にも、このリポジトリにも含まれません（配布版では、これらの機能のコードはバイナリに入っていましたが、モデルがないため動作しませんでした）。
+> 重みの学習データの扱い（JVS・JSUTの規約）と、「TOKUDER」の商標についての上流の注記は、`tokuder/NOTICE.md` にあります。
+
 # ボコーダの共通配置
 
 開発版・配布版とも、このフォルダ内の `ambe_ai/` と `ralcwi_ai/` を優先して使います。

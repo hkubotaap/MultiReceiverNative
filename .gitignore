@@ -12,7 +12,13 @@ __pycache__/
 imgui.ini
 native_ui_error.log
 *.log
-diagnostics/
+# Diagnostics are not versioned, except the scripts that build and package the release.
+/diagnostics/*
+!/diagnostics/build_native_release.py
+!/diagnostics/package_native_release.py
+!/diagnostics/prepare_github_native_release.py
+!/diagnostics/validate_native_release.py
+!/diagnostics/install_native_release.py
 # RALCWI preview runs (research/ralcwi/ralcwi_external_decoder.py)
 /research/ralcwi/results/external_decoder_runs/
 # DLLs a running app kept open during a library sync (ralcwi sync_to_app.py)
@@ -25,7 +31,7 @@ app/core/rf/chanbank/chanbank.old-*.dll
 # Generated, private inference bundles (manifest and packaging logic are versioned).
 /vocoders/ambe_ai/
 /vocoders/ralcwi_ai/
-/vocoders/tokuder/
+# (vocoders/tokuder/ is versioned: the TOKUDER weights, their notice and the upstream licence.)
 /app/core/rf/chanbank/rf_dqpsk.dll
 native_ui/bin/*.map
 /vocoders/voicefixer/
