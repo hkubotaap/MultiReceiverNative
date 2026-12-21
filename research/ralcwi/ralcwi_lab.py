@@ -242,7 +242,7 @@ def main():
         fresh, sources = [], []
         for source in args.fresh_raw:
             packets, metadata = load_raw(source)
-            if metadata["csm"] != "200100001":
+            if metadata["csm"] != "200427022":
                 raise ValueError("Validation recording is not the expected DJ-DP10 source")
             fresh.append(packets)
             sources.append(metadata)

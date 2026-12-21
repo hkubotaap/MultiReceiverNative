@@ -78,7 +78,7 @@ def test_single_or_conflicting_control_never_establishes_a_privacy_hint(calls):
 
 def listing_tool(summary, header_secret=False):
     s = SimpleNamespace(_sec_cache={"sample_ralcwi.t98raw": header_secret},
-                        _edu_summary=lambda path: summary, _header_cached=lambda path: (351293750, "200100001"),
+                        _edu_summary=lambda path: summary, _header_cached=lambda path: (351293750, "200427022"),
                         _edu_crc_pct=lambda path: summary["crc_pct"], _raw_duration=lambda path: summary["bursts"] * .08,
                         _edu_user_maker=lambda path: (summary["uc"], summary["mk"]),
                         _user_label=str, _crc_color=lambda pct: "green", alias={},
@@ -101,7 +101,7 @@ def test_v4_cache_rebuilds_ralcwi_only_and_keeps_raw_headers(calls, tmp_path):
     old = [1, 2] + [summary[k] for k in EDU_FIELDS_V4]
     path = tmp_path / "index.json"
     path.write_text(json.dumps({"version": 4, "records": {
-        "a_ralcwi": {"r": [1, 2, 351293750, "200100001", False], "e": old},
+        "a_ralcwi": {"r": [1, 2, 351293750, "200427022", False], "e": old},
         "b_ambe": {"e": old}}}), encoding="utf-8")
     index = RecordingIndex(str(path))
     assert index.header("a_ralcwi", (1, 2))[2] is False

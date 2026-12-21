@@ -2,7 +2,7 @@
   "source": "20261029_112750.cf32",
   "source_sha256": "18c5d85e74bf39ca992334106cf30b69fda11d3aee33c884c4d302a0d332b120",
   "description": "Hard symbols from the supplied CH15 RALCWI capture, normalized to the standard sync polarity. Invert before feeding the RF scanner.",
-  "csm": "200100001",
+  "csm": "200427022",
   "frames": [
     {
       "normalized_frame_hex": "a9e595e794a8ab4aa0280ec9a28a28348c242aa322685a5ac2382b8c2e690002222822aa028088080a020002f82c8257",
@@ -16,7 +16,7 @@
         "Parity_OK": true
       },
       "pich": {
-        "CSM": "200100001",
+        "CSM": "200427022",
         "Reserve": "00000000000000000000000000000000000000000000",
         "CRC_OK": true,
         "CRC_Recv": "011000110101",

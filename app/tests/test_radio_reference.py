@@ -184,7 +184,7 @@ def test_frequency_choice():
 
 def ralcwi_packet(index, channel=42):
     return VoiceBurstPacket(index, channel, 0, 0, index, 1, bytes(36),
-                            {"crc_ok": True, "parity_ok": True, "mode": 3, "csm": "200100001",
+                            {"crc_ok": True, "parity_ok": True, "mode": 3, "csm": "200427022",
                              "codec": "ralcwi", "polarity_inverted": True, "rf_ns": 1000 + index})
 
 

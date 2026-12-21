@@ -30,7 +30,7 @@ def payload():
     return bytes.fromhex(next(h["payload_hex"] for h in plan["schedule"] if h["hold_id"] == "marker_pitch14_short"))
 
 
-def packet(payload, index=0, call_stat=0, msg_type=1, channel=42, station="200100001"):
+def packet(payload, index=0, call_stat=0, msg_type=1, channel=42, station="200427022"):
     return VoiceBurstPacket(index, channel, call_stat, 0, index, VOICE_FORMAT_RAW_3600, payload,
         {"codec": "ralcwi", "crc_ok": True, "parity_ok": True, "mode": 3, "missed": 0,
          "csm": station, "sacch": {"MsgType": msg_type, "CallStat": call_stat, "BitErrors": 0}})

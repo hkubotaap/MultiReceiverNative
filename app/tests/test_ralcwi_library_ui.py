@@ -34,7 +34,7 @@ def test_library_keeps_the_ralcwi_record_context_and_explains_audio_support(tool
     assert tool.frames is None
     assert tool.csm==captured["csm"]
     assert "RALCWI" in tool.info.cget("text")
-    assert "200100001" in tool.info.cget("text")
+    assert "200427022" in tool.info.cget("text")
     assert "RALCWIで再生" in tool.playbtn.cget("text")
     assert str(tool.playbtn.cget("state")) == "normal"
     assert str(tool.plain_btn.cget("state")) == "disabled"
