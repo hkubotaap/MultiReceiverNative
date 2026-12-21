@@ -1,6 +1,22 @@
 # MultiReceiverNative
 
-Windows x64向けの配布専用リポジトリです。開発用ソースは含みません。
+Windows x64向けの、STD-T98（デジタル簡易無線）多チャンネル受信機のネイティブ版です。
+
+> ## このリポジトリについて（2026-12-22 更新）
+>
+> このリポジトリは、2026-12-19 に `v2026.12.19` として **ソースなしの配布版**（バイナリのみ）として公開していました。
+> ソースコードの提供を伴わない配布に問題があったため、2026-12-21 に非公開とし、配布を停止しました。
+> **配布したバイナリに対応するソースを、このリポジトリに追加しました。** お詫びと経緯、対応の内容は下記の文書にまとめています。
+>
+> - 経緯とお詫び、対応、現在の状況：[`compliance/PUBLIC_STATEMENT.ja.md`](compliance/PUBLIC_STATEMENT.ja.md)
+> - 対応ソースの再構成の方法・結果・**配布時点のソースと完全には一致していない点**：[`compliance/SOURCE_PROVENANCE.ja.md`](compliance/SOURCE_PROVENANCE.ja.md)
+> - 原著作物（[tallcat4/std-t98-tools](https://github.com/tallcat4/std-t98-tools)、[tallcat4/tokuder-neurodec](https://github.com/tallcat4/tokuder-neurodec)）の表示と、改変の内容：[`compliance/NOTICE_AND_MODIFICATIONS.ja.md`](compliance/NOTICE_AND_MODIFICATIONS.ja.md)
+> - 公開前の点検と、未確認の事項：[`compliance/PRE_RELEASE_REVIEW.ja.md`](compliance/PRE_RELEASE_REVIEW.ja.md)、[`compliance/STATUS.ja.md`](compliance/STATUS.ja.md)
+> - ライセンス：GPL-3.0（[`LICENSE`](LICENSE)）
+> - 開発用の説明（ビルド方法・構成など）：[`README.source.md`](README.source.md)、[`RECONSTRUCTION.ja.md`](RECONSTRUCTION.ja.md)
+>
+> 配布版のバイナリには、秘話の鍵探索・RALCWI・追加のAMBE+2エンジンの**コードが含まれていました**（モデルを同梱せず、実行時の設定で無効にしていました）。公開時の「非同梱」という説明は、この点で正確ではありませんでした。
+> このソースには、それらのコードも含まれています。既定のAMBE+2の復号表（TIA規格由来）の配布条件は、未確認です。
 
 ## 概要（できること）
 
@@ -17,10 +33,7 @@ SDR（RTL-SDR・HackRF）につないで、デジタル簡易無線（STD-T98）
 
 ## ダウンロード
 
-[最新の配布版](https://github.com/hkubotaap/MultiReceiverNative/releases/latest)
-
-ZIPを展開し、MultiReceiverNative/DCR_Receiver.bat を実行してください。
-初期設定はRTL-SDRです。HackRFは画面でプロファイルを切り替えてください。
+配布版のバイナリ（`v2026.12.19`）は、2026-12-21 に配布を停止しています。ソースからビルドしてください（ビルド方法は [`README.source.md`](README.source.md)）。
 
 ## 画面イメージ
 
@@ -55,13 +68,13 @@ ZIPを展開し、MultiReceiverNative/DCR_Receiver.bat を実行してくださ�
 
 初回の記録一覧表示では詳細索引を作成するため、記録量によって時間がかかります。以降は索引を再利用します。利用できる項目や取得できる情報は、選択したプロファイルと記録内容によって異なります。
 
-## 同梱内容
+## 同梱内容（配布版のバイナリについての、公開時の説明）
 
 - ネイティブ受信画面・記録確認ツール・RF配信・無線機接続
 - 既定のAMBE+2再生エンジン
 - 必要な実行時DLL、実行用画面資産、ライセンス文書
 
-RALCWIボコーダー、追加AMBE+2エンジン、Python本体、研究用・AI音声強調モデルは同梱しません。
+RALCWIボコーダー、追加AMBE+2エンジン、Python本体、研究用・AI音声強調モデルは同梱しません（モデルとPython本体は同梱していませんが、これらの機能のコードは配布版のバイナリに含まれていました。上記の注記を参照）。
 個人設定、受信・録音データ、実行中の管理ファイルも含みません。
 python フォルダーには実行時DLLだけを配置しています。
 
