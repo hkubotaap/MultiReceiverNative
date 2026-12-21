@@ -46,7 +46,8 @@
    （配布期間は、公開日 2026-12-19 から、バイナリ配布の停止日 2026-12-21 まで。停止の方法はリポジトリの非公開化。）
 2. 再構成ソースと配布時点のソースの差の原因（`audio_service_native` の 3 つのオブジェクト、`recording_tool_native` ほか）。`controller_native`、`multireceiver_native`、`radio_bench_native`、`rfplan_plan` の
    依存ファイルの状態の推定は未実施。
-3. 上流 2 件の著作権表示（ファイル単位）の確認。著作権者名「MultiReceiverNative authors」の確定。
+3. AMBE+2 の復号表（TIA 規格由来）と特許：2026-12-22 01:38 に TIA と DVSI へ問い合わせを送信済み。返信待ち（`NOTICE_AND_MODIFICATIONS.ja.md` の「確認中の事項」）。
+3-2. 上流 2 件の著作権表示（ファイル単位）の確認。著作権者名「MultiReceiverNative authors」の確定。
 4. 同梱した第三者ライブラリの版、適用ライセンス、必要なソース提供等の履行状況。
 5. 公開先と、第三者が対応ソースを取得できることの確認。
 6. 公開前の点検（`PRE_RELEASE_REVIEW.ja.md`）：局識別の置換（RALCWI データに関わる 1 種類は残す）、RALCWI データ・`demo.t98ui` の扱い（残す）、第三者のモデル・規格由来の表（B。重みは上流と同じ立場で残す、AMBE+2 の表は未確認と明記して公開）は決定済み。秘話関連ファイルの公開範囲（C）は、そのまま全部公開すると決定済み。点検に関する判断事項は、これで完了。
